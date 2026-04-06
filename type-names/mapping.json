@@ -1,0 +1,23 @@
+{
+  "_description": "유형명 = 수식어(1순위 축) + 명사(2순위 축). 축 점수 50 기준으로 high/low 분기",
+
+  "modifiers": {
+    "attachment":    { "high": "따뜻한",   "low": "신중한" },
+    "communication": { "high": "솔직한",   "low": "센스있는" },
+    "pace":          { "high": "불꽃",     "low": "여유로운" },
+    "conflict":      { "high": "당당한",   "low": "쿨한" },
+    "independence":  { "high": "자유로운", "low": "밀착형" },
+    "jealousy":      { "high": "쿨한",     "low": "열정적인" }
+  },
+
+  "nouns": {
+    "attachment":    { "high": "수호자",     "low": "회피장인" },
+    "communication": { "high": "직진러",     "low": "눈치왕" },
+    "pace":          { "high": "스프린터",   "low": "느림보" },
+    "conflict":      { "high": "해결사",     "low": "냉각기" },
+    "independence":  { "high": "탐험가",     "low": "합체러" },
+    "jealousy":      { "high": "관찰자",     "low": "소유욕대마왕" }
+  },
+
+  "_example": "1순위 attachment(72, high) + 2순위 communication(85, high) → '따뜻한 직진러'"
+}

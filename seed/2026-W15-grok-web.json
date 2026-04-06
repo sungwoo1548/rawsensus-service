@@ -1,0 +1,506 @@
+{
+  "week_label": "2026-W16-grok-web",
+  "title": "이번 주의 연애 질문",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "썸 타는 상대가 카톡을 하루 종일 안 읽고, 다음 날 아침에야 '미안 바빴어ㅠ'라고 답장이 왔다. 너는 어떻게 할까?",
+      "options": [
+        {
+          "text": "바빴으면 이해하지만, 미리 한 마디라도 해줄 수 있었을 텐데 속상하다고 솔직하게 말한다.",
+          "weights": {
+            "attachment": 10,
+            "communication": 15,
+            "pace": 0,
+            "conflict": 5,
+            "independence": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "연락이 늦는 건 이해하지만 다음부터는 미리 알려달라고 부드럽게 요청한다.",
+          "weights": {
+            "attachment": 5,
+            "communication": 10,
+            "pace": 0,
+            "conflict": 0,
+            "independence": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "나도 바쁜데 일부러 연락 안 하고, 상대가 먼저 물어볼 때까지 기다린다.",
+          "weights": {
+            "attachment": -10,
+            "communication": -15,
+            "pace": 0,
+            "conflict": -5,
+            "independence": 10,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "갑자기 연락이 없어서 불안해서 '무슨 일 있어?'라고 여러 번 물어본다.",
+          "weights": {
+            "attachment": 15,
+            "communication": -5,
+            "pace": 0,
+            "conflict": 0,
+            "independence": -10,
+            "jealousy": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "첫 데이트에서 상대가 밥값을 계산하려고 하자, 너는 어떻게 할까? (대학생이라 돈이 넉넉하지 않다)",
+      "options": [
+        {
+          "text": "번갈아 내는 게 좋을 것 같아서 '이번엔 내가 낼게, 다음엔 네가 내'라고 제안한다.",
+          "weights": {
+            "attachment": 0,
+            "communication": 10,
+            "pace": 5,
+            "conflict": 0,
+            "independence": 10,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "처음이니 상대가 내게 하도록 두고, 나중에 작은 선물로 보답한다.",
+          "weights": {
+            "attachment": 5,
+            "communication": 0,
+            "pace": 10,
+            "conflict": 0,
+            "independence": -5,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "무조건 반반 내자고 해서 계산기를 꺼내 정확히 나눈다.",
+          "weights": {
+            "attachment": 0,
+            "communication": 5,
+            "pace": -10,
+            "conflict": 5,
+            "independence": 15,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "상대가 내는 걸 편하게 받아들이고 '고마워'라고만 한다.",
+          "weights": {
+            "attachment": 10,
+            "communication": -5,
+            "pace": 15,
+            "conflict": -5,
+            "independence": -10,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "사귀기 시작한 지 2주 된 상대가 '우리 주말에 여행 갈까?'라고 제안했다. 너는?",
+      "options": [
+        {
+          "text": "아직 관계가 빠른 것 같아서 '천천히 만나면서 가자'라고 말한다.",
+          "weights": {
+            "attachment": -5,
+            "communication": 10,
+            "pace": -15,
+            "conflict": 0,
+            "independence": 10,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "신나서 바로 '좋아! 어디로 갈까?' 하며 계획을 세운다.",
+          "weights": {
+            "attachment": 10,
+            "communication": 5,
+            "pace": 15,
+            "conflict": 0,
+            "independence": -10,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "여행은 좋지만 각자 자유시간도 필요하다며 근교 당일치기로 조정한다.",
+          "weights": {
+            "attachment": 0,
+            "communication": 8,
+            "pace": 5,
+            "conflict": 0,
+            "independence": 15,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "상대가 원하니 따라가지만 내심 부담스럽다.",
+          "weights": {
+            "attachment": 5,
+            "communication": -10,
+            "pace": 10,
+            "conflict": -5,
+            "independence": -15,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "연인이 이성 친구와 단둘이 저녁을 먹는다고 한다. 너는 어떻게 반응할까?",
+      "options": [
+        {
+          "text": "'재밌게 먹어'라고 하고 별다른 생각 없이 넘어간다.",
+          "weights": {
+            "attachment": 0,
+            "communication": 0,
+            "pace": 0,
+            "conflict": 0,
+            "independence": 15,
+            "jealousy": 15
+          }
+        },
+        {
+          "text": "조금 불편하지만 믿고 괜찮다고 말하면서도 나중에 어떻게 됐는지 물어본다.",
+          "weights": {
+            "attachment": 5,
+            "communication": 10,
+            "pace": 0,
+            "conflict": 0,
+            "independence": 5,
+            "jealousy": -10
+          }
+        },
+        {
+          "text": "왜 단둘이 먹냐고 물어보고, 가능하면 같이 가거나 피하라고 한다.",
+          "weights": {
+            "attachment": 0,
+            "communication": -5,
+            "pace": 0,
+            "conflict": 5,
+            "independence": -15,
+            "jealousy": -15
+          }
+        },
+        {
+          "text": "속으로는 신경 쓰이지만 '알겠어'라고만 하고 속으로 삭인다.",
+          "weights": {
+            "attachment": -10,
+            "communication": -15,
+            "pace": 0,
+            "conflict": -10,
+            "independence": 10,
+            "jealousy": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "연인과 작은 의견 충돌이 생겼을 때 (예: 데이트 장소 선정), 너는?",
+      "options": [
+        {
+          "text": "바로 만나서 얼굴 보고 이야기하며 풀려고 한다.",
+          "weights": {
+            "attachment": 10,
+            "communication": 15,
+            "pace": 0,
+            "conflict": 15,
+            "independence": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "시간을 두고 각자 생각 정리한 후 다시 이야기한다.",
+          "weights": {
+            "attachment": 0,
+            "communication": 5,
+            "pace": -5,
+            "conflict": -15,
+            "independence": 10,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "먼저 사과하거나 양보해서 빨리 화해한다.",
+          "weights": {
+            "attachment": 15,
+            "communication": 0,
+            "pace": 10,
+            "conflict": 10,
+            "independence": -10,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "카톡으로 길게 설명하면서 내 의견을 설득하려 한다.",
+          "weights": {
+            "attachment": -5,
+            "communication": 12,
+            "pace": 0,
+            "conflict": 5,
+            "independence": 5,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "연인이 SNS에 과거 이성 친구와 찍은 사진을 아직 올려두고 있다. 너는?",
+      "options": [
+        {
+          "text": "과거 사진이니 상관없다고 생각하고 신경 쓰지 않는다.",
+          "weights": {
+            "attachment": 0,
+            "communication": 0,
+            "pace": 0,
+            "conflict": 0,
+            "independence": 12,
+            "jealousy": 15
+          }
+        },
+        {
+          "text": "조금 불편해서 '그 사진 아직 있네?'라고 가볍게 언급한다.",
+          "weights": {
+            "attachment": 5,
+            "communication": 10,
+            "pace": 0,
+            "conflict": 5,
+            "independence": 0,
+            "jealousy": -10
+          }
+        },
+        {
+          "text": "지워달라고 직접 요청한다.",
+          "weights": {
+            "attachment": 0,
+            "communication": -5,
+            "pace": 0,
+            "conflict": 10,
+            "independence": -12,
+            "jealousy": -15
+          }
+        },
+        {
+          "text": "말은 안 하지만 계속 신경 쓰여서 상대 SNS를 자주 확인한다.",
+          "weights": {
+            "attachment": -8,
+            "communication": -10,
+            "pace": 0,
+            "conflict": 0,
+            "independence": 8,
+            "jealousy": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "100일 기념일이 다가오는데, 너는 어떻게 준비할까?",
+      "options": [
+        {
+          "text": "서로 부담 없이 작은 선물이나 데이트로 가볍게 넘긴다.",
+          "weights": {
+            "attachment": 5,
+            "communication": 8,
+            "pace": -10,
+            "conflict": 0,
+            "independence": 12,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "특별한 날이니 미리 계획 세워서 꽃다발이나 커플 아이템을 준비한다.",
+          "weights": {
+            "attachment": 12,
+            "communication": 5,
+            "pace": 12,
+            "conflict": 0,
+            "independence": -8,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "기념일은 그냥 평소처럼 만나자고 제안한다.",
+          "weights": {
+            "attachment": -10,
+            "communication": 10,
+            "pace": -15,
+            "conflict": 5,
+            "independence": 15,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "상대가 원하는 대로 맞춰주려고 먼저 물어본다.",
+          "weights": {
+            "attachment": 10,
+            "communication": 15,
+            "pace": 5,
+            "conflict": 0,
+            "independence": -12,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "연인이 갑자기 '요즘 너무 붙어다니는 것 같아, 나 혼자 시간도 좀 갖고 싶어'라고 말했다. 너는?",
+      "options": [
+        {
+          "text": "이해하고 '그래, 나도 좀 쉴게' 하며 거리를 둔다.",
+          "weights": {
+            "attachment": -12,
+            "communication": 5,
+            "pace": 0,
+            "conflict": 0,
+            "independence": 15,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "왜 그런지 자세히 물어보고 대화를 통해 조율한다.",
+          "weights": {
+            "attachment": 8,
+            "communication": 15,
+            "pace": 0,
+            "conflict": 10,
+            "independence": 5,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "상처받아서 '그럼 나도 안 볼게'라고 퉁명스럽게 답한다.",
+          "weights": {
+            "attachment": 15,
+            "communication": -12,
+            "pace": 0,
+            "conflict": -10,
+            "independence": -15,
+            "jealousy": 5
+          }
+        },
+        {
+          "text": "조금 서운하지만 괜찮다고 하고, 다음 데이트 때 더 애교를 부린다.",
+          "weights": {
+            "attachment": 12,
+            "communication": 0,
+            "pace": 8,
+            "conflict": -5,
+            "independence": -10,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "연락 빈도가 점점 줄어드는 상대에게 너는 어떻게 대처할까?",
+      "options": [
+        {
+          "text": "나도 자연스럽게 연락을 줄이고 상대가 먼저 연락 올 때까지 기다린다.",
+          "weights": {
+            "attachment": -15,
+            "communication": -10,
+            "pace": -5,
+            "conflict": 0,
+            "independence": 12,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "'요즘 연락이 적어진 것 같아, 바빠?'라고 솔직하게 물어본다.",
+          "weights": {
+            "attachment": 10,
+            "communication": 15,
+            "pace": 0,
+            "conflict": 8,
+            "independence": 0,
+            "jealousy": 5
+          }
+        },
+        {
+          "text": "더 자주 연락해서 관심을 표현한다.",
+          "weights": {
+            "attachment": 15,
+            "communication": 5,
+            "pace": 10,
+            "conflict": 0,
+            "independence": -12,
+            "jealousy": 8
+          }
+        },
+        {
+          "text": "연락 줄이는 게 관계를 식히는 신호일까 불안해서 친구에게 상담한다.",
+          "weights": {
+            "attachment": 5,
+            "communication": -8,
+            "pace": 0,
+            "conflict": 0,
+            "independence": 10,
+            "jealousy": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "연인이 시험 기간이라 공부한다고 연락을 거의 안 한다. 너는?",
+      "options": [
+        {
+          "text": "응원 메시지 한 번 보내고 공부에 집중할 수 있게 조용히 기다린다.",
+          "weights": {
+            "attachment": 0,
+            "communication": 5,
+            "pace": -8,
+            "conflict": 0,
+            "independence": 15,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "가끔 '화이팅' 메시지를 보내고, 시험 끝나면 만나자고 한다.",
+          "weights": {
+            "attachment": 10,
+            "communication": 12,
+            "pace": 5,
+            "conflict": 0,
+            "independence": 5,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "공부한다고 연락 안 하는 게 서운해서 '나도 바쁜데..'라고 투덜거린다.",
+          "weights": {
+            "attachment": 12,
+            "communication": -10,
+            "pace": 0,
+            "conflict": 10,
+            "independence": -10,
+            "jealousy": 10
+          }
+        },
+        {
+          "text": "나도 공부에 집중하면서 자연스럽게 연락을 최소화한다.",
+          "weights": {
+            "attachment": -5,
+            "communication": 0,
+            "pace": -10,
+            "conflict": 0,
+            "independence": 12,
+            "jealousy": 0
+          }
+        }
+      ]
+    }
+  ]
+}

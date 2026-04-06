@@ -1,0 +1,506 @@
+{
+  "week_label": "2026-W15-openapi",
+  "title": "이번 주의 연애 질문",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "첫 연애 상대와의 기념일에 어떤 계획을 세우시겠어요?",
+      "options": [
+        {
+          "text": "로맨틱한 저녁 식사와 편지를 써서 감동을 주려 한다.",
+          "weights": {
+            "attachment": 5,
+            "pace": 10,
+            "jealousy": 0,
+            "conflict": 0,
+            "independence": 0,
+            "communication": 0
+          }
+        },
+        {
+          "text": "둘 다 바빠서 빠르게 만나 간단히 기념한다.",
+          "weights": {
+            "attachment": 0,
+            "pace": -10,
+            "jealousy": 5,
+            "conflict": 0,
+            "independence": 0,
+            "communication": 0
+          }
+        },
+        {
+          "text": "친구들도 불러서 파티 형태로 한다.",
+          "weights": {
+            "attachment": 0,
+            "pace": 0,
+            "jealousy": 0,
+            "conflict": 5,
+            "independence": 5,
+            "communication": 0
+          }
+        },
+        {
+          "text": "별로 특별한 계획 없이 자연스럽게 하루를 보낸다.",
+          "weights": {
+            "attachment": -5,
+            "pace": 0,
+            "jealousy": -5,
+            "conflict": 0,
+            "independence": 0,
+            "communication": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "썸남/썸녀가 다른 이성과 어울리는 모습이 자주 보인다면?",
+      "options": [
+        {
+          "text": "직접 만나 생각을 확인하고 관계를 정리한다.",
+          "weights": {
+            "jealousy": -10,
+            "communication": 10,
+            "conflict": 0,
+            "attachment": 0,
+            "independence": 0,
+            "pace": 0
+          }
+        },
+        {
+          "text": "상대의 행동을 이해하고 기다리기로 한다.",
+          "weights": {
+            "jealousy": -5,
+            "attachment": 10,
+            "conflict": -5,
+            "independence": 0,
+            "pace": 0,
+            "communication": 0
+          }
+        },
+        {
+          "text": "이러한 상황이 싫어 상대와 거리를 둔다.",
+          "weights": {
+            "jealousy": 5,
+            "communication": -10,
+            "conflict": 5,
+            "attachment": 0,
+            "independence": 0,
+            "pace": 0
+          }
+        },
+        {
+          "text": "별 생각 없이 스스로도 다른 사람들과 어울린다.",
+          "weights": {
+            "jealousy": 10,
+            "attachment": -5,
+            "conflict": 0,
+            "independence": 5,
+            "pace": 0,
+            "communication": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "상대가 SNS에 당신과의 사진을 자주 올린다면?",
+      "options": [
+        {
+          "text": "반갑게 댓글을 남긴다.",
+          "weights": {
+            "attachment": 10,
+            "communication": 10,
+            "conflict": 0,
+            "independence": 0,
+            "pace": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "별로 간섭하지 않고 대수롭지 않게 본다.",
+          "weights": {
+            "attachment": -5,
+            "independence": 10,
+            "conflict": 0,
+            "pace": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "가끔은 그만 올리라고 요청한다.",
+          "weights": {
+            "independence": 5,
+            "communication": -5,
+            "conflict": -5,
+            "pace": 0,
+            "attachment": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "거부감이 들고 알림을 끈다.",
+          "weights": {
+            "independence": 5,
+            "attachment": -10,
+            "conflict": 5,
+            "pace": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "시험 기간에 연인이 자꾸 만나자고 하면?",
+      "options": [
+        {
+          "text": "시험 준비가 우선이라 거절한다.",
+          "weights": {
+            "independence": 10,
+            "pace": -5,
+            "communication": 0,
+            "conflict": 0,
+            "attachment": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "시험공부와 데이트를 병행한다.",
+          "weights": {
+            "pace": 10,
+            "conflict": 5,
+            "independence": 0,
+            "attachment": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "상대방에게 시험 기간임을 이해시킨다.",
+          "weights": {
+            "communication": 10,
+            "conflict": -5,
+            "independence": 0,
+            "pace": 0,
+            "attachment": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "시험 공부보다 만남을 우선시한다.",
+          "weights": {
+            "pace": 5,
+            "attachment": 5,
+            "independence": -10,
+            "conflict": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "연인이 이성 친구와 단둘이 영화를 본다면?",
+      "options": [
+        {
+          "text": "편하게 허락하고 신경 쓰지 않는다.",
+          "weights": {
+            "jealousy": -10,
+            "attachment": 5,
+            "conflict": 0,
+            "independence": 0,
+            "pace": 0,
+            "communication": 0
+          }
+        },
+        {
+          "text": "이해는 하지만 다소 불편함을 느낀다.",
+          "weights": {
+            "jealousy": 5,
+            "attachment": 0,
+            "conflict": 5,
+            "independence": 0,
+            "pace": 0,
+            "communication": 0
+          }
+        },
+        {
+          "text": "반대하며 다른 방법을 제안한다.",
+          "weights": {
+            "jealousy": 10,
+            "communication": 5,
+            "conflict": 0,
+            "independence": 0,
+            "pace": 0,
+            "attachment": 0
+          }
+        },
+        {
+          "text": "노골적으로 질투하며 불쾌함을 드러낸다.",
+          "weights": {
+            "jealousy": 15,
+            "conflict": -5,
+            "attachment": -5,
+            "independence": 0,
+            "pace": 0,
+            "communication": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "데이트 비용을 어떻게 나누는 것이 좋을까요?",
+      "options": [
+        {
+          "text": "각자 자신이 쓴 만큼 정확하게 나눈다.",
+          "weights": {
+            "independence": 10,
+            "attachment": -5,
+            "conflict": 0,
+            "pace": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "번갈아가며 서로 낸다.",
+          "weights": {
+            "attachment": 5,
+            "pace": 5,
+            "independence": 0,
+            "conflict": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "큰 금액은 보통 같이 내고 세부적인 건 적당히 맞춘다.",
+          "weights": {
+            "communication": 5,
+            "pace": 0,
+            "independence": -10,
+            "conflict": 0,
+            "attachment": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "상대가 더 많이 내주길 바란다.",
+          "weights": {
+            "independence": -10,
+            "attachment": 5,
+            "pace": 0,
+            "conflict": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "이별 후 친구로 지낼 수 있는 상황이라면?",
+      "options": [
+        {
+          "text": "시간을 두고 친구로 남는다.",
+          "weights": {
+            "attachment": -5,
+            "conflict": 5,
+            "independence": 5,
+            "pace": -5,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "적극적으로 친구가 되어 계속 만난다.",
+          "weights": {
+            "pace": 10,
+            "attachment": 5,
+            "conflict": -5,
+            "independence": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "친구로 지내야 한다는 것이 어렵다.",
+          "weights": {
+            "attachment": -5,
+            "conflict": -10,
+            "independence": -5,
+            "pace": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "이별 후에는 완전히 끊는다.",
+          "weights": {
+            "attachment": -10,
+            "independence": 10,
+            "pace": 0,
+            "conflict": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "연인의 친구들과의 여행에 초대된다면?",
+      "options": [
+        {
+          "text": "흔쾌히 함께 여행을 간다.",
+          "weights": {
+            "independence": -5,
+            "conflict": -5,
+            "communication": 10,
+            "pace": 0,
+            "attachment": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "비용과 시간이 걸려 고민스럽다.",
+          "weights": {
+            "independence": 5,
+            "pace": 0,
+            "conflict": 5,
+            "communication": -5,
+            "attachment": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "연인과의 시간을 망치고 싶지 않아 조용히 거절한다.",
+          "weights": {
+            "independence": 10,
+            "conflict": 5,
+            "pace": 0,
+            "communication": 0,
+            "attachment": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "적극적으로 분위기를 즐기며 함께 한다.",
+          "weights": {
+            "conflict": -5,
+            "communication": 5,
+            "pace": 5,
+            "attachment": 0,
+            "independence": 0,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "연인이 어떤 부분에서 실망스러운 모습을 보인다면?",
+      "options": [
+        {
+          "text": "직접 이야기하여 개선을 바란다.",
+          "weights": {
+            "communication": 10,
+            "conflict": 10,
+            "attachment": 0,
+            "independence": 0,
+            "pace": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "조용히 혼자서 고민한다.",
+          "weights": {
+            "conflict": -10,
+            "attachment": -5,
+            "communication": -10,
+            "independence": 0,
+            "pace": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "기다리며 상대가 변화할 기회를 준다.",
+          "weights": {
+            "attachment": 5,
+            "pace": -5,
+            "conflict": 5,
+            "independence": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "상대와의 거리를 당분간 더 둔다.",
+          "weights": {
+            "independence": 5,
+            "conflict": 10,
+            "communication": -5,
+            "attachment": 0,
+            "pace": 0,
+            "jealousy": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "연인이 갑자기 연락 두절되는 상황이라면?",
+      "options": [
+        {
+          "text": "다른 일에 집중하려고 노력한다.",
+          "weights": {
+            "attachment": 0,
+            "independence": 10,
+            "jealousy": -5,
+            "conflict": 0,
+            "pace": -5,
+            "communication": 0
+          }
+        },
+        {
+          "text": "계속해서 연락하며 상황을 파악하려 한다.",
+          "weights": {
+            "jealousy": 10,
+            "communication": 10,
+            "conflict": 0,
+            "attachment": 0,
+            "independence": 0,
+            "pace": 0
+          }
+        },
+        {
+          "text": "잠시 기다렸다가 자연스럽게 다시 연락한다.",
+          "weights": {
+            "attachment": 10,
+            "pace": -10,
+            "conflict": 0,
+            "independence": 0,
+            "communication": 0,
+            "jealousy": 0
+          }
+        },
+        {
+          "text": "연락 두절을 받아들여 관계를 정리한다.",
+          "weights": {
+            "independence": 10,
+            "jealousy": 5,
+            "attachment": -5,
+            "conflict": 0,
+            "pace": 0,
+            "communication": 0
+          }
+        }
+      ]
+    }
+  ]
+}

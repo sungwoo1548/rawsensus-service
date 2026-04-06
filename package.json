@@ -1,0 +1,26 @@
+{
+  "name": "rawsensus-data",
+  "version": "1.0.0",
+  "description": "Rawsensus 설문 생성 데이터 파이프라인",
+  "type": "module",
+  "scripts": {
+    "seed": "npx tsx scripts/generate-seed.ts",
+    "seed:openai": "npx tsx scripts/generate-seed.ts --provider=openai",
+    "seed:claude": "npx tsx scripts/generate-seed.ts --provider=claude",
+    "seed:compare": "npx tsx scripts/generate-seed.ts --provider=all",
+    "validate": "npx tsx scripts/validate-questions.ts",
+    "insert": "npx tsx scripts/insert-to-db.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.82.0",
+    "openai": "^6.33.0"
+  }
+}
