@@ -1,4 +1,5 @@
 import React from "react";
+import { exercises } from "../practice/practiceCatalog";
 import { tasteSelections } from "../taste/flavour";
 import { products } from "../taste/products";
 import { CloudCheck, CloudOff, CloudUpload, RefreshCw } from "lucide-react";
@@ -6,8 +7,9 @@ import Button from "../../ui/Button";
 import "./sync.css";
 
 const messages = {
+  400: "저장할 수 없는 항목이 있어요. 작성한 내용을 확인해 주세요.",
   401: "로그인 정보를 확인하지 못했어요. 다시 로그인해 주세요.",
-  413: "사진이나 취향 기록이 너무 커요. 용량을 줄여 주세요.",
+  413: "사진이나 기록이 너무 커요. 용량을 줄여 주세요.",
   415: "저장할 수 없는 사진이에요. 사진을 바꿔 주세요.",
   422: "이 기기에 원본 사진이 없어요. 식사 기록에서 사진을 바꾸거나 빼 주세요.",
 };
@@ -63,12 +65,21 @@ export function SyncStatus({ sync, retry, compact = false }) {
 
 function Conflict({ conflict, retry }) {
   const { key, version, local, remote } = conflict;
+  const [kind, target] = key.split(":");
+  const product = exercises.find((x) => x.id === target)?.name;
+  const subject = {
+    meal: "같은 식사를",
+    taste: "입맛을",
+    heart: "좋아요를",
+    bookmark: "북마크를",
+    comment: "댓글을",
+    draft: product + " 연습 초안을",
+    attempt: product + " 연습 기록을",
+  }[kind];
   const choose = (keepLocal) => retry({ key, version, keepLocal, local });
   return (
     <>
-      <b>
-        다른 기기에서도 {key === "taste" ? "입맛을" : "같은 식사를"} 수정했어요
-      </b>
+      <b>다른 기기에서도 {subject} 수정했어요</b>
       <p>어떤 내용을 남길까요? 선택한 내용이 두 기기에 반영돼요.</p>
       <div className="sync-choices">
         <Button onClick={() => choose(false)}>
@@ -82,6 +93,18 @@ function Conflict({ conflict, retry }) {
   );
 }
 function summary(entry) {
+  if (typeof entry.active === "boolean") return entry.active ? "표시" : "해제";
+  if (entry.text) return entry.text;
+  if (entry.draft === null) return "초안 없음";
+  const tasting = entry.draft ?? entry;
+  if (tasting.values)
+    return [
+      tasting.note,
+      tasting.condition,
+      tasting.values.map((n) => n ?? "–").join(" / "),
+    ]
+      .filter(Boolean)
+      .join(" · ");
   if (entry.dish)
     return [
       entry.dish,

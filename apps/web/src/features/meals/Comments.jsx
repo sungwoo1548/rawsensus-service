@@ -1,10 +1,11 @@
 import Button from "../../ui/Button";
 import React from "react";
+import { localRecordId } from "./recordId";
 export default function Comments({ m, name, data, save }) {
   return (
     <>
       {data.comments[m.id]?.map((c, i) => (
-        <p key={i}>
+        <p key={c.id ?? i}>
           <b>{c.author}　</b>
           {c.text}
         </p>
@@ -18,15 +19,15 @@ export default function Comments({ m, name, data, save }) {
           ).trim();
           if (!text) return;
           if (
-            save({
+            save(({ comments }) => ({
               comments: {
-                ...data.comments,
+                ...comments,
                 [m.id]: [
-                  ...(data.comments[m.id] || []),
-                  { author: name, text, time: Date.now() },
+                  ...(comments[m.id] || []),
+                  { id: localRecordId(), author: name, text, time: Date.now() },
                 ],
               },
-            })
+            }))
           )
             e.currentTarget.reset();
         }}

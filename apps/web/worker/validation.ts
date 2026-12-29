@@ -50,7 +50,7 @@ export function timestamp(value: unknown): value is number {
   return integer(value, 1, 8_640_000_000_000_000);
 }
 
-export function payload(source: string) {
+export function payload(source: string, keyed = false) {
   let parsed: unknown;
   try {
     parsed = JSON.parse(source);
@@ -58,11 +58,21 @@ export function payload(source: string) {
     reject();
   }
   if (
-    !fields(parsed, ["version", "data"]) ||
+    !fields(
+      parsed,
+      keyed
+        ? ["key", "version", "data", "clearDraftVersion"]
+        : ["version", "data"],
+    ) ||
     !integer(parsed.version, 0, Number.MAX_SAFE_INTEGER - 1)
   )
     reject();
-  return { version: parsed.version, data: parsed.data };
+  return {
+    key: parsed.key,
+    version: parsed.version,
+    data: parsed.data,
+    clearDraftVersion: parsed.clearDraftVersion,
+  };
 }
 
 // Bound the stream even when the client has not supplied a length.

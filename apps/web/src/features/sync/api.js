@@ -73,21 +73,25 @@ export async function loadPhoto(user, meal, legacy) {
 
 export async function writeRecord(user, entry, signal) {
   const { key, data, version, previousPhoto } = entry;
-  const payload = JSON.stringify({ data, version });
-  if (key === "taste") {
+  if (!key.startsWith("meal:")) {
+    const taste = key === "taste";
     return callApi(
       user,
-      "taste",
+      taste ? "taste" : "activity",
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: payload,
+        body: JSON.stringify(
+          taste
+            ? { data, version }
+            : { key, data, version, clearDraftVersion: entry.clear?.version },
+        ),
       },
       signal,
     );
   }
   const body = new FormData();
-  body.append("payload", payload);
+  body.append("payload", JSON.stringify({ data, version }));
   if (data.photoKey && data.photoKey !== previousPhoto) {
     const image = await localPhoto(user, data.photoKey, !version);
     if (

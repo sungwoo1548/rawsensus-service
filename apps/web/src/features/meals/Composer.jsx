@@ -7,11 +7,7 @@ import { LockKeyhole } from "lucide-react";
 import { axes } from "../guide/catalog";
 import MealFields from "./MealFields";
 import RatingFields from "./RatingFields";
-
-// Some phones preview the site over local HTTP, where randomUUID is unavailable.
-const localRecordId = () =>
-  crypto.randomUUID?.() ??
-  "local-" + crypto.getRandomValues(new Uint32Array(4)).join("-");
+import { localRecordId } from "./recordId";
 
 const draftId = (m) => m?.id || "new";
 const clean = (m) => ({

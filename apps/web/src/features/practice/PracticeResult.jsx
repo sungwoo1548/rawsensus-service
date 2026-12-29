@@ -56,7 +56,7 @@ export default function PracticeResult({
             지난 시식 노트 {attempts.length - 1}개 <ChevronDown size={16} />
           </summary>
           {attempts.slice(1).map((attempt) => (
-            <div key={attempt.time}>
+            <div key={attempt.id ?? attempt.time}>
               <b>
                 {new Date(attempt.time).toLocaleDateString("ko-KR")}　
                 {attempt.condition}

@@ -1,8 +1,8 @@
 export function toggleBookmark(data, save, id) {
-  const ids = data.saved ?? [];
-  return save({
-    saved: ids.includes(id)
-      ? ids.filter((value) => value !== id)
-      : [...ids, id],
-  });
+  const remove = data.saved?.includes(id);
+  return save(({ saved = [] }) => ({
+    saved: remove
+      ? saved.filter((value) => value !== id)
+      : [...new Set([...saved, id])],
+  }));
 }

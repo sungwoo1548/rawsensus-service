@@ -22,7 +22,7 @@ export default function Overlay({ nav, journal, composer, user, auth }) {
   function transferred(journal) {
     imported(journal);
     view("journal");
-    toast("기록을 옮겼어요. 식사와 취향을 서버에 저장 중이에요.");
+    toast("기록을 옮겼어요. 내 계정에 저장 중이에요.");
   }
   return (
     <Sheet close={close} title={titles[modal]}>

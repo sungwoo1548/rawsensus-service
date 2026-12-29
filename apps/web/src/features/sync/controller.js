@@ -1,3 +1,4 @@
+import { pairCompletions } from "./activities";
 import { callApi, writeRecord } from "./api";
 import { acknowledged, mergeRemote, pending } from "./records";
 
@@ -32,11 +33,21 @@ export function syncController({ user, read, commit, report }) {
           conflicts = merged.conflicts;
           commit(merged.next);
         }
-        for (const entry of remaining()) {
+        for (const entry of pairCompletions(remaining())) {
           if (signal.aborted || pull) break;
           try {
-            const { version } = await writeRecord(user, entry, signal);
-            if (!signal.aborted) commit(acknowledged(read(), entry, version));
+            const { version, draftVersion } = await writeRecord(
+              user,
+              entry,
+              signal,
+            );
+            if (signal.aborted) return;
+            const next = acknowledged(read(), entry, version);
+            commit(
+              entry.clear && draftVersion
+                ? acknowledged(next, entry.clear, draftVersion)
+                : next,
+            );
           } catch (error) {
             if (error.status === 409 && ++attempts <= 3) {
               pull = true;
@@ -44,10 +55,9 @@ export function syncController({ user, read, commit, report }) {
             }
             // An unreadable local photo must not block unrelated meals.
             if (![400, 413, 415, 422].includes(error.status)) throw error;
-            failed.set(entry.key, {
-              status: error.status,
-              dish: entry.data.dish,
-            });
+            const issue = { status: error.status, dish: entry.data.dish };
+            failed.set(entry.key, issue);
+            if (entry.clear) failed.set(entry.clear.key, issue);
           }
         }
       } while (!signal.aborted && (pull || remaining().length));

@@ -6,6 +6,7 @@ const authTests = [
   "**/sync.spec.js",
   "**/persistence.spec.js",
   "**/api.spec.js",
+  "**/activity.spec.js",
 ];
 export default defineConfig({
   testDir: "./tests",

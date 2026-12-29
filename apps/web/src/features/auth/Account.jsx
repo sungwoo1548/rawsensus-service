@@ -73,7 +73,7 @@ export default function Account({
           <p>
             {user
               ? user.email
-              : "로그인하면 다른 기기에서도 식사와 입맛을 볼 수 있어요."}
+              : "로그인하면 다른 기기에서도 내 기록을 이어 볼 수 있어요."}
           </p>
         </div>
       </div>
@@ -82,9 +82,9 @@ export default function Account({
         <div className="guest-move">
           <b>비회원으로 남긴 기록이 있어요</b>
           <p>
-            이 브라우저의 식사 {guest.meals.length}건과 취향, 평가 등 모든
-            비회원 기록을 내 계정으로 옮길 수 있어요. 식사·사진과 취향은 서버에
-            저장돼요. 옮기면 비회원 목록은 비워져요.
+            식사 {guest.meals.length}건과 취향, 평가 연습, 댓글, 좋아요와
+            북마크를 내 계정에 저장해요. 옮기면 이 브라우저의 비회원 목록은
+            비워져요.
           </p>
           <Button disabled={busy} onClick={transfer}>
             <NotebookText size={17} />
@@ -100,8 +100,8 @@ export default function Account({
       </Button>
       <p className="device-note">
         {user
-          ? "식사와 사진, 입맛 찾기와 한 입 질문은 내 계정에만 저장돼요. 평가 연습·댓글·책갈피는 이 브라우저에 남아요."
-          : "비회원 기록은 이 브라우저에만 남아요. 로그인 후 직접 옮기면 식사·사진과 취향이 서버에 저장돼요."}
+          ? "식사와 사진, 취향, 평가 연습, 댓글, 좋아요와 북마크는 내 계정에 저장돼요. 댓글도 나만 볼 수 있어요."
+          : "비회원 기록은 이 브라우저에만 남아요. 로그인 후 빈 계정으로 직접 옮길 수 있어요."}
       </p>
       {!auth && (
         <p role="alert">

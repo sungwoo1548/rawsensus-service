@@ -95,7 +95,7 @@ test("a stale draft never silently overwrites a newer meal on another device", a
     await second.close();
   }
 });
-test("an earlier browser-only account journal is uploaded once, without leaking comments", async ({
+test("old browser journal uploads timed activities once and keeps untimed samples local", async ({
   page,
 }) => {
   await login(page);
@@ -110,7 +110,25 @@ test("an earlier browser-only account journal is uploaded once, without leaking 
       answers: {},
       history: [],
       polls: [{ time: Date.now(), q: 0, value: "라떼" }],
-      comments: { old: [{ text: "비공개" }] },
+      comments: {
+        old: [
+          { text: "비공개" },
+          { author: "나", text: "잘 먹었습니다", time: 1720000000000 },
+          { author: "나", text: "잘 먹었습니다", time: 1720000000000 },
+        ],
+      },
+      hearts: { old: true },
+      saved: ["old"],
+      shinPractice: {
+        attempts: [
+          {
+            time: 1720000000000,
+            values: [1, 2, 3, 4, 5],
+            condition: "",
+            note: "신라면 기억",
+          },
+        ],
+      },
       meals: [
         {
           id: "old",
@@ -136,4 +154,20 @@ test("an earlier browser-only account journal is uploaded once, without leaking 
   expect(server.meals.find((m) => m.data.id === "old").version).toBe(1);
   expect(server.taste.data.polls[0].value).toBe("라떼");
   expect(JSON.stringify(server)).not.toContain("비공개");
+  expect(server.activities).toHaveLength(5);
+  expect(server.activities.every((row) => row.version === 1)).toBe(true);
+  expect(
+    server.activities.filter((row) => row.data.text === "잘 먹었습니다"),
+  ).toHaveLength(2);
+  expect(server.activities.map((row) => row.key)).toEqual(
+    expect.arrayContaining([
+      "heart:old",
+      "bookmark:old",
+      expect.stringMatching(/^attempt:shin:/),
+    ]),
+  );
+  await synced(page);
+  await expect(page.locator(".feed")).toContainText("수제비");
+  await button(page, "내 식사").click();
+  await expect(page.locator(".stats")).toContainText("25 P");
 });

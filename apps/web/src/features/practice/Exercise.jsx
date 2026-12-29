@@ -2,12 +2,22 @@ import React, { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProductPack } from "../../ui/ProductPack";
 import Button from "../../ui/Button";
-import { firstPracticePoints } from "./practiceCatalog";
+import { useAccount } from "../sync/AccountContext";
+import { localRecordId } from "../meals/recordId";
+import { practiceRecords, firstPracticePoints } from "./practiceCatalog";
 import PracticeResult from "./PracticeResult";
 import SensoryScale from "./SensoryScale";
 import WriteNote from "./WriteNote";
 
+const statusText = {
+  saving: "계정에 저장 중…",
+  synced: "내 계정과 동기화됨",
+  error: "기기에 저장됨 · 닫고 다시 시도해 주세요.",
+  conflict: "닫고 남길 기록을 선택해 주세요.",
+};
+
 export default function Exercise({ records, exercise, save, close }) {
+  const { user, syncState } = useAccount();
   const { id, group, name } = exercise;
   const { traits } = group;
   const { attempts = [], draft } = records[id] || {};
@@ -21,15 +31,18 @@ export default function Exercise({ records, exercise, save, close }) {
   const [earned, setEarned] = useState(false);
   const [error, setError] = useState(false);
   const scroll = useRef(null);
-  const store = (patch) => {
-    const success = save({
-      practices: { ...records, [id]: { attempts, ...patch } },
+  const store = (draft, completed = null) => {
+    const success = save((journal) => {
+      const latest = practiceRecords(journal);
+      const history = latest[id]?.attempts ?? [];
+      const attempts = completed ? [completed, ...history] : history;
+      return { practices: { ...latest, [id]: { attempts, draft } } };
     });
     setError(!success);
     return success;
   };
   const change = (patch) => {
-    if (store({ draft: { ...current, ...patch } }) && patch.step !== undefined)
+    if (store({ ...current, ...patch }) && patch.step !== undefined)
       scroll.current?.scrollTo(0, 0);
   };
   const count = current.values.filter(Boolean).length;
@@ -40,13 +53,13 @@ export default function Exercise({ records, exercise, save, close }) {
     if (!ready) return;
     if (!writing) return change({ step: 1 });
     const record = {
+      id: localRecordId(),
       time: Date.now(),
       values: current.values,
       condition: current.condition,
       note: current.note.trim(),
     };
-    if (store({ attempts: [record, ...attempts], draft: null }))
-      setEarned(!attempts.length);
+    if (store(null, record)) setEarned(!attempts.length);
   };
   return (
     <div className="practice">
@@ -59,7 +72,7 @@ export default function Exercise({ records, exercise, save, close }) {
         <PracticeResult
           {...{ attempts, earned, close, exercise }}
           restart={() => {
-            if (store({ draft: blank })) setEarned(false);
+            if (store(blank)) setEarned(false);
           }}
         />
       ) : (
@@ -88,7 +101,7 @@ export default function Exercise({ records, exercise, save, close }) {
               <Button
                 className="practice-return"
                 type="button"
-                onClick={() => store({ draft: null })}
+                onClick={() => store(null)}
               >
                 이번 연습 취소하고 기록 보기
               </Button>
@@ -119,7 +132,7 @@ export default function Exercise({ records, exercise, save, close }) {
             {!attempts.length
               ? "첫 완료 시 활동 명성 +" + firstPracticePoints + " P · "
               : ""}
-            이 브라우저에만 저장돼요.
+            {user ? statusText[syncState] : "이 브라우저에만 저장돼요."}
           </small>
         </>
       )}

@@ -103,7 +103,9 @@ export default function FeedCard({
           <Button
             aria-pressed={liked}
             aria-label={m.dish + " 좋아요"}
-            onClick={() => save({ hearts: { ...data.hearts, [m.id]: !liked } })}
+            onClick={() =>
+              save(({ hearts }) => ({ hearts: { ...hearts, [m.id]: !liked } }))
+            }
           >
             <Heart size={21} fill={liked ? "currentColor" : "none"} />
             좋아요

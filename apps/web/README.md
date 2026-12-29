@@ -49,18 +49,20 @@ Rawsensus가 작성한 연습용 관능 평가표다. 향미와 식감을 구분
 
 ## 실제 데모 데이터
 
-비회원의 기존 localStorage 키는 `wse1`, Google 로그인 후에는 `rawsensus:v1:<uid>`다. 아래는 축약 예시다. 로그인 후에는 Firebase 인증을 거쳐 식사와 취향을 D1에 저장한다. 로컬의 cloud 필드는 식사별 버전, 사진 키, 전송 대기 여부와 취향 버전을 보관한다. 사진 원본과 댓글, 연습 내역은 기록 API에 전송하지 않는다. [계정 동작](../../docs/operations.md)을 참조한다.
+비회원의 기존 localStorage 키는 `wse1`, Google 로그인 후에는 `rawsensus:v1:<uid>`다. 아래는 축약 예시다. 로그인 후에는 Firebase 인증을 거쳐 식사, 취향, 평가 연습, 댓글, 좋아요와 북마크를 D1에 저장한다. 로컬의 cloud 필드는 항목별 버전과 전송 대기 여부, 식사 사진 키를 보관한다. 제품의 가상 평가 예시와 Plus 체험 상태는 전송하지 않는다. [계정 동작](../../docs/operations.md)을 참조한다.
 
 ```json
 {
-  "practices":{"shin":{"draft":null,"attempts":[{"time":1798440000000,"values":[3,5,2,4,3],"condition":"기본 조리","note":"삼키고 나니 구수한 향이 남았다."}]}},
+  "practices":{"shin":{"draft":null,"attempts":[{"id":"a1","time":1798440000000,"values":[3,5,2,4,3],"condition":"기본 조리","note":"삼키고 나니 구수한 향이 남았다."}]}},
   "tasteProgress":null,
   "tastePreferences":{"heat":{"anchor":"shin","direction":"less"},"sweetness":{"anchor":"coke","direction":"same"},"saltiness":{"anchor":"pocachip","direction":"any"}},
   "answers":{"0":[0,3],"1":[-2],"2":[1]},
   "history":[{"time":1798440000000,"answers":{"0":[0,3]},"variant":0}],
   "polls":[{"q":0,"value":"라떼","time":1798440000000}],
   "meals":[{"id":"m1","time":1798440000000,"place":"연희면옥","dish":"들깨 칼국수","note":"들깨 향이 좋다","scores":[4,5,4,4,null],"likes":true}],
-  "comments":{"m1":[{"author":"비회원","text":"수육과 잘 어울렸다","time":1798440000000}]},
+  "hearts":{"m1":true},
+  "saved":["m1"],
+  "comments":{"m1":[{"id":"c1","author":"비회원","text":"수육과 잘 어울렸다","time":1798440000000}]},
   "pro":false
 }
 ```
@@ -68,6 +70,7 @@ Rawsensus가 작성한 연습용 관능 평가표다. 향미와 식감을 구분
 - tasteProgress에는 작성 중인 단계(step)와 답변(preferences)을 저장한다. 완료하면 tastePreferences에 최종 답변을 저장하고 history에 reference-v1 이력을 추가한다. anchor는 기준 제품 ID, direction은 less, same, more 중 하나다. any는 강도 무관, unknown은 판단이 어렵다는 뜻이다. 건너뛴 항목은 최종 답변에서 제외한다.
 - 기존 시안의 answers는 라면·탄산음료·과자 순서로 0부터 시작하며 제품 번호도 0부터다. -1은 선호 제품 없음, -2는 미경험, 빈 값은 미응답이다. 선택 즉시 저장하고 완료하면 history에 스냅샷을 추가한다. 현재 버전은 제품 순서 변경 시 데이터 이관이 필요하다.
 - scores는 재료·조리·조화·개성·일관성 순서로 1~5점이다. 보류는 null이다. likes는 재방문 희망 표시이며 미체크는 부정 평가로 쓰지 않는다.
+- hearts는 피드의 좋아요, saved는 저장한 식사와 가이드 식당의 ID 목록이다. 댓글과 연습 완료 기록은 건마다 ID를 부여해 별도로 전송한다. 예시 게시물에 남긴 댓글도 본인만 볼 수 있다.
 - practices는 제품 ID별로 draft와 attempts를 보관한다. 이전 버전의 shinPractice 데이터는 신라면 기록으로 읽어 다음 연습 저장 시 함께 이관한다. draft는 진행 단계(step), 다섯 항목의 강도(values), 시식 조건(condition), 시식 노트(note)를 담는다. 완료 시 attempts 맨 앞에 시각과 함께 저장하고 draft를 비운다. values는 위 평가표 순서다. 연습을 반복해도 식사 횟수, 입맛 찾기 응답, 피드 게시물은 바뀌지 않는다.
 - 활동 명성은 저장된 실제 식사 기록당 10P에 연습한 제품별로 첫 완료 5P를 더한다. 같은 제품을 다시 평가해도 점수는 한 번만 받는다. 현재 12종으로 최대 60P까지 쌓인다. 50P부터 미식 기록가다. 데모용 예시 기록은 제외한다. 댓글 수와 결제 여부는 무관하다.
 - Plus는 월 4,900원 가설이다. 체험 화면의 재방문 희망자 14/20은 가상 예시다. 실제 추천 정확도와 유료 수요는 미검증이다.

@@ -1,5 +1,5 @@
-// Only these fields travel between devices. Practice, comments, Plus and
-// reactions stay in the browser, outside both API request types.
+import { addActivities, restoreActivities } from "./activities.js";
+
 function tasteOf(journal) {
   const {
     answers = {},
@@ -27,6 +27,7 @@ function records(journal) {
     map.set("taste", taste);
   for (const meal of journal.meals)
     map.set("meal:" + meal.id, { ...meal, photoKey: meal.photoKey ?? null });
+  addActivities(map, journal);
   return map;
 }
 
@@ -40,18 +41,15 @@ function revision(entry, dirty = false) {
 
 export function applyPatch(current, patch) {
   const next = { ...current, ...patch };
-  if (
-    !patch.meals &&
-    !Object.keys(tasteOf({})).some((field) => Object.hasOwn(patch, field))
-  )
-    return next;
-  const cloud = { ...current.cloud };
   const previous = records(current);
-  for (const [key, value] of records(next)) {
-    if (!same(value, previous.get(key)))
-      cloud[key] = { ...cloud[key], dirty: true };
+  const updated = records(next);
+  let cloud;
+  for (const key of new Set([...previous.keys(), ...updated.keys()])) {
+    if (same(previous.get(key), updated.get(key))) continue;
+    cloud ??= { ...current.cloud };
+    cloud[key] = { ...cloud[key], dirty: true };
   }
-  return { ...next, cloud };
+  return cloud ? { ...next, cloud } : next;
 }
 
 export function pending(journal) {
@@ -100,6 +98,8 @@ export function mergeRemote(journal, remote, decision = null) {
       key: "taste",
       data: tasteOf(remote.taste.data),
     });
+  rows.push(...(remote.activities ?? []));
+  if (!rows.length) return { next: journal, conflicts };
   for (const row of rows) {
     const { key, data, version } = row;
     const status = cloud[key];
@@ -127,9 +127,19 @@ export function mergeRemote(journal, remote, decision = null) {
     local.set(key, data);
     cloud[key] = revision(row);
   }
-  const taste = local.get("taste");
-  local.delete("taste");
-  const meals = Array.from(local.values()).sort((a, b) => b.time - a.time);
-  const next = rows.length ? { ...journal, ...taste, meals, cloud } : journal;
+  const meals = [];
+  for (const [key, data] of local)
+    if (key.startsWith("meal:")) meals.push(data);
+  meals.sort((a, b) => b.time - a.time);
+  const activities = remote.activities?.length
+    ? restoreActivities(local, journal)
+    : null;
+  const next = {
+    ...journal,
+    ...local.get("taste"),
+    ...activities,
+    meals,
+    cloud,
+  };
   return { next, conflicts };
 }

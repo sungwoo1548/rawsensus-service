@@ -48,6 +48,7 @@ export function useJournal(user, toast) {
   function save(patch, staleId = undefined) {
     try {
       const latest = readJournal(key);
+      if (typeof patch === "function") patch = patch(latest);
       const next = user ? applyPatch(latest, patch) : { ...latest, ...patch };
       // An edit that started before a refresh must be compared with the
       // new server value before it can claim the newer version.

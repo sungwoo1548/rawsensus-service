@@ -1,3 +1,4 @@
+import { putActivity } from "./activity.ts";
 import { putMeal } from "./meals.ts";
 import { getPhoto } from "./photos.ts";
 import { putTaste } from "./taste.ts";
@@ -14,9 +15,10 @@ type MealRow = {
   photo_key: string | null;
   version: number;
 };
+type ActivityRow = { activity_key: string; version: number; data: string };
 
 async function snapshot(db: D1Database, uid: string) {
-  const [meals, profile] = await db.batch([
+  const [meals, profile, activities] = await db.batch([
     db
       .prepare(
         `SELECT id, meal_time, place, dish, note, likes, scores, photo_key, version
@@ -25,6 +27,11 @@ async function snapshot(db: D1Database, uid: string) {
       .bind(uid),
     db
       .prepare("SELECT data, version FROM taste_profiles WHERE uid = ?")
+      .bind(uid),
+    db
+      .prepare(
+        "SELECT activity_key, data, version FROM journal_activities WHERE uid = ? ORDER BY activity_key",
+      )
       .bind(uid),
   ]);
   const taste = profile.results[0] as
@@ -45,6 +52,13 @@ async function snapshot(db: D1Database, uid: string) {
     taste: taste
       ? { data: JSON.parse(taste.data), version: taste.version }
       : null,
+    activities: (activities.results as ActivityRow[]).map(
+      ({ activity_key, version, data }) => ({
+        key: activity_key,
+        version,
+        data: JSON.parse(data),
+      }),
+    ),
   });
 }
 
@@ -63,6 +77,10 @@ export async function handleJournal(
     if (pathname === "/api/taste") {
       if (request.method !== "PUT") reject(405, "method_not_allowed");
       return await putTaste(request, env.DB, uid);
+    }
+    if (pathname === "/api/activity") {
+      if (request.method !== "PUT") reject(405, "method_not_allowed");
+      return await putActivity(request, env.DB, uid);
     }
     const path = /^\/api\/meals\/([^/]+)(\/photo)?$/.exec(pathname);
     if (!path || !validKey(path[1])) reject(404, "not_found");
