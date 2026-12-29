@@ -7,11 +7,7 @@ const seed = {
   answers: {},
   meals: [],
   pro: false,
-  comments: {
-    demo: [
-      { author: "면러버", text: "들깨를 따로 받아서 중간에 넣어도 맛있어요." },
-    ],
-  },
+  comments: {},
   history: [],
 };
 
@@ -40,6 +36,8 @@ export function moveGuestJournal(destination, expected) {
   const latest = guestJournal(destination);
   if (!latest || JSON.stringify(latest) !== JSON.stringify(expected))
     return null;
+  // A guest transfer never constitutes permission to publish.
+  for (const meal of latest.meals) delete meal.publicAuthor;
   // IndexedDB photo keys stay valid because the journal moves within this browser.
   localStorage.setItem(destination, JSON.stringify(latest));
   localStorage.removeItem(guestKey);

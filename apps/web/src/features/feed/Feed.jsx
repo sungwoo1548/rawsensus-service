@@ -1,48 +1,38 @@
-import Button from "../../ui/Button";
 import React, { useState } from "react";
-import { Map as MapIcon, Heart, Search, X, Bookmark } from "lucide-react";
-import { entries } from "../guide/catalog";
+import { Map as MapIcon, RefreshCw, Search, X } from "lucide-react";
+import Button from "../../ui/Button";
+import EmptyFeed from "./EmptyFeed";
 import FeedCard from "./FeedCard";
-const examples = [1, 2, 3, 4, 0].map((n, i) => {
-  const x = entries[n];
-  return {
-    id: "example-" + x.id,
-    author: ["면러버", "불과 소금", "초밥산책", "오후 한 끼", "서촌생활"][i],
-    dish: x.dish,
-    place: x.name,
-    area: x.area,
-    guide: x.id,
-    avatar: i + 1,
-    img: x.img,
-    note: x.desc,
-  };
-});
+import usePublicFeed from "./usePublicFeed";
+
 export default function Feed({
-  name,
-  practiceLink,
   data,
   save,
   comments,
-  edit,
+  compose,
   openGuide,
   filters,
   setFilters,
   toast,
+  login,
+  view,
 }) {
   const [opened, show] = useState(null);
+  const { posts, mine, error, loading, next, load } = usePublicFeed(data);
   const { tab, query, search } = filters;
   const update = (patch) => setFilters({ ...filters, ...patch });
-  const saved = (m) => data.saved?.includes(m.guide || m.id);
-  const visible = [...data.meals, ...examples].filter(
+  const term = query.toLowerCase().trim();
+  const visible = posts.filter(
     (m) =>
-      (tab === 0 || (tab === 1 ? data.hearts?.[m.id] : saved(m))) &&
-      [m.place, m.dish, m.note, m.author || name, m.area]
+      (tab === 0 ||
+        (tab === 1 ? data.hearts?.[m.id] : data.saved?.includes(m.id))) &&
+      [m.place, m.dish, m.note, m.author]
         .join(" ")
         .toLowerCase()
-        .includes(query.toLowerCase().trim()),
+        .includes(term),
   );
   return (
-    <section className="feed">
+    <section className="feed" aria-label="공개 피드">
       <div className="feed-tools">
         {["전체", "좋아요", "저장"].map((x, i) => (
           <Button
@@ -59,6 +49,13 @@ export default function Feed({
         >
           <MapIcon size={17} />
           지도
+        </Button>
+        <Button
+          aria-label="피드 새로고침"
+          disabled={loading}
+          onClick={() => load()}
+        >
+          <RefreshCw size={18} />
         </Button>
         <Button
           aria-label={search ? "검색 닫기" : "피드 검색"}
@@ -79,52 +76,41 @@ export default function Feed({
           />
         </div>
       )}
-      {!visible.length && (
-        <div className="zero-feed">
-          {query ? <Search /> : tab === 1 ? <Heart /> : <Bookmark />}
-          <h2>
-            {query
-              ? "검색 결과가 없어요"
-              : tab === 1
-                ? "마음에 드는 한 끼를 찾아보세요"
-                : "다시 보고 싶은 식사를 모아보세요"}
-          </h2>
-          <p>
-            {query
-              ? "다른 검색어를 입력해 보세요."
-              : tab === 1
-                ? "하트를 누른 기록이 여기에 모여요."
-                : "책갈피를 누르면 저장돼요. 가이드의 식당도 함께 볼 수 있어요."}
-          </p>
-          <Button
-            variant="primary"
-            onClick={() => update({ tab: 0, query: "", search: false })}
-          >
-            전체 피드 보기
-          </Button>
+      {!loading && !error && !next && !visible.length && (
+        <EmptyFeed
+          tab={tab}
+          query={term}
+          reset={() => update({ tab: 0, query: "", search: false })}
+          compose={compose}
+          login={login}
+          journal={data.meals.length ? () => view("journal") : null}
+        />
+      )}
+      {visible.map((post, index) => (
+        <FeedCard
+          key={post.id}
+          priority={index === 0}
+          ownMeal={mine.get(post.id)}
+          opened={opened === post.id}
+          {...{ post, data, save, comments, compose, toast, show }}
+        />
+      ))}
+      {(loading || error || next) && (
+        <div className="feed-status" role="status">
+          {loading ? (
+            "게시물을 불러오는 중…"
+          ) : error ? (
+            <>
+              <p>피드를 불러오지 못했어요.</p>
+              <Button onClick={() => load(next)}>피드 다시 시도</Button>
+            </>
+          ) : (
+            <Button onClick={() => load(next)}>
+              {visible.length ? "게시물 더 보기" : "이전 게시물에서 더 찾기"}
+            </Button>
+          )}
         </div>
       )}
-      {visible.map((m, index) => (
-        <React.Fragment key={m.id}>
-          <FeedCard
-            priority={index === 0}
-            {...{
-              m,
-              name,
-              data,
-              save,
-              comments,
-              edit,
-              openGuide,
-              toast,
-              opened,
-              show,
-              saved,
-            }}
-          />
-          {index === 0 && tab === 0 && !search && practiceLink}
-        </React.Fragment>
-      ))}{" "}
     </section>
   );
 }

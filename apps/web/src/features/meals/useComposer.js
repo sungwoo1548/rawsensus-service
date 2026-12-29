@@ -20,17 +20,22 @@ export function useComposer(
   function onSave(updated, editing, base) {
     if (!saveMeal(updated, base)) return false;
     findMeal("");
-    if (editing) close();
-    else {
+    if (updated.publicAuthor) {
       setFilters(allPosts);
-      view(page === "journal" ? "journal" : "feed");
+      view("feed");
+      toast("서버에 저장되면 피드에 반영돼요.");
+      return true;
     }
+    if (editing && page === "journal") close();
+    else view("journal");
     toast(
       sync.state === "guest"
         ? editing
           ? "수정한 내용을 저장했어요."
           : "한 끼를 기록했어요.  +10 P"
-        : "기기에 기록했어요. 서버에 저장 중이에요.",
+        : base?.publicAuthor
+          ? "서버에 저장되면 피드에서 내려가요."
+          : "기기에 기록했어요. 서버에 저장 중이에요.",
     );
     return true;
   }

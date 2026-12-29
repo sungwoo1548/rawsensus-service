@@ -1,3 +1,4 @@
+import { encodeMealMap } from "./mealMap.ts";
 import {
   maxPhotoBytes,
   removePhoto,
@@ -27,6 +28,8 @@ function mealFields(id: string, data: unknown) {
       "scores",
       "likes",
       "photoKey",
+      "publicAuthor",
+      "mapInfo",
     ])
   )
     reject();
@@ -49,7 +52,31 @@ function mealFields(id: string, data: unknown) {
     (photoKey !== null && !validKey(photoKey))
   )
     reject();
-  return { place, dish, note, time, scores, likes, photoKey };
+  const author = data.publicAuthor;
+  if (
+    author !== undefined &&
+    (typeof author !== "string" ||
+      !author.trim() ||
+      author.trim().length > 24 ||
+      author
+        .trim()
+        .split("")
+        .some((c) => c.charCodeAt(0) < 32))
+  )
+    reject();
+  const publicAuthor = author?.trim() ?? null;
+  const mapInfo = encodeMealMap(data.mapInfo);
+  return {
+    place,
+    dish,
+    note,
+    time,
+    scores,
+    likes,
+    photoKey,
+    publicAuthor,
+    mapInfo,
+  };
 }
 
 async function parseMeal(request: Request, id: string) {
@@ -81,10 +108,17 @@ async function parseMeal(request: Request, id: string) {
 async function current(db: D1Database, uid: string, id: string) {
   return db
     .prepare(
-      "SELECT version, photo_key, photo_object FROM journal_meals WHERE uid = ? AND id = ?",
+      `SELECT version, photo_key, photo_object, post_id, published_at
+       FROM journal_meals WHERE uid = ? AND id = ?`,
     )
     .bind(uid, id)
-    .first<PhotoRef & { version: number }>();
+    .first<
+      PhotoRef & {
+        version: number;
+        post_id: string | null;
+        published_at: number | null;
+      }
+    >();
 }
 
 export async function putMeal(
@@ -102,6 +136,10 @@ export async function putMeal(
 
   const uploaded = photo ? await uploadPhoto(PHOTOS, uid, photo) : null;
   const object = uploaded ?? (meal.photoKey ? prior?.photo_object : null);
+  // Do not infer consent from older clients, a profile name, or a previous revision.
+  const postId = meal.publicAuthor
+    ? (prior?.post_id ?? "post-" + crypto.randomUUID())
+    : null;
   const fields = [
     meal.time,
     meal.place,
@@ -111,6 +149,10 @@ export async function putMeal(
     JSON.stringify(meal.scores),
     meal.photoKey,
     object ?? null,
+    meal.mapInfo,
+    postId,
+    meal.publicAuthor,
+    postId ? (prior?.published_at ?? Date.now()) : null,
     uid,
     id,
   ];
@@ -118,12 +160,14 @@ export async function putMeal(
     version === 0
       ? DB.prepare(
           `INSERT INTO journal_meals
-        (meal_time, place, dish, note, likes, scores, photo_key, photo_object, uid, id)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (uid, id) DO NOTHING`,
+        (meal_time, place, dish, note, likes, scores, photo_key, photo_object,
+         map_info, post_id, public_author, published_at, uid, id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (uid, id) DO NOTHING`,
         ).bind(...fields)
       : DB.prepare(
           `UPDATE journal_meals SET meal_time = ?, place = ?, dish = ?, note = ?,
-       likes = ?, scores = ?, photo_key = ?, photo_object = ?, version = version + 1,
+       likes = ?, scores = ?, photo_key = ?, photo_object = ?, map_info = ?,
+       post_id = ?, public_author = ?, published_at = ?, version = version + 1,
        updated_at = unixepoch() WHERE uid = ? AND id = ? AND version = ?`,
         ).bind(...fields, version);
 
@@ -137,5 +181,5 @@ export async function putMeal(
   if (prior?.photo_object && prior.photo_object !== object) {
     await removePhoto(PHOTOS, prior.photo_object);
   }
-  return json({ version: version + 1 });
+  return json({ version: version + 1, ...(postId && { postId }) });
 }

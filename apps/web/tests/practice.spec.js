@@ -119,12 +119,14 @@ test("practice drafts resume across taste and journal without overwriting prefer
   expect(after.tastePreferences).toEqual(before.tastePreferences);
 });
 
-test("feed links to practice and a short tasting note stays independent of meals", async ({
+test("practice from my journal stays independent of meals", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const tap = (name) => button(page, name).click();
+  await expect(page.locator(".feed .practice-link")).toHaveCount(0);
+  await tap("내 식사");
   await tap("평가 연습하기");
   await tap("신라면");
   await tap(scores[0]);
@@ -140,7 +142,7 @@ test("feed links to practice and a short tasting note stays independent of meals
   await page.getByLabel("나의 시식 노트").fill("첫맛이 칼칼해요.");
   await tap("평가 완료");
   await tap("완료");
-  await expect(page.locator(".feed .practice-link")).toHaveCount(0);
+  await expect(page.locator(".stats")).toContainText("식사 0회");
   await tap("식사 기록");
   await page.getByPlaceholder("식당 이름").fill("예시식당");
   await page.getByPlaceholder("먹은 메뉴").fill("순두부");

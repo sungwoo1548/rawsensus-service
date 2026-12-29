@@ -27,9 +27,12 @@ export async function callApi(
       throw Object.assign(new Error("Journal API"), {
         status: response.status,
       });
-    return response.headers.get("content-type")?.startsWith("image/jpeg")
-      ? await response.blob()
-      : await response.json();
+    if (response.headers.get("content-type")?.startsWith("image/jpeg"))
+      return await response.blob();
+    const result = await response.json();
+    if (path === "journal")
+      result.supportsMealMap = response.headers.get("X-Meal-Map") === "1";
+    return result;
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener("abort", abort);
@@ -71,7 +74,7 @@ export async function loadPhoto(user, meal, legacy) {
   return url;
 }
 
-export async function writeRecord(user, entry, signal) {
+export async function writeRecord(user, entry, signal, supportsMealMap) {
   const { key, data, version, previousPhoto } = entry;
   if (!key.startsWith("meal:")) {
     const taste = key === "taste";
@@ -91,7 +94,9 @@ export async function writeRecord(user, entry, signal) {
     );
   }
   const body = new FormData();
-  body.append("payload", JSON.stringify({ data, version }));
+  // The local preview can point at an older Worker that rejects new fields.
+  const meal = supportsMealMap ? data : { ...data, mapInfo: undefined };
+  body.append("payload", JSON.stringify({ data: meal, version }));
   if (data.photoKey && data.photoKey !== previousPhoto) {
     const image = await localPhoto(user, data.photoKey, !version);
     if (

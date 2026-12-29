@@ -54,7 +54,10 @@ export function useJournal(user, toast) {
       // new server value before it can claim the newer version.
       if (user && staleId) {
         const id = "meal:" + staleId;
-        next.cloud[id] = { ...next.cloud[id], version: 0, dirty: true };
+        next.cloud = {
+          ...next.cloud,
+          [id]: { ...next.cloud?.[id], version: 0, dirty: true },
+        };
       }
       localStorage.setItem(key, JSON.stringify(next));
       setData(next);
@@ -74,9 +77,10 @@ export function useJournal(user, toast) {
     const stale =
       base &&
       previous &&
-      Object.keys(previous).some(
-        (field) => !same(previous[field] ?? null, base[field] ?? null),
-      );
+      (previous.publicAuthor !== base.publicAuthor ||
+        Object.keys(previous).some(
+          (field) => !same(previous[field] ?? null, base[field] ?? null),
+        ));
     const updated = previous
       ? meals.map((m) => (m.id === meal.id ? meal : m))
       : [meal, ...meals];

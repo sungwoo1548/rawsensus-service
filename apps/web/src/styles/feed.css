@@ -16,7 +16,7 @@ main:has(.feed) {
 .feed-tools {
   border-bottom: 1px solid var(--line);
   padding: 0 var(--gutter);
-  gap: 22px;
+  gap: clamp(9px, 3.1vw, 17px);
 }
 .feed-tools button {
   height: 46px;
@@ -40,16 +40,43 @@ main:has(.feed) {
   border-radius: 2px;
   background: var(--a);
 }
-.feed-tools button:last-child {
+.feed-tools .feed-map {
   margin-left: auto;
-  color: #312824;
+  gap: 4px;
+  font-size: var(--text-control);
+}
+.feed-tools button:not([aria-pressed]) {
+  color: var(--ink);
 }
 .feed-query {
   padding: 8px var(--gutter) 0;
 }
 .zero-feed {
   text-align: center;
-  padding: 72px 24px;
+  padding: clamp(48px, 13svh, 120px) var(--gutter) 48px;
+}
+.zero-feed .brand-mark {
+  width: 58px;
+  margin-bottom: 6px;
+}
+.zero-feed .pick-meal,
+.feed-status button {
+  display: flex;
+  margin: 8px auto;
+  color: var(--accent);
+  font-size: var(--text-control);
+  min-height: 44px;
+}
+.feed-status {
+  text-align: center;
+  padding: 24px var(--gutter);
+  color: var(--muted);
+}
+.who .initial {
+  flex: none;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
 }
 .zero-feed h2 {
   font-size: 20px;
@@ -90,7 +117,6 @@ main:has(.feed) {
   background: #f3efe9;
   padding: 1px 5px;
 }
-.byline button,
 .byline span {
   padding: 0;
   justify-content: start;
@@ -134,12 +160,6 @@ main:has(.feed) {
   font-weight: 550;
   padding: 0;
   gap: 6px;
-}
-.reactions .to-note {
-  margin-left: auto;
-  color: var(--a);
-  gap: 1px;
-  font-weight: 650;
 }
 .reactions svg {
   stroke-width: 1.7;

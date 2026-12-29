@@ -34,6 +34,7 @@ function records(journal) {
 function revision(entry, dirty = false) {
   return {
     version: entry.version,
+    ...(entry.postId && { postId: entry.postId }),
     photoKey: entry.data.photoKey ?? null,
     dirty,
   };
@@ -68,7 +69,7 @@ export function pending(journal) {
 }
 
 // Never mark a subsequent edit as uploaded when a slow PUT returns.
-export function acknowledged(journal, sent, version) {
+export function acknowledged(journal, sent, version, postId = undefined) {
   const current = records(journal).get(sent.key);
   if (!current || (journal.cloud?.[sent.key]?.version ?? 0) >= version)
     return journal;
@@ -77,7 +78,7 @@ export function acknowledged(journal, sent, version) {
     cloud: {
       ...journal.cloud,
       [sent.key]: revision(
-        { data: sent.data, version },
+        { data: sent.data, version, postId },
         !same(sent.data, current),
       ),
     },
@@ -88,10 +89,19 @@ export function mergeRemote(journal, remote, decision = null) {
   const local = records(journal);
   const cloud = { ...journal.cloud };
   const conflicts = [];
-  const rows = remote.meals.map((row) => ({
-    ...row,
-    key: "meal:" + row.data.id,
-  }));
+  const rows = remote.meals.map((row) => {
+    const key = "meal:" + row.data.id;
+    const previous = local.get(key);
+    // An old Worker stored only the name. Keep local details for that
+    // revision across upgrades, but respect subsequent remote removals.
+    const keep =
+      !row.data.mapInfo &&
+      (!remote.supportsMealMap || cloud[key]?.version === row.version) &&
+      previous?.mapInfo &&
+      previous.place === row.data.place;
+    const data = keep ? { ...row.data, mapInfo: previous.mapInfo } : row.data;
+    return { ...row, key, data };
+  });
   if (remote.taste)
     rows.push({
       ...remote.taste,

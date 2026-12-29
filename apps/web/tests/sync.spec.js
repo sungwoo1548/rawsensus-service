@@ -17,7 +17,12 @@ const tasteChoices = ["신라면 정도", "포카칩보다 더 짭짤하게"];
 
 async function addMeal(page) {
   await button(page, "식사 기록").click();
-  await page.getByPlaceholder("식당 이름").fill("연남동 테스트 식당");
+  await page
+    .getByPlaceholder("식당 이름")
+    .fill("https://map.kakao.com/link/map/연남동%20테스트%20식당,37.5,127");
+  await button(page, "식당 정보 수정").click();
+  await page.getByLabel("주소", { exact: true }).fill("서울 마포구 연남로 10");
+  await button(page, "식당 정보 수정 완료").click();
   await page.getByPlaceholder("먹은 메뉴").fill(dish);
   await page
     .getByLabel("식사 사진 선택")
@@ -26,7 +31,7 @@ async function addMeal(page) {
   await page.locator("summary").click();
   await button(page, "조리4").click();
   await button(page, "기록 저장").click();
-  await expect(page.locator(".feed article").first()).toContainText(dish);
+  await expect(page.locator(".log")).toContainText(dish);
   await synced(page);
 }
 
@@ -48,6 +53,34 @@ async function chooseTaste(page) {
 test("a guest cannot fetch the private journal API", async ({ request }) => {
   const response = await request.get("/api/journal");
   expect(response.status()).toBe(401);
+});
+
+test("older Worker keeps the address in this browser and only syncs the restaurant name", async ({
+  page,
+}) => {
+  await page.route("**/api/journal", async (route) => {
+    const response = await route.fetch();
+    const headers = response.headers();
+    delete headers["x-meal-map"];
+    await route.fulfill({
+      status: response.status(),
+      headers,
+      body: await response.body(),
+    });
+  });
+  await page.goto("/");
+  await testAccount(page, "지도 기록가");
+  await button(page, "닫기").click();
+  await synced(page);
+  const upload = page.waitForRequest(
+    (r) => r.method() === "PUT" && r.url().includes("/api/meals/"),
+  );
+  await addMeal(page);
+  expect((await upload).postDataBuffer().toString()).not.toContain("mapInfo");
+  await page.reload();
+  await synced(page);
+  await button(page, "내 식사").click();
+  await expect(page.locator(".log")).toContainText("서울 마포구 연남로 10");
 });
 
 test("a clean second device restores the meal, photo, score and taste only for the original Google account", async ({
@@ -79,6 +112,9 @@ test("a clean second device restores the meal, photo, score and taste only for t
     const log = second.locator(".log");
     await expect(log).toHaveCount(1);
     await expect(log).toContainText(dish);
+    await expect(
+      log.getByRole("link", { name: "서울 마포구 연남로 10" }),
+    ).toHaveAttribute("href", /^https:\/\/map\.kakao\.com\/link\/map\//);
     await expect(log).toContainText("조리 4");
     const photo = log.getByRole("img", { name: dish, exact: true });
     await expect(photo).toBeVisible();

@@ -1,0 +1,103 @@
+.tasting-note {
+  padding: 13px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.note-line,
+.note-line [role="group"] {
+  display: flex;
+  align-items: center;
+}
+.note-line {
+  justify-content: space-between;
+}
+.note-line label {
+  margin: 0;
+  font: 700 19px var(--serif);
+  letter-spacing: -0.055em;
+}
+.note-line button {
+  height: 42px;
+  min-width: 46px;
+  padding: 0 9px;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--muted);
+  position: relative;
+  isolation: isolate;
+}
+.note-line button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.note-line button[aria-pressed="true"]:before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border-radius: 24px;
+  background: var(--accent-soft);
+  z-index: -1;
+}
+.tasting-note p {
+  margin: 4px 0 9px;
+  font-size: var(--text-control);
+  line-height: 1.5;
+  color: var(--accent);
+  font-weight: 520;
+}
+.tasting-note textarea {
+  box-sizing: border-box;
+  vertical-align: top;
+  margin: 0;
+  resize: vertical;
+  line-height: 1.75;
+  padding: 9px 12px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+}
+.tasting-note textarea::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+}
+@media (max-height: 620px) {
+  .tasting-note {
+    padding: 7px 0 8px;
+  }
+  .tasting-note textarea {
+    height: 80px;
+  }
+}
+.last-visit {
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  padding: 0 10px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  overflow-wrap: anywhere;
+}
+.last-visit button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+}
+.last-visit small {
+  color: var(--accent);
+  margin: 0 0 0 auto;
+  font-size: var(--text-meta);
+}
+.last-visit [aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.last-visit > div {
+  padding: 2px 0 12px;
+  color: var(--ink);
+}
+.last-visit p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+.last-visit .scores span {
+  font-size: 12px;
+  padding: 4px 7px;
+}

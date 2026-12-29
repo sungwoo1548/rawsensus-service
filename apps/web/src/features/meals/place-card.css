@@ -1,0 +1,120 @@
+.place-card,
+.place-source,
+.meal-location {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  text-decoration: none;
+}
+.place-card {
+  gap: 14px;
+  padding: 9px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  transition: border-color 140ms;
+}
+.place-card:hover {
+  border-color: var(--accent);
+}
+.place-card:active {
+  background: var(--accent-soft);
+}
+.place-thumb {
+  width: 29%;
+  flex: none;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background:
+    linear-gradient(109deg, transparent 0 56%, #fff9 56% 60%, transparent 60%),
+    linear-gradient(30deg, transparent 37%, #fff 37% 42%, transparent 42%),
+    linear-gradient(
+      148deg,
+      #dae7d7 35%,
+      #fff 35% 38%,
+      #f6efdc 38% 67%,
+      #c8e3e0 67%
+    );
+}
+.place-thumb img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.place-thumb svg {
+  filter: drop-shadow(0 3px 2px #17453630);
+}
+.place-thumb svg circle {
+  fill: var(--surface);
+}
+.place-copy {
+  display: grid;
+  gap: 5px;
+  padding: 4px 6px 4px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.place-source {
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.place-copy strong {
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.place-address {
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+}
+.place-copy strong,
+.place-address {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.meal-location {
+  width: fit-content;
+  max-width: 100%;
+  gap: 5px;
+  padding: 9px 0;
+  line-height: 1.55;
+  font-size: var(--text-caption);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.meal-location:hover {
+  text-decoration: underline;
+}
+.meal-location svg {
+  flex-shrink: 0;
+}
+.note-proof .place-card {
+  margin: 14px 0;
+  gap: 10px;
+}
+.note-proof .place-copy strong {
+  font-size: var(--text-body);
+}
+@media (max-width: 365px) {
+  .place-card {
+    gap: 10px;
+  }
+  .place-copy {
+    padding-right: 0;
+    gap: 3px;
+  }
+  .place-copy strong {
+    font-size: var(--text-body);
+  }
+}

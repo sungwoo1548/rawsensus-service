@@ -1,43 +1,51 @@
-.meal-photo {
-  margin: 5px 0;
-}
 .meal-photo input[hidden] {
   display: none;
 }
 .meal-photo-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 4px;
-  border-radius: 12px;
-  border: 1px solid #e9ded5;
-  background: #fcf8f3;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  height: 90px;
 }
 .meal-photo-row img {
-  width: min(30%, 90px);
-  height: 80px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 8px;
-  margin: 4px 0;
 }
 .meal-photo-row button {
-  height: 46px;
-  gap: 7px;
-  padding: 0 4px;
-  font-size: 14px;
-  white-space: nowrap;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  font-size: var(--text-caption);
+  padding: 0;
   color: var(--accent);
+  flex-direction: column;
 }
-.meal-photo-pick {
-  flex: 1;
+.meal-photo-row button:focus-visible {
+  outline-offset: -3px;
+}
+.meal-photo-row img + .meal-photo-pick {
+  top: auto;
+  height: 42px;
+  flex-direction: row;
+  gap: 3px;
+  font-size: 12px;
+  color: white;
+  background: linear-gradient(transparent, #000a);
+  padding-top: 9px;
 }
 .meal-photo-row .meal-photo-remove {
-  width: 44px;
-  color: #625a52;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  inset: 1px 1px auto auto;
+  color: white;
+  background: radial-gradient(#111a 52%, transparent 55%);
 }
 .meal-photo-error {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--accent);
   word-break: keep-all;
 }

@@ -3,20 +3,28 @@ import { loadPhoto, photoId } from "../sync/api";
 import Button from "../../ui/Button";
 import React, { useEffect, useState, useRef } from "react";
 import { set, del } from "idb-keyval";
-import { LockKeyhole } from "lucide-react";
+import { Heart } from "lucide-react";
 import { axes } from "../guide/catalog";
 import MealFields from "./MealFields";
 import RatingFields from "./RatingFields";
+import NoteActions from "./NoteActions";
+import TastingNote from "./TastingNote";
+import NotePreview from "./NotePreview";
+import { PublicationFields } from "./Publication";
 import { localRecordId } from "./recordId";
+import useMapPaste from "./useMapPaste";
 
 const draftId = (m) => m?.id || "new";
 const clean = (m) => ({
   base: m?.time ? m : null,
   place: m?.place || m?.name || "",
+  mapInfo: m?.mapInfo,
   dish: m?.dish || "",
   note: m?.note || "",
   scores: m?.scores || [],
   likes: m?.likes || false,
+  publish: !!m?.publicAuthor,
+  nickname: m?.publicAuthor || "",
 });
 export default function Composer({ preset, drafts, meals, onSave, lock }) {
   const { user, cloud } = useAccount();
@@ -26,6 +34,9 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
   const [form, setForm] = useState(
     () => drafts.current.get(key) || clean(preset),
   );
+  const publish = !!user && form.publish;
+  const published = !!preset?.publicAuthor;
+  const [preview, setPreview] = useState(false);
   const [photo, setPhoto] = useState("");
   const [loading, load] = useState(!!preset?.photoKey);
   const [busy, process] = useState(false);
@@ -38,17 +49,18 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
     if (!preset?.focusRating || loading) return;
     const id = requestAnimationFrame(() => {
       if (details.current)
-        details.current.parentElement.scrollTop =
-          details.current.offsetTop - 10;
+        details.current.parentElement.scrollTop = details.current.offsetTop;
     });
     return () => cancelAnimationFrame(id);
   }, [loading, preset]);
   const change = (patch) => {
-    const next = { ...form, ...patch };
+    const next = { ...(drafts.current.get(key) ?? form), ...patch };
     setForm(next);
     drafts.current.set(key, next);
     warn("");
   };
+  const map = useMapPaste(form, change, meals);
+  const disabled = busy || loading || saving || map.pending;
   useEffect(() => {
     let active = true;
     if (preset?.photoKey)
@@ -69,7 +81,11 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
   }, [preset]);
   const submit = async (e) => {
     e.preventDefault();
-    if (busy || loading || saving) return;
+    if (disabled) return;
+    if (publish && !published && failed && form.photo === undefined) {
+      warn("공개할 사진을 확인할 수 없어요. 사진을 바꾸거나 빼 주세요.");
+      return;
+    }
     if (!form.place.trim() || !form.dish.trim()) {
       warn("식당 이름과 메뉴를 모두 입력해 주세요.");
       e.target.elements[!form.place.trim() ? "place" : "dish"].focus();
@@ -89,6 +105,9 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
       }
       const meal = {
         place: form.place.trim(),
+        ...(form.mapInfo && {
+          mapInfo: { ...form.mapInfo, address: form.mapInfo.address.trim() },
+        }),
         dish: form.dish.trim(),
         note: form.note.trim(),
         likes: form.likes,
@@ -96,6 +115,7 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
         id: editing ? preset.id : localRecordId(),
         time: editing ? preset.time : Date.now(),
         photoKey,
+        ...(publish && { publicAuthor: form.nickname.trim() || "익명" }),
       };
       if (!onSave(meal, editing, form.base)) {
         removeNew();
@@ -113,16 +133,17 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
       wait(false);
     }
   };
-  const recent = [...new Set(meals.map((m) => m.place))].slice(0, 6);
+  const ready = !!form.place.trim() && !!form.dish.trim();
   return (
     <form onSubmit={submit} noValidate className="composer">
-      <div className="compose-scroll">
+      <div className="compose-scroll" hidden={preview}>
         {resumed.current && (
           <div className="resume">
             작성 중인 내용이 있어요.
             <Button
               type="button"
               onClick={() => {
+                map.cancel();
                 drafts.current.delete(key);
                 resumed.current = false;
                 setForm(clean(preset));
@@ -134,29 +155,43 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
           </div>
         )}
         <MealFields
-          {...{ form, change, recent, loading, photo, failed, process }}
+          {...{ form, change, meals, loading, photo, failed, process, map }}
         />
-        <RatingFields {...{ form, change, details, scoreOpen, expand }} />{" "}
+        <TastingNote {...{ form, change, meals, preset }} />
+        <RatingFields {...{ form, change, details, scoreOpen, expand }} />
+        <label className="repeat">
+          <Heart size={18} fill={form.likes ? "currentColor" : "none"} /> 또
+          먹고 싶어요
+          <input
+            role="switch"
+            type="checkbox"
+            checked={form.likes}
+            onChange={(e) => change({ likes: e.target.checked })}
+          />
+        </label>
+        <PublicationFields {...{ form, change, saving }} />
       </div>
-      <div className="commit">
-        {error ? (
-          <p role="alert">{error}</p>
-        ) : (
-          <small>
-            <LockKeyhole size={13} />
-            {user
-              ? "나만 보기 · 내 계정에 저장"
-              : "나만 보기 · 이 브라우저에 저장"}
-          </small>
-        )}
-        <Button
-          variant="primary"
-          type="submit"
-          disabled={busy || saving || loading}
-        >
-          {saving ? "저장 중…" : editing ? "수정 저장" : "기록 저장"}
-        </Button>
-      </div>
+      {preview && (
+        <NotePreview
+          {...{ form, publish }}
+          image={form.photo ?? photo}
+          mapImage={map.image}
+        />
+      )}
+      <NoteActions
+        {...{
+          error,
+          publish,
+          published,
+          editing,
+          user,
+          saving,
+          preview,
+          setPreview,
+          ready,
+        }}
+        disabled={disabled}
+      />
     </form>
   );
 }

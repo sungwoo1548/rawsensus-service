@@ -82,7 +82,11 @@ export async function getPhoto(
     .bind(uid, id, key)
     .first<PhotoRef>();
   if (!row?.photo_object) reject(404, "not_found");
-  const photo = await env.PHOTOS.get(row.photo_object);
+  return servePhoto(env.PHOTOS, row.photo_object);
+}
+
+export async function servePhoto(bucket: R2Bucket, object: string) {
+  const photo = await bucket.get(object);
   if (!photo) reject(404, "not_found");
   return new Response(photo.body, {
     headers: {

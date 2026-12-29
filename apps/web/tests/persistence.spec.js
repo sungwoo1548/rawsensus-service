@@ -41,7 +41,9 @@ test("unsent meal survives reload and uploads once on reconnect", async ({
   await expect(page.locator('[data-sync-state="error"]')).toBeVisible();
   await page.reload();
   await expect(page.locator('[data-sync-state="error"]')).toBeVisible();
-  await expect(page.locator(".feed")).toContainText("대기중인 메뉴");
+  await expect(page.locator(".feed")).not.toContainText("대기중인 메뉴");
+  await button(page, "내 식사").click();
+  await expect(page.locator(".log")).toContainText("대기중인 메뉴");
   await page.unroute("**/api/meals/*");
   await button(page, "다시 시도").click();
   await synced(page);
@@ -90,7 +92,8 @@ test("a stale draft never silently overwrites a newer meal on another device", a
     await synced(second);
     await page.reload();
     await synced(page);
-    await expect(page.locator(".feed")).toContainText("두 번째 기기 메뉴");
+    await button(page, "내 식사").click();
+    await expect(page.locator(".log")).toContainText("두 번째 기기 메뉴");
   } finally {
     await second.close();
   }
@@ -167,7 +170,8 @@ test("old browser journal uploads timed activities once and keeps untimed sample
     ]),
   );
   await synced(page);
-  await expect(page.locator(".feed")).toContainText("수제비");
+  await expect(page.locator(".feed")).not.toContainText("수제비");
   await button(page, "내 식사").click();
+  await expect(page.locator(".journal")).toContainText("수제비");
   await expect(page.locator(".stats")).toContainText("25 P");
 });

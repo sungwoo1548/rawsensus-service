@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import Photo from "../../ui/Photo";
 import ScoreSummary from "./ScoreSummary";
+import { Visibility } from "./Publication";
+import { PlaceLink } from "./PlaceCard";
 export default function Journal({
   data,
   level,
@@ -26,7 +28,7 @@ export default function Journal({
   children,
 }) {
   const matches = data.meals.filter((m) =>
-    [m.dish, m.place, m.note]
+    [m.dish, m.place, m.note, m.mapInfo?.address]
       .join(" ")
       .toLowerCase()
       .includes(term.trim().toLowerCase()),
@@ -78,6 +80,7 @@ export default function Journal({
                   <div className="line">
                     <small>
                       {new Date(m.time).toLocaleDateString("ko-KR")}
+                      <Visibility meal={m} />
                     </small>
                     <Button onClick={() => compose(m)}>
                       <PenLine size={15} />
@@ -90,6 +93,7 @@ export default function Journal({
                     {m.likes && <Heart size={17} fill="currentColor" />}
                   </h2>
                   <small>{m.place}</small>
+                  <PlaceLink info={m.mapInfo} />
                   <p>{m.note}</p>
                   {m.scores.some(Boolean) ? (
                     <ScoreSummary scores={m.scores} showPending />

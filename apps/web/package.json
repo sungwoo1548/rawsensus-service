@@ -30,8 +30,8 @@
     "test": "playwright test",
     "test:auth": "RAWSENSUS_TEST_AUTH=1 playwright test",
     "typecheck": "tsc --noEmit && tsc -p worker/tsconfig.json",
-    "lint": "oxlint -D correctness src tests worker worker-tests *.js && cd ../.. && apps/web/node_modules/.bin/oxlint -D correctness scripts",
-    "format:check": "prettier --check src tests worker worker-tests *.js package.json tsconfig.json ../../scripts ../../package.json --ignore-path .gitignore",
+    "lint": "oxlint -D correctness src shared tests worker worker-tests *.js && cd ../.. && apps/web/node_modules/.bin/oxlint -D correctness scripts",
+    "format:check": "prettier --check src shared tests worker worker-tests *.js package.json tsconfig.json ../../scripts ../../package.json --ignore-path .gitignore",
     "check": "npm run typecheck && npm run lint && npm run format:check",
     "test:worker": "node --experimental-strip-types --test worker-tests/*.test.mjs",
     "dev:auth-api": "wrangler d1 migrations apply DB --local --config wrangler.emulator.jsonc && wrangler dev --local --config wrangler.emulator.jsonc --ip 127.0.0.1 --port 8789 --show-interactive-dev-session=false"

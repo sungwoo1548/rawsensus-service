@@ -15,7 +15,7 @@ Firebase 웹 앱 설정은 [Vite 설정](../apps/web/vite.config.js)에서 허�
 
 Firebase 프로젝트는 `rawsensus-web-prod`, 웹 앱은 `rawsensus-web`이다. Google 로그인을 팝업으로 연다. 로그인에 성공하면 실제 Firebase 계정이 만들어질 수 있다. Firebase Authentication에서 `rawsensus.com`, `rawsensus-service.kickthebook.workers.dev`, `127.0.0.1`을 허용했다. 도메인이 바뀌면 Firebase Authentication의 승인된 도메인도 확인한다.
 
-[Worker](../apps/web/worker/identity.ts)는 요청마다 Google 공개 키로 [Firebase ID 토큰](https://firebase.google.com/docs/auth/admin/verify-id-tokens)의 서명, 발급자, 프로젝트, 유효 시간, Google 로그인과 확인된 이메일을 검사한다. 검증한 UID로만 기록을 조회한다. 계정 정지나 토큰 취소 여부는 별도 조회하지 않는다. 로그인 세션을 없애도 이미 발급된 토큰은 만료 전까지 유효할 수 있다.
+[Worker](../apps/web/worker/identity.ts)는 비공개 기록 조회와 쓰기 요청마다 Google 공개 키로 [Firebase ID 토큰](https://firebase.google.com/docs/auth/admin/verify-id-tokens)의 서명, 발급자, 프로젝트, 유효 시간, Google 로그인과 확인된 이메일을 검사한다. 검증한 UID로만 기록을 조회한다. 계정 정지나 토큰 취소 여부는 별도 조회하지 않는다. 로그인 세션을 없애도 이미 발급된 토큰은 만료 전까지 유효할 수 있다.
 
 | 데이터 | 보관 위치 | 단위 |
 | --- | --- | --- |
@@ -24,6 +24,22 @@ Firebase 프로젝트는 `rawsensus-web-prod`, 웹 앱은 `rawsensus-web`이다.
 | 식사 사진 | 비공개 R2 `rawsensus-meal-photos` | D1의 해당 식사에서 참조하는 JPEG 한 장 |
 | 평가 연습, 댓글, 좋아요, 북마크 | 같은 D1의 `journal_activities` | UID와 활동 키. 댓글도 본인만 조회 |
 | Plus 체험 상태 | 브라우저 | 비회원 또는 로그인한 계정별 |
+
+## 공개 피드
+
+- [0003_public_feed.sql](../apps/web/migrations/0003_public_feed.sql)은 `journal_meals`에 게시물 ID, 공개 닉네임, 게시 시각을 추가한다. 기존 식사는 모두 비공개로 유지한다. 비회원 기록을 이전해도 자동 공개하지 않는다.
+- 로그인한 소유자가 `PUT /api/meals/:id`로 식사를 저장할 때 `publicAuthor`를 보내면 공개한다. 닉네임을 적지 않으면 앱에서 ‘익명’을 보낸다. 필드를 생략하면 비공개다. 사진과 공개 상태는 같은 식사 버전으로 충돌을 확인한다.
+- `GET /api/feed`는 로그인 없이 호출할 수 있다. 서버 게시 시각과 게시물 ID 순으로 30건씩 반환한다. 다음 페이지를 요청할 때는 응답의 `next`를 URL 인코딩해 `cursor`로 보낸다. 계정 UID와 이름, 개인 식사 ID, 사진 키, 댓글·좋아요·북마크는 공개하지 않는다.
+- `GET /api/feed/:postId/photo?v=:version`은 게시 여부와 현재 버전을 확인해 해당 사진만 제공한다. 비공개로 전환한 뒤 기존 사진 URL은 404로 응답한다. 다시 게시하면 새 게시물 ID를 발급한다. 공개 중에 이미 내려받은 사본은 회수할 수 없다.
+- 피드에 들어오거나 화면에 복귀할 때, 온라인 연결이 돌아올 때, 피드 새로고침을 누를 때 최신 글을 조회한다. 공개 목록과 사진 응답은 캐시하지 않는다.
+
+## 지도 링크로 식당 입력
+
+- [지원 형식](../apps/web/shared/mapLinks.js)은 네이버 지도·카카오맵·Google 지도 장소 링크다. 공유 문구나 내 식사에서 찾은 상호와 주소는 즉시 채운다. 장소나 공유 사진을 조회할 때 정리한 링크 한 개를 `POST /api/map-link`로 보낸다. 공유 메시지나 시식평을 전송하지 않는다.
+- [공유용 이미지 검사](../apps/web/shared/mapImage.js)를 서버와 브라우저에서 사용한다. `og:image:secure_url`과 `og:image`에서 허용된 지도 서비스의 이미지 주소를 확인한다. 브라우저에서 해당 CDN에 직접 요청하며 리퍼러를 보내지 않는다. 이미지 로딩 중에도 저장할 수 있다. 사진과 이미지 URL은 식사 데이터, 공개 피드, R2에 포함하지 않는다.
+- [조회 처리](../apps/web/worker/mapLookup.ts)는 지정된 지도 서비스의 단축 주소와 장소 ID로 만든 주소만 요청한다. 리디렉션마다 서비스와 경로를 다시 검사한다. 최대 3회, 4.5초, 공개 HTML 앞부분 64KiB 이내에서 이름과 주소를 읽는다. 제공사가 조회를 제한하거나 메타데이터가 없으면 수동 입력을 유지한다. 인스턴스별로 IP당 분당 20회까지 허용한다.
+- [0004_meal_map.sql](../apps/web/migrations/0004_meal_map.sql)은 식사별로 선택적 `map_info` 열을 추가한다. `mapInfo`의 주소, 지도 URL, 원본 단축 URL은 본인 식사에만 포함하고 공개 피드에서 제외한다. 새 Worker를 사용할 때는 이 마이그레이션이 필요하다.
+- Vite 5187은 지도 조회만 로컬에서 처리한다. 다른 API는 기존 Worker로 연결된다. `GET /api/journal`에 `X-Meal-Map: 1` 헤더가 없는 동안에는 지도 정보를 브라우저에만 보존하고 기존 식사 필드만 전송한다. 헤더가 있는 서버에는 식사 저장 시 지도 정보도 전송한다. 로컬 인증 테스트는 5190과 로컬 D1을 사용한다.
 
 ## 저장과 복원
 
@@ -47,6 +63,6 @@ Firebase 프로젝트는 `rawsensus-web-prod`, 웹 앱은 `rawsensus-web`이다.
 1. 저장소 루트에서 `npm run check`, `npm run test:worker`, `npm run test:auth`, `npm test`를 실행한다.
 2. `npm run deploy:dry`로 빌드와 DB, PHOTOS, ASSETS 바인딩을 확인한다.
 3. 원격 D1에 적용할 [마이그레이션](../apps/web/migrations/)이 있으면 검토한 뒤 `npm run db:migrate`로 적용한다. 배포 명령은 스키마를 변경하지 않는다.
-4. 배포할 때 `npm run deploy`를 실행한다. 배포 버전과 주소, 첫 화면, 미인증 API의 401 응답, R2 공개 비활성화 상태를 확인한다.
+4. 배포할 때 `npm run deploy`를 실행한다. 배포 버전과 주소, 첫 화면, 비회원의 공개 피드 200과 개인 기록 401 응답, R2 공개 비활성화 상태를 확인한다.
 
 [Worker 기본 주소](https://rawsensus-service.kickthebook.workers.dev/)와 [rawsensus.com](https://rawsensus.com/)은 같은 코드와 D1, R2를 쓴다. 브라우저의 로그인 세션과 비회원 기록은 접속 주소별로 분리된다. 기존 계정 기록이 동기화됐다면 새 주소에서 같은 Google 계정으로 로그인해 불러올 수 있다. 두 주소는 공개 테스트 환경이다. [응답 헤더](../apps/web/public/_headers)에 검색 색인 제외 요청을 설정했다. 정식 서비스 전에는 제조사 이미지의 공개 사용 범위, 지도 트래픽, 계정 데이터 정책을 점검한다.

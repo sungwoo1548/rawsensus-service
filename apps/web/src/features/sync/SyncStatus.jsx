@@ -107,6 +107,7 @@ function summary(entry) {
       .join(" · ");
   if (entry.dish)
     return [
+      entry.publicAuthor ? "전체 공개 · " + entry.publicAuthor : "나만 보기",
       entry.dish,
       entry.note,
       entry.place,

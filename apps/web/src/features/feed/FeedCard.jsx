@@ -1,131 +1,87 @@
-import Button from "../../ui/Button";
-import { toggleBookmark } from "../guide/bookmarks";
 import React from "react";
-import {
-  Heart,
-  MessageCircle,
-  PenLine,
-  MapPin,
-  ChevronRight,
-  LockKeyhole,
-} from "lucide-react";
-import Portrait from "../../ui/Portrait";
+import { Heart, MessageCircle, PenLine, MapPin } from "lucide-react";
+import Button from "../../ui/Button";
+import UserInitial from "../../ui/UserInitial";
 import Photo from "../../ui/Photo";
 import BookmarkButton from "../../ui/BookmarkButton";
+import { toggleBookmark } from "../guide/bookmarks";
 import ScoreSummary from "../meals/ScoreSummary";
+
 export default function FeedCard({
-  m,
-  name,
+  post,
+  ownMeal,
   data,
   save,
   comments,
-  edit,
-  openGuide,
+  compose,
   toast,
   opened,
   show,
-  saved,
   priority,
 }) {
-  const mine = !!m.time,
-    liked = !!data.hearts?.[m.id],
-    mark = m.guide || m.id;
-  const location = (
-    <>
-      <MapPin size={13} />
-      {m.place}
-      {m.area ? " · " + m.area : ""}
-    </>
-  );
+  const { id, author, place, dish, time, note, scores } = post;
+  const liked = !!data.hearts?.[id];
+  const saved = !!data.saved?.includes(id);
+  const count = data.comments[id]?.length;
   return (
     <article>
       <div className="who">
-        <Portrait index={m.avatar} />
+        <UserInitial name={author} />
         <div className="byline">
-          <b>{mine ? name : m.author}</b>
-          <small>
-            {mine ? (
-              <>
-                <LockKeyhole size={11} />
-                나만 보기
-              </>
-            ) : (
-              "예시"
-            )}
-          </small>
-          {mine ? (
-            <span>{location}</span>
-          ) : (
-            <Button onClick={() => openGuide(m.guide)}>
-              {location}
-              <ChevronRight size={13} />
-            </Button>
-          )}
+          <b>{author}</b>
+          {ownMeal && <small>내 글</small>}
+          <span>
+            <MapPin size={13} />
+            {place}
+          </span>
         </div>
-        {mine && (
-          <Button
-            className="edit-btn"
-            onClick={() => edit({ ...m, focusRating: !m.scores.some(Boolean) })}
-          >
+        {ownMeal && (
+          <Button className="edit-btn" onClick={() => compose(ownMeal)}>
             <PenLine size={15} />
-            {m.scores.some(Boolean) ? "수정" : "평가 추가"}
+            수정
           </Button>
         )}
         <BookmarkButton
           className="flag"
-          label={m.dish}
-          saved={saved(m)}
+          label={dish}
+          saved={saved}
           size={22}
           onToggle={() => {
-            if (toggleBookmark(data, save, mark))
-              toast(
-                saved(m)
-                  ? "저장을 해제했어요."
-                  : m.guide
-                    ? "피드와 가이드에 저장했어요."
-                    : "저장한 피드에 추가했어요.",
-              );
+            if (toggleBookmark(data, save, id))
+              toast(saved ? "저장을 해제했어요." : "저장한 피드에 추가했어요.");
           }}
-        />{" "}
+        />
       </div>
-      <Photo priority={priority} key={m.photoKey || m.id} meal={m} />
+      <Photo priority={priority} key={post.img || id} meal={post} />
       <div className="caption">
-        <h2>{m.dish}</h2>
-        {mine && (
-          <small>
-            {new Date(m.time).toLocaleDateString("ko-KR")}
-            {m.likes ? " · 또 먹고 싶어요" : ""}
-          </small>
-        )}
-        {m.note && <p>{m.note}</p>}
-        {mine && m.scores.some(Boolean) && <ScoreSummary scores={m.scores} />}
+        <h2>{dish}</h2>
+        <small>{new Date(time).toLocaleDateString("ko-KR")} 게시</small>
+        {note && <p>{note}</p>}
+        {scores.some(Boolean) && <ScoreSummary scores={scores} />}
         <div className="reactions">
           <Button
             aria-pressed={liked}
-            aria-label={m.dish + " 좋아요"}
+            aria-label={dish + " 좋아요"}
             onClick={() =>
-              save(({ hearts }) => ({ hearts: { ...hearts, [m.id]: !liked } }))
+              save(({ hearts }) => ({ hearts: { ...hearts, [id]: !liked } }))
             }
           >
             <Heart size={21} fill={liked ? "currentColor" : "none"} />
             좋아요
           </Button>
           <Button
-            aria-expanded={opened === m.id}
-            onClick={() => show(opened === m.id ? null : m.id)}
+            aria-expanded={opened}
+            onClick={() => show(opened ? null : id)}
           >
-            <MessageCircle size={20} /> 댓글
-            {data.comments[m.id]?.length
-              ? " " + data.comments[m.id].length
-              : ""}
+            <MessageCircle size={20} /> 댓글{count ? " " + count : ""}
           </Button>
-          {!mine && (
-            <Button className="to-note" onClick={() => openGuide(m.guide)}>
-              평가 노트 <ChevronRight size={15} />
-            </Button>
-          )}
         </div>
-        {opened === m.id && comments(m)}
+        {opened && (
+          <>
+            <small>댓글은 나만 볼 수 있어요.</small>
+            {comments(post)}
+          </>
+        )}
       </div>
     </article>
   );

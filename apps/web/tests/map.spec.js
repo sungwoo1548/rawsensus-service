@@ -5,6 +5,9 @@ test("guide map selection, shared bookmarks and tile failure", async ({
 }) => {
   await p.route("https://tiles.stadiamaps.com/**", (r) => r.abort());
   await p.setViewportSize({ width: 390, height: 844 });
+  await p.route("**/api/feed", (route) =>
+    route.fulfill({ json: { posts: [], next: null } }),
+  );
   await p.goto("/");
   const tap = (name) => p.getByRole("button", { name, exact: true }).click();
   await tap("지도");
@@ -20,7 +23,8 @@ test("guide map selection, shared bookmarks and tile failure", async ({
   await expect(p.locator(".tile")).toHaveCount(1);
   await tap("피드");
   await tap("저장");
-  await expect(p.locator(".feed article")).toHaveCount(1);
+  await expect(p.locator(".zero-feed")).toContainText("북마크한 게시물");
+  await expect(p.locator(".feed article")).toHaveCount(0);
   await tap("지도");
   await expect(p.locator(".wse-pin")).toHaveCount(1);
   await tap("면과 하루 저장");

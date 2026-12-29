@@ -1,11 +1,12 @@
 import { pairCompletions } from "./activities";
 import { callApi, writeRecord } from "./api";
-import { acknowledged, mergeRemote, pending } from "./records";
+import { acknowledged, mergeRemote, pending, same } from "./records";
 
 // Coalesce fast taste selections. Edits arriving during an upload remain dirty.
 export function syncController({ user, read, commit, report }) {
   const controller = new AbortController();
   const { signal } = controller;
+  let supportsMealMap = false;
   let running = false,
     pull = true,
     timer,
@@ -28,6 +29,7 @@ export function syncController({ user, read, commit, report }) {
           pull = false;
           const remote = await callApi(user, "journal", {}, signal);
           if (signal.aborted) return;
+          supportsMealMap = remote.supportsMealMap;
           const merged = mergeRemote(read(), remote, decision);
           decision = null;
           conflicts = merged.conflicts;
@@ -35,14 +37,28 @@ export function syncController({ user, read, commit, report }) {
         }
         for (const entry of pairCompletions(remaining())) {
           if (signal.aborted || pull) break;
+          // Publication can be cancelled while an earlier item is uploading.
+          // Never start a public write from an obsolete queue snapshot.
+          if (entry.data.publicAuthor) {
+            const latest = read().meals.find((m) => m.id === entry.data.id);
+            if (
+              !latest ||
+              !same(
+                { ...latest, photoKey: latest.photoKey ?? null },
+                entry.data,
+              )
+            )
+              continue;
+          }
           try {
-            const { version, draftVersion } = await writeRecord(
+            const { version, draftVersion, postId } = await writeRecord(
               user,
               entry,
               signal,
+              supportsMealMap,
             );
             if (signal.aborted) return;
-            const next = acknowledged(read(), entry, version);
+            const next = acknowledged(read(), entry, version, postId);
             commit(
               entry.clear && draftVersion
                 ? acknowledged(next, entry.clear, draftVersion)

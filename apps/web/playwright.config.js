@@ -7,6 +7,8 @@ const authTests = [
   "**/persistence.spec.js",
   "**/api.spec.js",
   "**/activity.spec.js",
+  "**/feed-api.spec.js",
+  "**/public-feed.spec.js",
 ];
 export default defineConfig({
   testDir: "./tests",

@@ -1,4 +1,6 @@
+import { handleFeed } from "./feed.ts";
 import { handleJournal } from "./journal.ts";
+import { handleMapLookup } from "./mapLookup.ts";
 
 import type { JournalEnv as StorageEnv } from "./validation";
 export type { StorageEnv };
@@ -17,18 +19,20 @@ export async function serveApi(
   env: StorageEnv,
   verify: (request: Request) => Promise<string>,
 ) {
-  let uid: string;
   try {
-    uid = await verify(request);
-    if (!uid) throw new Error("Not signed in");
-  } catch {
-    return privateResponse(
-      Response.json({ error: "unauthorized" }, { status: 401 }),
-    );
-  }
-  try {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/map-link")
+      return privateResponse(await handleMapLookup(request));
+    if (url.pathname === "/api/feed" || url.pathname.startsWith("/api/feed/"))
+      return privateResponse(await handleFeed(request, env, url));
+    const uid = await verify(request).catch(() => null);
+    if (!uid)
+      return privateResponse(
+        Response.json({ error: "unauthorized" }, { status: 401 }),
+      );
     return privateResponse(await handleJournal(request, env, uid));
-  } catch {
+  } catch (error) {
+    if (error instanceof Response) return privateResponse(error);
     // Avoid logging request bodies, identifiers, SQL errors or bearer tokens.
     return privateResponse(
       Response.json({ error: "temporarily_unavailable" }, { status: 503 }),

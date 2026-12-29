@@ -95,7 +95,7 @@ test("mobile browser without randomUUID can save a meal and photo", async ({
     .setInputFiles("public/1476224203421-9ac39bcb3327.jpg");
   await page.locator(".meal-photo img").waitFor();
   await click("기록 저장");
-  await expect(page.locator(".feed article").first()).toContainText("비빔국수");
+  await expect(page.locator(".log").first()).toContainText("비빔국수");
   await page.reload();
   await click("내 식사");
   await expect(page.getByRole("img", { name: "비빔국수" })).toHaveAttribute(

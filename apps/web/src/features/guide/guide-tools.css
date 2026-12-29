@@ -1,12 +1,3 @@
-.feed-tools button.feed-map {
-  margin-left: auto;
-  gap: 5px;
-  color: #3d342c;
-  font-size: 14px;
-}
-.feed-tools button.feed-map + button {
-  margin-left: -12px;
-}
 .guide-tools {
   display: flex;
   align-items: center;
@@ -32,11 +23,6 @@
 }
 main:has(.wse-places) footer {
   display: none;
-}
-@media (max-width: 360px) {
-  .feed-tools {
-    gap: 17px;
-  }
 }
 .detail-tools {
   display: flex;

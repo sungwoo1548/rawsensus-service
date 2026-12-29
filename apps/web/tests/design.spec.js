@@ -3,6 +3,9 @@ test("brand and primary actions follow the same theme on a narrow phone", async 
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
+  await page.route("**/api/feed", (route) =>
+    route.fulfill({ json: { posts: [], next: null } }),
+  );
   await page.goto("/");
   const logo = page.getByRole("button", { name: "Rawsensus", exact: true });
   await expect(logo).toBeVisible();
@@ -17,18 +20,21 @@ test("brand and primary actions follow the same theme on a narrow phone", async 
   await expect(
     page.locator('link[rel="icon"][type="image/svg+xml"]'),
   ).toHaveAttribute("href", "/favicon.svg");
-  const firstPhoto = page.locator(".feed .food").first();
-  await expect(firstPhoto).toHaveAttribute("fetchpriority", "high");
-  await expect(firstPhoto).toHaveAttribute(
-    "src",
-    await page.locator("link[rel=preload][as=image]").getAttribute("href"),
+  await expect(page.locator(".zero-feed")).toContainText(
+    "아직 올라온 식사가 없어요",
+  );
+  await expect(page.locator(".feed article")).toHaveCount(0);
+  await expect(page.locator("link[rel=preload][as=image]")).toHaveCount(0);
+  await expect(page.locator("link[rel=manifest]")).toHaveAttribute(
+    "href",
+    "/manifest.webmanifest",
   );
   await page.evaluate(() =>
     document.documentElement.style.setProperty("--accent", "#185357"),
   );
   const accent = "rgb(24, 83, 87)";
   await expect(page.locator(".brand")).toHaveCSS("color", accent);
-  await expect(page.locator(".brand-mark")).toHaveCSS(
+  await expect(logo.locator(".brand-mark")).toHaveCSS(
     "background-color",
     accent,
   );

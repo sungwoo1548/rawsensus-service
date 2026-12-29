@@ -1,0 +1,63 @@
+.note-proof {
+  overflow-wrap: anywhere;
+  margin: 0 0 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  border-top: 3px solid var(--accent);
+  border-radius: 0 0 var(--radius-inner) var(--radius-inner);
+}
+.proof-head,
+.proof-signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+.proof-head .brand-logo {
+  width: 124px;
+}
+.note-proof .food {
+  margin-top: 18px;
+  aspect-ratio: 1.5;
+}
+.note-proof h3 {
+  font: 700 25px/1.45 var(--serif);
+  letter-spacing: -0.065em;
+  margin: 22px 0 4px;
+}
+.proof-place {
+  color: var(--accent);
+  font-size: var(--text-control);
+  font-weight: 550;
+}
+.note-proof p {
+  white-space: pre-wrap;
+  color: var(--ink);
+  margin: 18px 0;
+  font-size: var(--text-copy);
+  line-height: 1.85;
+}
+.note-proof .scores {
+  margin: 16px 0;
+  gap: 5px;
+}
+.note-proof .scores span {
+  font-size: var(--text-caption);
+  background: var(--accent-soft);
+  padding: 6px 8px;
+}
+.proof-signature {
+  border-top: 1px solid var(--field-line);
+  padding-top: 16px;
+  margin-top: 26px;
+  gap: 14px;
+}
+.proof-signature span {
+  flex: none;
+}
+.proof-signature b {
+  color: var(--accent);
+  font: 700 17px var(--serif);
+}

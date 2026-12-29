@@ -1,0 +1,99 @@
+.map-import {
+  border-top: 2px solid var(--accent);
+  padding-top: 12px;
+}
+.map-import p {
+  margin: 6px 0;
+  font-size: var(--text-caption);
+  color: var(--accent);
+  word-break: keep-all;
+}
+.paste-map,
+.map-wait {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent-soft);
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  font-size: var(--text-copy);
+  text-align: left;
+  color: var(--accent);
+}
+.paste-map svg:first-child {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  flex-shrink: 0;
+  transform: rotate(-36deg);
+}
+.paste-map small {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.paste-map svg:last-child,
+.map-wait button {
+  margin-left: auto;
+}
+.map-wait button {
+  font-size: var(--text-control);
+}
+.map-controls,
+.map-controls span,
+.map-controls button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.map-controls {
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.map-controls button {
+  padding: 0;
+  min-height: 44px;
+  font-weight: 550;
+}
+.map-controls button:first-of-type {
+  margin-left: auto;
+  color: var(--accent);
+}
+.place-correction {
+  border-bottom: 1px solid var(--line);
+}
+.place-correction label {
+  display: flex;
+  align-items: center;
+}
+.meal-identity.linked .meal-photo-row:not(:has(img)) {
+  height: 44px;
+}
+.linked .meal-photo-row:not(:has(img)) .meal-photo-pick {
+  flex-direction: row;
+  gap: 4px;
+}
+.linked .meal-photo-row:not(:has(img)) svg {
+  width: 17px;
+}
+@media (max-width: 365px) {
+  .map-controls {
+    gap: 10px;
+  }
+  .paste-map {
+    gap: 9px;
+    padding: 8px 10px;
+  }
+  .paste-map small {
+    font-size: var(--text-meta);
+  }
+}

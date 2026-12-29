@@ -34,17 +34,7 @@ export default function App({ user, auth, showAccount }) {
     openModal,
   } = nav;
   const journal = useJournal(user, toast);
-  const {
-    data,
-    save,
-    points,
-    level,
-    training,
-    suggestion,
-    cycle,
-    sync,
-    retry,
-  } = journal;
+  const { data, save, points, level, suggestion, cycle, sync, retry } = journal;
   const composer = useComposer(nav, journal);
   const { compose, filters, setFilters, term, findMeal } = composer;
   const comments = (m) => <Comments {...{ m, name, data, save }} />;
@@ -109,10 +99,10 @@ export default function App({ user, auth, showAccount }) {
       default:
         return (
           <Feed
-            practiceLink={!training.points && practiceLink}
-            edit={compose}
+            login={() => openModal("account")}
             {...{
-              name,
+              compose,
+              view,
               data,
               save,
               comments,

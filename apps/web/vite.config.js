@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import { shared } from "../../scripts/shared.mjs";
+import { mapLookupDev } from "./mapLookupDev.js";
 
 // Only the Firebase web app identifiers are safe to ship with this client.
 function webConfig() {
@@ -33,6 +34,7 @@ export default defineConfig(({ mode, command }) => {
       }
     : webConfig();
   return {
+    plugins: emulator ? [] : [mapLookupDev],
     define: {
       __FIREBASE_WEB__: JSON.stringify(config),
     },

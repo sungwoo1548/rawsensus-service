@@ -3,6 +3,7 @@ import Sheet from "../ui/Sheet";
 import Practice from "../features/practice/Practice";
 import Account from "../features/auth/Account";
 import Composer from "../features/meals/Composer";
+import NoteTitle from "../features/meals/NoteTitle";
 import Rank from "../features/profile/Rank";
 import { PlusInfo } from "../features/profile/Plus";
 
@@ -15,7 +16,7 @@ export default function Overlay({ nav, journal, composer, user, auth }) {
   if (modal === "practice") return <Practice {...{ data, save, close }} />;
   const titles = {
     account: user ? "내 계정" : "로그인",
-    new: form.preset?.time ? "기록 수정" : "오늘의 식사",
+    new: <NoteTitle preset={form.preset} meals={data.meals} />,
     rank: "활동 명성",
     pro: "Rawsensus Plus",
   };

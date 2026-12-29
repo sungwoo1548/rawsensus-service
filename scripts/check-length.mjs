@@ -4,11 +4,17 @@ import { root } from "./shared.mjs";
 
 const maxLines = 200;
 const web = resolve(root, "apps/web");
-const paths = ["src", "tests", "worker", "worker-tests", "migrations"].flatMap(
-  (folder) =>
-    readdirSync(resolve(web, folder), { recursive: true })
-      .filter((file) => /\.(?:[jt]sx?|css|mjs|sql)$/.test(file))
-      .map((file) => resolve(web, folder, file)),
+const paths = [
+  "src",
+  "shared",
+  "tests",
+  "worker",
+  "worker-tests",
+  "migrations",
+].flatMap((folder) =>
+  readdirSync(resolve(web, folder), { recursive: true })
+    .filter((file) => /\.(?:[jt]sx?|css|mjs|sql)$/.test(file))
+    .map((file) => resolve(web, folder, file)),
 );
 const sizes = paths
   .map((file) => ({

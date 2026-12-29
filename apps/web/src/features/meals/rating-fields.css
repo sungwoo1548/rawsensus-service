@@ -1,0 +1,78 @@
+.composer .meal-rubric {
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.composer .meal-rubric summary {
+  height: 52px;
+  font-weight: 650;
+}
+.composer .meal-rubric summary svg {
+  color: var(--accent);
+}
+.composer .meal-rubric summary small {
+  color: var(--muted);
+  margin-left: auto;
+}
+.composer .meal-rubric summary svg:last-child {
+  margin-left: 0;
+}
+.composer .meal-rubric p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.composer .meal-rubric .rubric-scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.composer .meal-rubric .rubric-key {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 8px 0;
+  border-radius: var(--radius-inner);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  text-align: center;
+}
+.composer .meal-rubric .rubric-row {
+  padding: 9px 0 5px;
+}
+.composer .meal-rubric .rubric-row + .rubric-row {
+  border-top: 1px solid var(--line);
+}
+.composer .meal-rubric .rubric-question {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--text-caption);
+  color: var(--muted);
+  word-break: keep-all;
+  margin-bottom: 3px;
+}
+.composer .meal-rubric .rubric-question b {
+  flex-shrink: 0;
+  color: var(--ink);
+  font-size: var(--text-copy);
+}
+.composer .meal-rubric .rubric-question strong {
+  margin-left: auto;
+}
+.composer .meal-rubric .rubric-scale button {
+  padding: 0;
+  font-size: var(--text-copy);
+  font-weight: 550;
+  min-height: 44px;
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+}
+.composer .meal-rubric .rubric-scale button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 750;
+}
+.composer .meal-rubric .rubric-hint {
+  font-size: var(--text-caption);
+  margin: 4px 0 10px;
+}

@@ -13,6 +13,9 @@ type MealRow = {
   likes: number;
   scores: string;
   photo_key: string | null;
+  map_info: string | null;
+  public_author: string | null;
+  post_id: string | null;
   version: number;
 };
 type ActivityRow = { activity_key: string; version: number; data: string };
@@ -21,7 +24,8 @@ async function snapshot(db: D1Database, uid: string) {
   const [meals, profile, activities] = await db.batch([
     db
       .prepare(
-        `SELECT id, meal_time, place, dish, note, likes, scores, photo_key, version
+        `SELECT id, meal_time, place, dish, note, likes, scores, photo_key, version,
+        public_author, post_id, map_info
       FROM journal_meals WHERE uid = ? ORDER BY meal_time DESC, id`,
       )
       .bind(uid),
@@ -36,12 +40,25 @@ async function snapshot(db: D1Database, uid: string) {
   ]);
   const taste = profile.results[0] as
     { data: string; version: number } | undefined;
-  return json({
+  const response = json({
     meals: (meals.results as MealRow[]).map(
-      ({ version, meal_time, photo_key, likes, scores, ...record }) => ({
+      ({
         version,
+        meal_time,
+        photo_key,
+        map_info,
+        likes,
+        scores,
+        public_author,
+        post_id,
+        ...record
+      }) => ({
+        version,
+        ...(post_id && { postId: post_id }),
         data: {
           ...record,
+          ...(map_info && { mapInfo: JSON.parse(map_info) }),
+          ...(public_author && { publicAuthor: public_author }),
           time: meal_time,
           photoKey: photo_key,
           likes: Boolean(likes),
@@ -60,6 +77,8 @@ async function snapshot(db: D1Database, uid: string) {
       }),
     ),
   });
+  response.headers.set("X-Meal-Map", "1");
+  return response;
 }
 
 // The caller supplies only the UID obtained from a verified Firebase token.
