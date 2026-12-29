@@ -8,7 +8,8 @@ import { PlusInfo } from "../features/profile/Plus";
 
 export default function Overlay({ nav, journal, composer, user, auth }) {
   const { modal, openModal, toast, view } = nav;
-  const { data, save, setData, points, level, training } = journal;
+  const { data, save, imported, sync, retry, points, level, training } =
+    journal;
   const { form, dismiss: close } = composer;
   if (!modal) return null;
   if (modal === "practice") return <Practice {...{ data, save, close }} />;
@@ -19,15 +20,15 @@ export default function Overlay({ nav, journal, composer, user, auth }) {
     pro: "Rawsensus Plus",
   };
   function transferred(journal) {
-    setData(journal);
+    imported(journal);
     view("journal");
-    toast("비회원 기록을 내 계정으로 옮겼어요.");
+    toast("기록을 옮겼어요. 식사와 취향을 서버에 저장 중이에요.");
   }
   return (
     <Sheet close={close} title={titles[modal]}>
       {modal === "account" && (
         <Account
-          {...{ user, auth, level, points, close }}
+          {...{ user, auth, level, points, close, sync, retry }}
           openRank={() => openModal("rank")}
           onTransfer={transferred}
         />

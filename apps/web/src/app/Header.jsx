@@ -1,7 +1,8 @@
 import Button from "../ui/Button";
 import UserInitial from "../ui/UserInitial";
-import BrandMark from "../ui/BrandMark";
+import { BrandLogo } from "../ui/BrandMark";
 import React from "react";
+import { useAccount } from "../features/sync/AccountContext";
 import {
   BookOpen,
   House,
@@ -26,11 +27,11 @@ export default function Header({
   name,
   openModal,
 }) {
+  const { syncState } = useAccount();
   return (
     <header>
       <Button className="brand" onClick={() => view("feed")}>
-        <BrandMark />
-        Rawsensus
+        <BrandLogo />
       </Button>
       <nav aria-label="주요 메뉴">
         {tabs.map(({ label, Icon, target }) => (
@@ -73,6 +74,7 @@ export default function Header({
         {user ? (
           <Button
             className="avatar"
+            data-cloud={syncState}
             aria-label="내 계정"
             onClick={() => openModal("account")}
           >

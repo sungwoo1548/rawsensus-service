@@ -2,7 +2,7 @@
 
 사용자가 식사를 기록하고, 같은 제품을 기준으로 입맛을 비교해 함께 만드는 미식 가이드의 테스트 버전이다.
 
-[모바일 테스트](https://rawsensus-service.kickthebook.workers.dev/) · [디자인 규칙](DESIGN.md) · [화면과 데이터 기획](apps/web/README.md) · [로그인과 배포](docs/operations.md)
+[Rawsensus 열기](https://rawsensus.com/) · [Worker 기본 주소](https://rawsensus-service.kickthebook.workers.dev/) · [디자인 규칙](DESIGN.md) · [화면과 데이터 기획](apps/web/README.md) · [로그인과 배포](docs/operations.md)
 
 ## 로컬 실행
 
@@ -26,17 +26,22 @@ npm run dev
 | [기능](apps/web/src/features/) | 피드, 식사, 가이드, 취향, 평가 연습, 계정, 명성, 초기 비교 시안 |
 | [공통 UI](apps/web/src/ui/) | 버튼, 시트, 책갈피, 브랜드, 사진, 제품 이미지 |
 | [스타일](apps/web/src/styles/) | 공통 토큰과 레이아웃, 영역별 CSS |
+| [Worker](apps/web/worker/) | Firebase 인증, 본인 기록과 사진 API |
+| [마이그레이션](apps/web/migrations/) | D1 스키마 변경 이력 |
 | [테스트](apps/web/tests/) | 모바일 동선, 계정 전환, 테마 변경 회귀 테스트 |
 | [도구](scripts/) | 공용 폴더 경로, 코드 길이 검사, Worker 배포 |
 | [과거 설문 프로젝트](legacy/survey/) | 기존 rawsensus-data의 문서, 생성 도구, 시드 원본. 웹 의존성, 빌드, 배포에서 제외 |
 
 ## 수정 후 검증
 
-- `npm run check`가 JS 타입 검사, 린트, 포맷, 웹 소스와 테스트의 파일 길이를 순서대로 확인한다.
+- `npm run check`가 웹과 Worker 타입 검사, 린트, 포맷, 웹 소스와 테스트의 파일 길이를 순서대로 확인한다.
 - `npm test`가 로컬 Vite와 Chrome으로 화면과 입력 흐름을 확인한다. 기존 5187 서버를 재사용할 수 있다.
-- `npm run test:auth`가 임시 Firebase Auth 에뮬레이터와 별도 Vite 서버를 시작하고 종료한다.
+- `npm run test:worker`가 서명한 테스트 토큰으로 Worker의 인증 검사를 검증한다.
+- `npm run test:auth`가 Firebase Auth 에뮬레이터, 로컬 Wrangler와 Vite를 실행해 계정 분리, 사진, 기기 간 동기화와 충돌 처리를 확인한다.
 - `npm run build`가 `apps/web/dist`를 만든다. `npm run deploy:dry`로 배포 전 패키지를 확인한다.
 
 ## 현재 데이터 범위
 
-피드 예시와 가상 평가자는 시연 데이터다. Google 로그인은 기존 Firebase 프로젝트를 사용한다. 식사, 취향, 댓글, 명성, 사진은 브라우저에만 저장한다. 실제 사용자끼리 글을 교환하는 기능, 서버 백업, 유료 결제는 아직 없다. 비회원 기록은 로그인 후 비어 있는 계정으로 직접 옮길 수 있다. 같은 기기여도 접속 주소나 브라우저가 달라지면 저장 공간이 달라진다.
+Google 로그인 후에는 본인의 식사와 평가, 입맛 찾기와 한 입 질문을 Cloudflare D1에, 식사 사진을 비공개 R2에 저장한다. 로컬 개발 서버도 기본 설정에서는 로그인하면 테스트 Worker에 연결한다.
+
+비회원 기록은 해당 브라우저에만 남는다. 로그인한 계정이 비어 있으면 계정 화면에서 직접 옮길 수 있다. 댓글, 평가 연습, 좋아요와 책갈피는 로그인해도 기기별로 저장한다. 피드 예시와 평가자는 시연 데이터다. 실제 사용자 간 공개와 유료 결제는 아직 없다.

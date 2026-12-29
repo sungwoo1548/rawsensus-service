@@ -1,0 +1,108 @@
+import { test, expect } from "@playwright/test";
+import {
+  button,
+  returningAccount,
+  synced,
+  testAccount,
+} from "./auth-helpers.js";
+
+test.use({
+  viewport: { width: 375, height: 812 },
+  isMobile: true,
+  hasTouch: true,
+});
+
+const dish = "깻잎 들깨 칼국수";
+const tasteChoices = ["신라면 정도", "포카칩보다 더 짭짤하게"];
+
+async function addMeal(page) {
+  await button(page, "식사 기록").click();
+  await page.getByPlaceholder("식당 이름").fill("연남동 테스트 식당");
+  await page.getByPlaceholder("먹은 메뉴").fill(dish);
+  await page
+    .getByLabel("식사 사진 선택")
+    .setInputFiles("public/1476224203421-9ac39bcb3327.jpg");
+  await expect(page.locator(".meal-photo img")).toBeVisible();
+  await page.locator("summary").click();
+  await button(page, "조리4").click();
+  await button(page, "기록 저장").click();
+  await expect(page.locator(".feed article").first()).toContainText(dish);
+  await synced(page);
+}
+
+async function chooseTaste(page) {
+  for (const choice of [
+    "취향",
+    "이 정도로",
+    "다음 · 단맛",
+    "건너뛰기",
+    "더 짭짤하게",
+    "내 입맛 보기",
+  ]) {
+    await button(page, choice).click();
+  }
+  await expect(page.locator(".bench-results b")).toHaveText(tasteChoices);
+  await synced(page);
+}
+
+test("a guest cannot fetch the private journal API", async ({ request }) => {
+  const response = await request.get("/api/journal");
+  expect(response.status()).toBe(401);
+});
+
+test("a clean second device restores the meal, photo, score and taste only for the original Google account", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(60000);
+  await page.goto("/");
+  const email = await testAccount(page, "한 끼 기록가");
+  await button(page, "닫기").click();
+  await synced(page);
+  await addMeal(page);
+  await chooseTaste(page);
+
+  // A new context starts with its own Firebase session, localStorage and IndexedDB.
+  const tablet = await browser.newContext({
+    baseURL,
+    viewport: { width: 820, height: 1180 },
+  });
+  try {
+    const second = await tablet.newPage();
+    await second.goto("/");
+    await expect(second.locator(".feed")).not.toContainText(dish);
+    await returningAccount(second, email);
+    await button(second, "닫기").click();
+    await synced(second);
+    await button(second, "내 식사").click();
+    const log = second.locator(".log");
+    await expect(log).toHaveCount(1);
+    await expect(log).toContainText(dish);
+    await expect(log).toContainText("조리 4");
+    const photo = log.getByRole("img", { name: dish, exact: true });
+    await expect(photo).toBeVisible();
+    await expect
+      .poll(() => photo.evaluate((img) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    await button(second, "취향").click();
+    await expect(second.locator(".bench-results b")).toHaveText(tasteChoices);
+
+    await button(second, "내 계정").click();
+    await button(second, "로그아웃").click();
+    await expect(button(second, "로그인")).toBeVisible();
+    await testAccount(second, "다른 기록가");
+    await button(second, "닫기").click();
+    await synced(second);
+    await button(second, "내 식사").click();
+    await expect(second.locator(".first")).toBeVisible();
+    await expect(second.locator(".log")).toHaveCount(0);
+    await button(second, "취향").click();
+    await expect(second.locator(".taste-hero")).toContainText("맵기");
+    await expect(second.locator(".intensity[aria-pressed=true]")).toHaveCount(
+      0,
+    );
+  } finally {
+    await tablet.close();
+  }
+});

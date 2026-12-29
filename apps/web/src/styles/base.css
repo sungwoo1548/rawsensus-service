@@ -96,9 +96,24 @@ form > .primary {
   margin-top: 18px;
 }
 
-.brand-mark {
+.brand-logo {
+  display: grid;
+  grid-template-columns: 100fr 455fr;
+  column-gap: calc(100% * 10 / 565);
+  align-items: center;
+  width: 100%;
+}
+.brand-mark,
+.brand-wordmark {
   display: inline-block;
-  aspect-ratio: 1;
   background-color: var(--accent);
+}
+.brand-mark {
+  aspect-ratio: 1;
   mask: url("/mark.svg") center / contain no-repeat;
+}
+.brand-wordmark {
+  aspect-ratio: 454 / 86;
+  mask: url("/wordmark.svg") center / contain no-repeat;
+  transform: translateY(-3.5%);
 }

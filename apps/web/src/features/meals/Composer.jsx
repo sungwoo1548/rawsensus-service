@@ -1,6 +1,8 @@
+import { useAccount } from "../sync/AccountContext";
+import { loadPhoto, photoId } from "../sync/api";
 import Button from "../../ui/Button";
 import React, { useEffect, useState, useRef } from "react";
-import { get, set, del } from "idb-keyval";
+import { set, del } from "idb-keyval";
 import { LockKeyhole } from "lucide-react";
 import { axes } from "../guide/catalog";
 import MealFields from "./MealFields";
@@ -13,6 +15,7 @@ const localRecordId = () =>
 
 const draftId = (m) => m?.id || "new";
 const clean = (m) => ({
+  base: m?.time ? m : null,
   place: m?.place || m?.name || "",
   dish: m?.dish || "",
   note: m?.note || "",
@@ -20,6 +23,7 @@ const clean = (m) => ({
   likes: m?.likes || false,
 });
 export default function Composer({ preset, drafts, meals, onSave, lock }) {
+  const { user, cloud } = useAccount();
   const editing = !!preset?.time;
   const key = draftId(preset);
   const resumed = useRef(drafts.current.has(key));
@@ -52,7 +56,7 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
   useEffect(() => {
     let active = true;
     if (preset?.photoKey)
-      get(preset.photoKey)
+      loadPhoto(user, preset, !cloud?.["meal:" + preset.id]?.version)
         .then((src) => {
           if (!src) throw Error();
           if (active) setPhoto(src);
@@ -80,12 +84,12 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
     let photoKey = preset?.photoKey;
     const removeNew = () => {
       if (photoKey && photoKey !== preset?.photoKey)
-        del(photoKey).catch(() => {});
+        del(photoId(user, photoKey)).catch(() => {});
     };
     try {
       if (form.photo !== undefined) {
         photoKey = form.photo ? localRecordId() : null;
-        if (photoKey) await set(photoKey, form.photo);
+        if (photoKey) await set(photoId(user, photoKey), form.photo);
       }
       const meal = {
         place: form.place.trim(),
@@ -97,14 +101,14 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
         time: editing ? preset.time : Date.now(),
         photoKey,
       };
-      if (!onSave(meal, editing)) {
+      if (!onSave(meal, editing, form.base)) {
         removeNew();
         warn("저장 공간을 확인한 뒤 다시 시도해 주세요.");
         return;
       }
       drafts.current.delete(key);
       if (preset?.photoKey && photoKey !== preset.photoKey)
-        del(preset.photoKey).catch(() => {});
+        del(photoId(user, preset.photoKey)).catch(() => {});
     } catch {
       removeNew();
       warn("기록을 저장하지 못했어요. 브라우저의 저장 공간을 확인해 주세요.");
@@ -144,7 +148,9 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
         ) : (
           <small>
             <LockKeyhole size={13} />
-            나만 보기 · 이 브라우저에 저장
+            {user
+              ? "나만 보기 · 내 계정에 저장"
+              : "나만 보기 · 이 브라우저에 저장"}
           </small>
         )}
         <Button

@@ -5,29 +5,7 @@ test.use({
   isMobile: true,
   hasTouch: true,
 });
-const button = (page, name) => page.getByRole("button", { name, exact: true });
-async function signInDialog(page) {
-  await button(page, "로그인").click();
-  const popup = page.waitForEvent("popup");
-  await button(page, "Google로 로그인").click();
-  const provider = await popup;
-  await expect(provider).toHaveURL(/^http:\/\/127\.0\.0\.1:19099\//);
-  return provider;
-}
-async function testAccount(page, name) {
-  const provider = await signInDialog(page);
-  await provider.waitForLoadState("load");
-  await expect(provider.locator(".js-provider-id").first()).toHaveText(
-    "Google.com",
-  );
-  await button(provider, "Add new account").press("Enter");
-  await provider
-    .locator("#email-input")
-    .fill("test-" + crypto.randomUUID() + "@example.com");
-  await provider.locator("#display-name-input").fill(name);
-  await button(provider, "Sign in with Google.com").click();
-  await expect(page.getByRole("dialog")).toContainText(name);
-}
+import { button, signInDialog, testAccount, synced } from "./auth-helpers.js";
 test("Google sign-in preserves guest meals until transfer, remembers login, and separates accounts", async ({
   page,
 }) => {
@@ -45,6 +23,7 @@ test("Google sign-in preserves guest meals until transfer, remembers login, and 
   await button(page, "비회원 기록 옮기기").click();
   await expect(page.locator("main")).toContainText("비회원 냉면");
   expect(await page.evaluate(() => localStorage.getItem("wse1"))).toBe(null);
+  await synced(page);
   await page.reload();
   await expect(page.locator(".feed")).toContainText("비회원 냉면");
   await button(page, "내 계정").click();

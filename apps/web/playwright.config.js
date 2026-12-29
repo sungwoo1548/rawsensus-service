@@ -1,17 +1,38 @@
 import { defineConfig } from "@playwright/test";
 const auth = process.env.RAWSENSUS_TEST_AUTH === "1";
 const baseURL = auth ? "http://127.0.0.1:5190" : "http://127.0.0.1:5187";
+const authTests = [
+  "**/auth.spec.js",
+  "**/sync.spec.js",
+  "**/persistence.spec.js",
+  "**/api.spec.js",
+];
 export default defineConfig({
   testDir: "./tests",
-  ...(auth
-    ? { testMatch: "**/auth.spec.js" }
-    : { testIgnore: "**/auth.spec.js" }),
-  workers: 4,
-  use: { baseURL, reducedMotion: "reduce", channel: "chrome" },
-  webServer: {
-    command: auth ? "vite --mode auth-test" : "vite",
-    url: baseURL,
-    reuseExistingServer: !auth,
-    timeout: 30000,
+  ...(auth ? { testMatch: authTests } : { testIgnore: authTests }),
+  workers: auth ? 1 : 4,
+  expect: { timeout: 7000 },
+  use: {
+    actionTimeout: 9000,
+    baseURL,
+    reducedMotion: "reduce",
+    channel: "chrome",
   },
+  webServer: [
+    ...(auth
+      ? [
+          {
+            command: "npm run dev:auth-api",
+            url: "http://127.0.0.1:8789/ready",
+            timeout: 45000,
+          },
+        ]
+      : []),
+    {
+      command: auth ? "vite --mode auth-test" : "vite",
+      url: baseURL,
+      reuseExistingServer: !auth,
+      timeout: 30000,
+    },
+  ],
 });

@@ -14,6 +14,8 @@
     "deploy:dry": "npm run build && node scripts/deploy-web.mjs --dry-run",
     "deploy": "npm run build && node scripts/deploy-web.mjs",
     "test:auth": "npx --yes firebase-tools@15.39.0 emulators:exec --config firebase.test.json --project demo-rawsensus --only auth \"npm --prefix apps/web run test:auth\"",
-    "check": "npm --prefix apps/web run check && node scripts/check-length.mjs"
+    "check": "npm --prefix apps/web run check && node scripts/check-length.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test:worker": "npm --prefix apps/web run test:worker"
   }
 }

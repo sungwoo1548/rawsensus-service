@@ -40,6 +40,14 @@ export default defineConfig(({ mode, command }) => {
       host: "127.0.0.1",
       port: emulator ? 5190 : 5187,
       strictPort: true,
+      proxy: {
+        "/api/": {
+          target: emulator
+            ? "http://127.0.0.1:8789"
+            : "https://rawsensus-service.kickthebook.workers.dev",
+          changeOrigin: true,
+        },
+      },
       fs: {
         deny: [
           "**/.env",

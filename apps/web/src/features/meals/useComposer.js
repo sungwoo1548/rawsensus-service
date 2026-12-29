@@ -4,7 +4,7 @@ const allPosts = { tab: 0, query: "", search: false };
 
 export function useComposer(
   { page, view, modal, openModal, toast, close },
-  { data, save },
+  { data, saveMeal, sync },
 ) {
   const [preset, setPreset] = useState(null);
   const [filters, setFilters] = useState(allPosts);
@@ -17,18 +17,21 @@ export function useComposer(
     setPreset(meal);
     openModal("new");
   }
-  function onSave(updated, editing) {
-    const meals = editing
-      ? data.meals.map((m) => (m.id === updated.id ? updated : m))
-      : [updated, ...data.meals];
-    if (!save({ meals })) return false;
+  function onSave(updated, editing, base) {
+    if (!saveMeal(updated, base)) return false;
     findMeal("");
     if (editing) close();
     else {
       setFilters(allPosts);
       view(page === "journal" ? "journal" : "feed");
     }
-    toast(editing ? "수정한 내용을 저장했어요." : "한 끼를 기록했어요.  +10 P");
+    toast(
+      sync.state === "guest"
+        ? editing
+          ? "수정한 내용을 저장했어요."
+          : "한 끼를 기록했어요.  +10 P"
+        : "기기에 기록했어요. 서버에 저장 중이에요.",
+    );
     return true;
   }
   function dismiss() {

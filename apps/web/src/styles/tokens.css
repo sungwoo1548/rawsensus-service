@@ -1,6 +1,7 @@
 /* Keep the brand palette, type families and app dimensions in sync with DESIGN.md. */
 :root {
-  --accent: #972b30;
+  --accent: #075349;
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--canvas));
   --ink: #211e19;
   --muted: #736b64;
   --canvas: #fffdfa;
@@ -11,7 +12,7 @@
   --field-line: #ddd7cf;
   --sans: "Noto Sans KR Variable", sans-serif;
   --serif: "Nanum Myeongjo", serif;
-  --wordmark: "Fraunces Variable", Georgia, serif;
+  --plus-font: "Fraunces Variable", Georgia, serif;
   --text-title: 23px;
   --text-body: 16px;
   --text-copy: 15px;

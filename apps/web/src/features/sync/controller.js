@@ -1,0 +1,93 @@
+import { callApi, writeRecord } from "./api";
+import { acknowledged, mergeRemote, pending } from "./records";
+
+// Coalesce fast taste selections. Edits arriving during an upload remain dirty.
+export function syncController({ user, read, commit, report }) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  let running = false,
+    pull = true,
+    timer,
+    decision;
+  let conflicts = [],
+    retries = 0;
+  async function drain() {
+    if (running || signal.aborted) return;
+    running = true;
+    const failed = new Map();
+    const remaining = () =>
+      pending(read()).filter(
+        (row) =>
+          !failed.has(row.key) && !conflicts.some((c) => c.key === row.key),
+      );
+    try {
+      let attempts = 0;
+      do {
+        if (pull) {
+          pull = false;
+          const remote = await callApi(user, "journal", {}, signal);
+          if (signal.aborted) return;
+          const merged = mergeRemote(read(), remote, decision);
+          decision = null;
+          conflicts = merged.conflicts;
+          commit(merged.next);
+        }
+        for (const entry of remaining()) {
+          if (signal.aborted || pull) break;
+          try {
+            const { version } = await writeRecord(user, entry, signal);
+            if (!signal.aborted) commit(acknowledged(read(), entry, version));
+          } catch (error) {
+            if (error.status === 409 && ++attempts <= 3) {
+              pull = true;
+              break;
+            }
+            // An unreadable local photo must not block unrelated meals.
+            if (![400, 413, 415, 422].includes(error.status)) throw error;
+            failed.set(entry.key, {
+              status: error.status,
+              dish: entry.data.dish,
+            });
+          }
+        }
+      } while (!signal.aborted && (pull || remaining().length));
+      retries = 0;
+      if (signal.aborted) return;
+      if (conflicts.length)
+        report({ state: "conflict", conflict: conflicts[0] });
+      else if (failed.size) throw failed.values().next().value;
+      else report({ state: "synced" });
+    } catch (error) {
+      if (signal.aborted) return;
+      pull = true;
+      decision = null;
+      report({
+        state: "error",
+        code: error.status,
+        dish: error.dish,
+        hasPending: !!pending(read()).length,
+      });
+      if ((!error.status || error.status >= 500) && retries < 3) {
+        clearTimeout(timer);
+        timer = setTimeout(() => request(true), 3000 * 2 ** retries++);
+      }
+    } finally {
+      running = false;
+    }
+  }
+  function request(refresh = false, choice = undefined) {
+    if (signal.aborted) return;
+    if (choice) decision = choice;
+    pull ||= refresh || conflicts.length > 0;
+    clearTimeout(timer);
+    report({ state: "saving" });
+    if (!running) timer = setTimeout(drain, refresh ? 0 : 180);
+  }
+  return {
+    request,
+    stop() {
+      controller.abort();
+      clearTimeout(timer);
+    },
+  };
+}

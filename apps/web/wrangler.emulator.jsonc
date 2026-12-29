@@ -1,0 +1,18 @@
+{
+  "name": "rawsensus-local-tests",
+  "main": "worker-tests/emulator.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rawsensus-local-tests",
+      "database_id": "local-only",
+      "migrations_dir": "./migrations",
+    },
+  ],
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "rawsensus-local-photos" },
+  ],
+}

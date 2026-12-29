@@ -4,7 +4,19 @@ test("brand and primary actions follow the same theme on a narrow phone", async 
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
-  await page.locator(".brand").waitFor();
+  const logo = page.getByRole("button", { name: "Rawsensus", exact: true });
+  await expect(logo).toBeVisible();
+  await expect(logo.locator(".brand-mark")).toHaveCSS(
+    "mask-image",
+    /mark\.svg/,
+  );
+  await expect(logo.locator(".brand-wordmark")).toHaveCSS(
+    "mask-image",
+    /wordmark\.svg/,
+  );
+  await expect(
+    page.locator('link[rel="icon"][type="image/svg+xml"]'),
+  ).toHaveAttribute("href", "/favicon.svg");
   const firstPhoto = page.locator(".feed .food").first();
   await expect(firstPhoto).toHaveAttribute("fetchpriority", "high");
   await expect(firstPhoto).toHaveAttribute(
@@ -17,6 +29,10 @@ test("brand and primary actions follow the same theme on a narrow phone", async 
   const accent = "rgb(24, 83, 87)";
   await expect(page.locator(".brand")).toHaveCSS("color", accent);
   await expect(page.locator(".brand-mark")).toHaveCSS(
+    "background-color",
+    accent,
+  );
+  await expect(page.locator(".brand-wordmark")).toHaveCSS(
     "background-color",
     accent,
   );

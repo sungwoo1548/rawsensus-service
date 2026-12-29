@@ -1,3 +1,5 @@
+import { AccountContext } from "../features/sync/AccountContext";
+import { SyncStatus } from "../features/sync/SyncStatus";
 import React from "react";
 import Header from "./Header";
 import Overlay from "./Overlay";
@@ -32,7 +34,17 @@ export default function App({ user, auth, showAccount }) {
     openModal,
   } = nav;
   const journal = useJournal(user, toast);
-  const { data, save, points, level, training, suggestion, cycle } = journal;
+  const {
+    data,
+    save,
+    points,
+    level,
+    training,
+    suggestion,
+    cycle,
+    sync,
+    retry,
+  } = journal;
   const composer = useComposer(nav, journal);
   const { compose, filters, setFilters, term, findMeal } = composer;
   const comments = (m) => <Comments {...{ m, name, data, save }} />;
@@ -114,18 +126,31 @@ export default function App({ user, auth, showAccount }) {
     }
   }
   return (
-    <div className={"theme t" + variant + (page === "guide" ? " guide" : "")}>
-      <Header {...{ view, compose, page, data, user, name, openModal }} />
-      <main>
-        {currentScreen()}
-        <footer>Rawsensus　·　이 브라우저에만 저장됩니다.</footer>
-      </main>
-      {message && (
-        <div className="toast" role="status">
-          {message}
-        </div>
-      )}
-      <Overlay {...{ nav, journal, composer, user, auth }} />
-    </div>
+    <AccountContext.Provider
+      value={{ user, cloud: data.cloud, syncState: sync.state }}
+    >
+      <div className={"theme t" + variant + (page === "guide" ? " guide" : "")}>
+        <Header {...{ view, compose, page, data, user, name, openModal }} />
+        {(sync.state === "error" || sync.state === "conflict") && (
+          <SyncStatus {...{ sync, retry }} />
+        )}
+        <main>
+          {currentScreen()}
+          <footer>
+            {user ? (
+              <SyncStatus {...{ sync, retry }} compact />
+            ) : (
+              "Rawsensus　·　비회원 기록은 이 브라우저에만 저장돼요."
+            )}
+          </footer>
+        </main>
+        {message && (
+          <div className="toast" role="status">
+            {message}
+          </div>
+        )}
+        <Overlay {...{ nav, journal, composer, user, auth }} />
+      </div>
+    </AccountContext.Provider>
   );
 }

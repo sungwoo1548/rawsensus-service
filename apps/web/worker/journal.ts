@@ -1,0 +1,79 @@
+import { putMeal } from "./meals.ts";
+import { getPhoto } from "./photos.ts";
+import { putTaste } from "./taste.ts";
+import { json, reject, validKey, type JournalEnv } from "./validation.ts";
+
+type MealRow = {
+  id: string;
+  meal_time: number;
+  place: string;
+  dish: string;
+  note: string;
+  likes: number;
+  scores: string;
+  photo_key: string | null;
+  version: number;
+};
+
+async function snapshot(db: D1Database, uid: string) {
+  const [meals, profile] = await db.batch([
+    db
+      .prepare(
+        `SELECT id, meal_time, place, dish, note, likes, scores, photo_key, version
+      FROM journal_meals WHERE uid = ? ORDER BY meal_time DESC, id`,
+      )
+      .bind(uid),
+    db
+      .prepare("SELECT data, version FROM taste_profiles WHERE uid = ?")
+      .bind(uid),
+  ]);
+  const taste = profile.results[0] as
+    { data: string; version: number } | undefined;
+  return json({
+    meals: (meals.results as MealRow[]).map(
+      ({ version, meal_time, photo_key, likes, scores, ...record }) => ({
+        version,
+        data: {
+          ...record,
+          time: meal_time,
+          photoKey: photo_key,
+          likes: Boolean(likes),
+          scores: JSON.parse(scores),
+        },
+      }),
+    ),
+    taste: taste
+      ? { data: JSON.parse(taste.data), version: taste.version }
+      : null,
+  });
+}
+
+// The caller supplies only the UID obtained from a verified Firebase token.
+export async function handleJournal(
+  request: Request,
+  env: JournalEnv,
+  uid: string,
+): Promise<Response> {
+  const { pathname, searchParams } = new URL(request.url);
+  try {
+    if (pathname === "/api/journal") {
+      if (request.method !== "GET") reject(405, "method_not_allowed");
+      return await snapshot(env.DB, uid);
+    }
+    if (pathname === "/api/taste") {
+      if (request.method !== "PUT") reject(405, "method_not_allowed");
+      return await putTaste(request, env.DB, uid);
+    }
+    const path = /^\/api\/meals\/([^/]+)(\/photo)?$/.exec(pathname);
+    if (!path || !validKey(path[1])) reject(404, "not_found");
+    if (path[2]) {
+      if (request.method !== "GET") reject(405, "method_not_allowed");
+      return await getPhoto(env, uid, path[1], searchParams.get("key"));
+    }
+    if (request.method !== "PUT") reject(405, "method_not_allowed");
+    return await putMeal(request, env, uid, path[1]);
+  } catch (error) {
+    if (error instanceof Response) return error;
+    throw error;
+  }
+}

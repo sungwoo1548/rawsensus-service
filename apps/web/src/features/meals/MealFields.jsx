@@ -1,4 +1,5 @@
 import React from "react";
+import Button from "../../ui/Button";
 import { MapPin, Utensils, Heart } from "lucide-react";
 import MealPhoto from "./MealPhoto";
 export default function MealFields({
@@ -61,7 +62,11 @@ export default function MealFields({
         />
       )}
       {failed && form.photo === undefined && (
-        <p>기존 사진을 불러올 수 없어요. 새 사진을 추가할 수 있어요.</p>
+        <p>
+          기존 사진을 불러올 수 없어요. 새 사진을 추가하거나{" "}
+          <Button onClick={() => change({ photo: "" })}>기존 사진 빼기</Button>
+          를 선택하세요.
+        </p>
       )}
       <label className="repeat">
         <Heart size={19} fill={form.likes ? "currentColor" : "none"} /> 또 먹고

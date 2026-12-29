@@ -15,8 +15,8 @@
   justify-content: start;
   gap: 6px;
   padding: 14px 12px;
-  color: #823132;
-  background: #f5ede6;
+  color: var(--accent);
+  background: var(--accent-soft);
   border-radius: var(--radius-control);
   margin-bottom: 18px;
   font-size: var(--text-control);

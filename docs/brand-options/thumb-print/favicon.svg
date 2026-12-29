@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" color="#075349" fill="currentColor">
+  <style>@media (prefers-color-scheme:dark){svg{color:#a1e6c6}}</style>
+  <mask id="finger-pad" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+    <rect width="100" height="100" fill="white"/>
+    <g stroke="black" stroke-width="5.9" stroke-linecap="round" fill="none">
+      <path d="M34 30C37 20 42 6 53 10C63 13.5 62 25 56 35"/>
+      <path d="M44 34Q48 27 49.8 21"/>
+    </g>
+  </mask>
+  <path mask="url(#finger-pad)" d="M20 48C24 42 27 31 29 21C32 7 43 -1 55 3C68 7 71 19 66 32L62 42H87C97 42 98 55 87 55H69A3 3 0 0 0 69 61H89C99 61 99 73 88 73H65A3 3 0 0 0 65 79H81C93 79 90 95 68 97H43Q30 98 20 94Z"/>
+  <path d="M4 55Q4 48 10 48H13V94H10Q4 94 4 87Z"/>
+</svg>

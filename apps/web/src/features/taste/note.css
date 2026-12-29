@@ -12,8 +12,8 @@
 .continue-taste {
   width: 100%;
   margin-bottom: 16px;
-  background: #f6efe8;
-  color: #872d2f;
+  background: var(--accent-soft);
+  color: var(--accent);
   padding: 15px;
   border-radius: 14px;
 }

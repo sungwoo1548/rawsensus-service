@@ -21,7 +21,7 @@
   border-radius: 30px;
 }
 .guide-tools button[aria-pressed="true"] {
-  background: #f4e9e4;
+  background: var(--accent-soft);
   color: var(--accent);
 }
 .guide-tools button:last-child {

@@ -4,8 +4,28 @@
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "rawsensus.com", "custom_domain": true },
+  ],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/assets/*", "!/practice/*", "!/ramyun/*"],
+  },
+  "main": "worker/index.ts",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rawsensus-journal",
+      "database_id": "33e17f92-23c5-4856-9afd-2211d3f09a99",
+      "migrations_dir": "./migrations",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "rawsensus-meal-photos",
+    },
+  ],
 }
