@@ -1,3 +1,4 @@
+import TastingSummary from "./tasting/TastingSummary";
 import React from "react";
 import { useAccount } from "../sync/AccountContext";
 import { BrandLogo } from "../../ui/BrandMark";
@@ -28,6 +29,7 @@ export default function NotePreview({ form, image, mapImage, publish }) {
         ) : (
           <div className="proof-place">{form.place.trim()}</div>
         )}
+        <TastingSummary value={form.tasting} />
         {form.note.trim() && <p>{form.note.trim()}</p>}
         {form.scores.some(Boolean) && (
           <ScoreSummary scores={form.scores} showPending />

@@ -14,6 +14,7 @@ type MealRow = {
   scores: string;
   photo_key: string | null;
   map_info: string | null;
+  tasting: string | null;
   public_author: string | null;
   post_id: string | null;
   version: number;
@@ -25,7 +26,7 @@ async function snapshot(db: D1Database, uid: string) {
     db
       .prepare(
         `SELECT id, meal_time, place, dish, note, likes, scores, photo_key, version,
-        public_author, post_id, map_info
+        public_author, post_id, map_info, tasting
       FROM journal_meals WHERE uid = ? ORDER BY meal_time DESC, id`,
       )
       .bind(uid),
@@ -47,6 +48,7 @@ async function snapshot(db: D1Database, uid: string) {
         meal_time,
         photo_key,
         map_info,
+        tasting,
         likes,
         scores,
         public_author,
@@ -58,6 +60,7 @@ async function snapshot(db: D1Database, uid: string) {
         data: {
           ...record,
           ...(map_info && { mapInfo: JSON.parse(map_info) }),
+          ...(tasting && { tasting: JSON.parse(tasting) }),
           ...(public_author && { publicAuthor: public_author }),
           time: meal_time,
           photoKey: photo_key,
@@ -78,6 +81,7 @@ async function snapshot(db: D1Database, uid: string) {
     ),
   });
   response.headers.set("X-Meal-Map", "1");
+  response.headers.set("X-Meal-Tasting", "1");
   return response;
 }
 

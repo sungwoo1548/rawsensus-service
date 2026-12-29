@@ -8,6 +8,7 @@ const authTests = [
   "**/api.spec.js",
   "**/activity.spec.js",
   "**/feed-api.spec.js",
+  "**/tasting-api.spec.js",
   "**/public-feed.spec.js",
 ];
 export default defineConfig({

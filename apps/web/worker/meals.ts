@@ -1,4 +1,4 @@
-import { encodeMealMap } from "./mealMap.ts";
+import { mealFields } from "./mealFields.ts";
 import {
   maxPhotoBytes,
   removePhoto,
@@ -6,78 +6,12 @@ import {
   type PhotoRef,
 } from "./photos.ts";
 import {
-  fields,
-  integer,
   json,
   payload,
   readBody,
   reject,
-  timestamp,
-  validKey,
   type JournalEnv,
 } from "./validation.ts";
-
-function mealFields(id: string, data: unknown) {
-  if (
-    !fields(data, [
-      "id",
-      "place",
-      "dish",
-      "note",
-      "time",
-      "scores",
-      "likes",
-      "photoKey",
-      "publicAuthor",
-      "mapInfo",
-    ])
-  )
-    reject();
-  const { place, dish, note, time, scores, likes, photoKey = null } = data;
-  if (
-    id !== data.id ||
-    !timestamp(time) ||
-    typeof place !== "string" ||
-    !place.trim() ||
-    place.length > 80 ||
-    typeof dish !== "string" ||
-    !dish.trim() ||
-    dish.length > 80 ||
-    typeof note !== "string" ||
-    note.length > 1500 ||
-    typeof likes !== "boolean" ||
-    !Array.isArray(scores) ||
-    scores.length !== 5 ||
-    !scores.every((value) => value === null || integer(value, 1, 5)) ||
-    (photoKey !== null && !validKey(photoKey))
-  )
-    reject();
-  const author = data.publicAuthor;
-  if (
-    author !== undefined &&
-    (typeof author !== "string" ||
-      !author.trim() ||
-      author.trim().length > 24 ||
-      author
-        .trim()
-        .split("")
-        .some((c) => c.charCodeAt(0) < 32))
-  )
-    reject();
-  const publicAuthor = author?.trim() ?? null;
-  const mapInfo = encodeMealMap(data.mapInfo);
-  return {
-    place,
-    dish,
-    note,
-    time,
-    scores,
-    likes,
-    photoKey,
-    publicAuthor,
-    mapInfo,
-  };
-}
 
 async function parseMeal(request: Request, id: string) {
   const body = await readBody(
@@ -108,7 +42,7 @@ async function parseMeal(request: Request, id: string) {
 async function current(db: D1Database, uid: string, id: string) {
   return db
     .prepare(
-      `SELECT version, photo_key, photo_object, post_id, published_at
+      `SELECT version, photo_key, photo_object, post_id, published_at, tasting
        FROM journal_meals WHERE uid = ? AND id = ?`,
     )
     .bind(uid, id)
@@ -117,6 +51,7 @@ async function current(db: D1Database, uid: string, id: string) {
         version: number;
         post_id: string | null;
         published_at: number | null;
+        tasting: string | null;
       }
     >();
 }
@@ -131,6 +66,14 @@ export async function putMeal(
   const { DB, PHOTOS } = env;
   const prior = version ? await current(DB, uid, id) : null;
   if ((prior?.version ?? 0) !== version) reject(409, "version_conflict");
+  // A legacy editor cannot preview an existing private tasting before publication.
+  if (
+    meal.publicAuthor &&
+    !prior?.post_id &&
+    prior?.tasting &&
+    meal.tasting === undefined
+  )
+    reject(400, "tasting_review_required");
   if (!photo && meal.photoKey && meal.photoKey !== prior?.photo_key)
     reject(400, "photo_required");
 
@@ -150,6 +93,8 @@ export async function putMeal(
     meal.photoKey,
     object ?? null,
     meal.mapInfo,
+    // Older clients omit this key. Only an explicit null clears an existing note.
+    meal.tasting === undefined ? (prior?.tasting ?? null) : meal.tasting,
     postId,
     meal.publicAuthor,
     postId ? (prior?.published_at ?? Date.now()) : null,
@@ -161,12 +106,12 @@ export async function putMeal(
       ? DB.prepare(
           `INSERT INTO journal_meals
         (meal_time, place, dish, note, likes, scores, photo_key, photo_object,
-         map_info, post_id, public_author, published_at, uid, id)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (uid, id) DO NOTHING`,
+         map_info, tasting, post_id, public_author, published_at, uid, id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (uid, id) DO NOTHING`,
         ).bind(...fields)
       : DB.prepare(
           `UPDATE journal_meals SET meal_time = ?, place = ?, dish = ?, note = ?,
-       likes = ?, scores = ?, photo_key = ?, photo_object = ?, map_info = ?,
+       likes = ?, scores = ?, photo_key = ?, photo_object = ?, map_info = ?, tasting = ?,
        post_id = ?, public_author = ?, published_at = ?, version = version + 1,
        updated_at = unixepoch() WHERE uid = ? AND id = ? AND version = ?`,
         ).bind(...fields, version);

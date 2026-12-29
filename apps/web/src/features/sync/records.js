@@ -35,6 +35,7 @@ function revision(entry, dirty = false) {
   return {
     version: entry.version,
     ...(entry.postId && { postId: entry.postId }),
+    ...(entry.localTasting && { localTasting: true }),
     photoKey: entry.data.photoKey ?? null,
     dirty,
   };
@@ -69,7 +70,13 @@ export function pending(journal) {
 }
 
 // Never mark a subsequent edit as uploaded when a slow PUT returns.
-export function acknowledged(journal, sent, version, postId = undefined) {
+export function acknowledged(
+  journal,
+  sent,
+  version,
+  postId = undefined,
+  localTasting = false,
+) {
   const current = records(journal).get(sent.key);
   if (!current || (journal.cloud?.[sent.key]?.version ?? 0) >= version)
     return journal;
@@ -78,7 +85,7 @@ export function acknowledged(journal, sent, version, postId = undefined) {
     cloud: {
       ...journal.cloud,
       [sent.key]: revision(
-        { data: sent.data, version, postId },
+        { data: sent.data, version, postId, localTasting },
         !same(sent.data, current),
       ),
     },
@@ -99,8 +106,21 @@ export function mergeRemote(journal, remote, decision = null) {
       (!remote.supportsMealMap || cloud[key]?.version === row.version) &&
       previous?.mapInfo &&
       previous.place === row.data.place;
-    const data = keep ? { ...row.data, mapInfo: previous.mapInfo } : row.data;
-    return { ...row, key, data };
+    const status = cloud[key];
+    // An unsupported Worker omits tasting even after saving the rest of a
+    // meal. After an upgrade, keep that local copy through the same version.
+    // Never hide an outstanding edit by copying it into a capable response.
+    const localTasting =
+      !!previous?.tasting &&
+      !row.data.tasting &&
+      (!remote.supportsMealTasting ||
+        (!status?.dirty && status?.version === row.version));
+    const data = {
+      ...row.data,
+      ...(keep && { mapInfo: previous.mapInfo }),
+      ...(localTasting && { tasting: previous.tasting }),
+    };
+    return { ...row, key, data, localTasting };
   });
   if (remote.taste)
     rows.push({

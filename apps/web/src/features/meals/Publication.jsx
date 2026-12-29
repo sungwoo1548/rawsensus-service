@@ -1,3 +1,4 @@
+import finishText from "./finishText";
 import React from "react";
 import { Clock3, Globe, LockKeyhole } from "lucide-react";
 import { useAccount } from "../sync/AccountContext";
@@ -23,8 +24,8 @@ export function PublicationFields({ form, change, saving }) {
       {form.publish && (
         <>
           <p id="publication-info">
-            비회원도 공개 닉네임, 식당과 메뉴, 시식평, 점수와 사진을 볼 수
-            있어요.
+            비회원도 공개 닉네임, 식당과 메뉴, 한마디와 감각 기록, 메모, 점수와
+            사진을 볼 수 있어요.
           </p>
           <label className="public-author">
             공개 닉네임
@@ -36,11 +37,7 @@ export function PublicationFields({ form, change, saving }) {
               disabled={saving}
               onChange={(e) => change({ nickname: e.target.value })}
               enterKeyHint="done"
-              onKeyDown={(e) => {
-                if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
-                e.preventDefault();
-                e.currentTarget.blur();
-              }}
+              onKeyDown={finishText}
             />
           </label>
         </>

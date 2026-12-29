@@ -3,7 +3,9 @@ import { exercises } from "../practice/practiceCatalog";
 import { tasteSelections } from "../taste/flavour";
 import { products } from "../taste/products";
 import { CloudCheck, CloudOff, CloudUpload, RefreshCw } from "lucide-react";
+import { tastingText } from "../../../shared/sensory";
 import Button from "../../ui/Button";
+import { same } from "./records";
 import "./sync.css";
 
 const messages = {
@@ -53,7 +55,11 @@ export function SyncStatus({ sync, retry, compact = false }) {
       role="status"
     >
       <Icon size={16} />
-      {done ? "서버와 동기화됨" : "동기화 중…"}
+      {!done
+        ? "동기화 중…"
+        : sync.localTasting
+          ? "일부 시식 정보는 이 기기에만 저장됐어요"
+          : "서버와 동기화됨"}
       {!compact && done && (
         <Button aria-label="서버 기록 새로고침" onClick={() => retry()}>
           <RefreshCw size={16} />
@@ -77,21 +83,55 @@ function Conflict({ conflict, retry }) {
     attempt: product + " 연습 기록을",
   }[kind];
   const choose = (keepLocal) => retry({ key, version, keepLocal, local });
+  const differentTasting =
+    kind === "meal" && !same(local.tasting, remote.tasting);
   return (
     <>
       <b>다른 기기에서도 {subject} 수정했어요</b>
       <p>어떤 내용을 남길까요? 선택한 내용이 두 기기에 반영돼요.</p>
       <div className="sync-choices">
         <Button onClick={() => choose(false)}>
-          서버 기록 사용<small>{summary(remote)}</small>
+          서버 기록 사용
+          {differentTasting && <TastingChanges entry={remote} other={local} />}
+          <small>{summary(remote)}</small>
         </Button>
         <Button onClick={() => choose(true)}>
-          이 기기 기록 사용<small>{summary(local)}</small>
+          이 기기 기록 사용
+          {differentTasting && <TastingChanges entry={local} other={remote} />}
+          <small>{summary(local)}</small>
         </Button>
       </div>
     </>
   );
 }
+
+const fieldNames = {
+  signature: "한마디",
+  lead: "주된 맛",
+  nuance: "세부 맛",
+  intensity: "강도",
+  support: "받쳐 주는 맛",
+  aromas: "향",
+  ingredient: "재료",
+  textures: "식감",
+  sensation: "자극",
+  body: "무게감",
+  finish: "여운",
+  duration: "지속 시간",
+};
+
+function TastingChanges({ entry, other }) {
+  const changed = Object.keys(fieldNames).filter(
+    (key) => !same(entry.tasting?.[key], other.tasting?.[key]),
+  );
+  return changed.map((key) => (
+    <small key={key}>
+      {fieldNames[key]} ·{" "}
+      {tastingText({ [key]: entry.tasting?.[key] }) || "없음"}
+    </small>
+  ));
+}
+
 function summary(entry) {
   if (typeof entry.active === "boolean") return entry.active ? "표시" : "해제";
   if (entry.text) return entry.text;

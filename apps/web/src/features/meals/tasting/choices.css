@@ -1,0 +1,110 @@
+.taste-options + .taste-options {
+  margin-top: 18px;
+}
+.taste-label {
+  font-size: var(--text-control);
+  line-height: 1.6;
+  font-weight: 580;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.taste-label small {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  align-self: center;
+}
+.taste-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.taste-items button {
+  position: relative;
+  font-size: var(--text-control);
+  font-weight: 550;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  min-height: 44px;
+  min-width: 44px;
+  gap: 3px;
+}
+.taste-items button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.taste-items button span {
+  font: 600 var(--text-control) var(--plus-font);
+}
+.taste-wheel .taste-label {
+  display: none;
+}
+.taste-wheel .taste-items,
+.taste-options.scale .taste-items,
+.taste-options.families .taste-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.taste-wheel .taste-items {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.taste-wheel button {
+  flex-direction: column;
+  gap: 6px;
+  min-height: 74px;
+  padding: 8px 0;
+}
+.taste-wheel button svg:first-child {
+  color: var(--muted);
+}
+.taste-wheel button:nth-child(1) svg:first-child {
+  color: var(--taste-sweet);
+}
+.taste-wheel button:nth-child(2) svg:first-child {
+  color: var(--taste-sour);
+}
+.taste-wheel button:nth-child(3) svg:first-child {
+  color: var(--taste-salty);
+}
+.taste-wheel button:nth-child(4) svg:first-child {
+  color: var(--taste-umami);
+}
+.taste-wheel button:nth-child(5) svg:first-child {
+  color: var(--taste-bitter);
+}
+.taste-wheel button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.taste-wheel button[aria-pressed="true"] svg:first-child {
+  color: inherit;
+}
+.taste-items button svg.lucide-check,
+.taste-items button span {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  font-size: 10px;
+}
+.taste-options.scale button,
+.taste-options.families button {
+  padding-inline: 0;
+  font-size: var(--text-caption);
+}
+@media (max-width: 350px) {
+  .taste-items button {
+    font-size: var(--text-caption);
+    padding-inline: 8px;
+  }
+  .taste-options.scale button,
+  .taste-options.families button,
+  .taste-wheel button {
+    padding-inline: 0;
+    gap: 2px;
+  }
+}

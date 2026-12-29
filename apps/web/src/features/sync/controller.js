@@ -1,12 +1,13 @@
-import { pairCompletions } from "./activities";
-import { callApi, writeRecord } from "./api";
-import { acknowledged, mergeRemote, pending, same } from "./records";
+import { pairCompletions } from "./activities.js";
+import { callApi, writeRecord } from "./api.js";
+import { acknowledged, mergeRemote, pending, same } from "./records.js";
 
 // Coalesce fast taste selections. Edits arriving during an upload remain dirty.
 export function syncController({ user, read, commit, report }) {
   const controller = new AbortController();
   const { signal } = controller;
   let supportsMealMap = false;
+  let supportsMealTasting = false;
   let running = false,
     pull = true,
     timer,
@@ -30,6 +31,7 @@ export function syncController({ user, read, commit, report }) {
           const remote = await callApi(user, "journal", {}, signal);
           if (signal.aborted) return;
           supportsMealMap = remote.supportsMealMap;
+          supportsMealTasting = remote.supportsMealTasting;
           const merged = mergeRemote(read(), remote, decision);
           decision = null;
           conflicts = merged.conflicts;
@@ -56,9 +58,16 @@ export function syncController({ user, read, commit, report }) {
               entry,
               signal,
               supportsMealMap,
+              supportsMealTasting,
             );
             if (signal.aborted) return;
-            const next = acknowledged(read(), entry, version, postId);
+            const next = acknowledged(
+              read(),
+              entry,
+              version,
+              postId,
+              !supportsMealTasting && !!entry.data.tasting,
+            );
             commit(
               entry.clear && draftVersion
                 ? acknowledged(next, entry.clear, draftVersion)
@@ -82,7 +91,12 @@ export function syncController({ user, read, commit, report }) {
       if (conflicts.length)
         report({ state: "conflict", conflict: conflicts[0] });
       else if (failed.size) throw failed.values().next().value;
-      else report({ state: "synced" });
+      else {
+        const localTasting = Object.values(read().cloud ?? {}).some(
+          (status) => status.localTasting,
+        );
+        report({ state: "synced", localTasting });
+      }
     } catch (error) {
       if (signal.aborted) return;
       pull = true;

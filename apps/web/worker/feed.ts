@@ -12,6 +12,7 @@ type Post = {
   dish: string;
   note: string;
   scores: string;
+  tasting: string | null;
   photo_version: number | null;
 };
 
@@ -34,7 +35,7 @@ async function listPosts(db: D1Database, params: URLSearchParams) {
   const cursor = cursorValues(params);
   const { results } = await db
     .prepare(
-      `SELECT post_id, public_author, published_at, place, dish, note, scores,
+      `SELECT post_id, public_author, published_at, place, dish, note, scores, tasting,
         CASE WHEN photo_object IS NOT NULL THEN version END AS photo_version
      FROM journal_meals
      WHERE published_at IS NOT NULL AND post_id IS NOT NULL AND public_author IS NOT NULL
@@ -51,6 +52,7 @@ async function listPosts(db: D1Database, params: URLSearchParams) {
     dish: row.dish,
     note: row.note,
     scores: JSON.parse(row.scores),
+    ...(row.tasting && { tasting: JSON.parse(row.tasting) }),
     img: row.photo_version
       ? `/api/feed/${row.post_id}/photo?v=${row.photo_version}`
       : null,

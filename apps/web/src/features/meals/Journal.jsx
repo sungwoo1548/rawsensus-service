@@ -1,3 +1,5 @@
+import TastingSummary from "./tasting/TastingSummary";
+import { tastingText } from "../../../shared/sensory";
 import BrandMark from "../../ui/BrandMark";
 import Button from "../../ui/Button";
 import React from "react";
@@ -28,7 +30,7 @@ export default function Journal({
   children,
 }) {
   const matches = data.meals.filter((m) =>
-    [m.dish, m.place, m.note, m.mapInfo?.address]
+    [m.dish, m.place, m.note, tastingText(m.tasting), m.mapInfo?.address]
       .join(" ")
       .toLowerCase()
       .includes(term.trim().toLowerCase()),
@@ -69,7 +71,7 @@ export default function Journal({
                 <input
                   type="search"
                   aria-label="내 식사 검색"
-                  placeholder="식당, 메뉴, 메모 검색"
+                  placeholder="식당, 메뉴, 맛, 메모 검색"
                   value={term}
                   onChange={(e) => findMeal(e.target.value)}
                 />
@@ -94,7 +96,8 @@ export default function Journal({
                   </h2>
                   <small>{m.place}</small>
                   <PlaceLink info={m.mapInfo} />
-                  <p>{m.note}</p>
+                  <TastingSummary value={m.tasting} />
+                  {m.note && <p>{m.note}</p>}
                   {m.scores.some(Boolean) ? (
                     <ScoreSummary scores={m.scores} showPending />
                   ) : (

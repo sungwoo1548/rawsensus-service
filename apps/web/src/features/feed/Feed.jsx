@@ -1,3 +1,4 @@
+import { tastingText } from "../../../shared/sensory";
 import React, { useState } from "react";
 import { Map as MapIcon, RefreshCw, Search, X } from "lucide-react";
 import Button from "../../ui/Button";
@@ -26,7 +27,7 @@ export default function Feed({
     (m) =>
       (tab === 0 ||
         (tab === 1 ? data.hearts?.[m.id] : data.saved?.includes(m.id))) &&
-      [m.place, m.dish, m.note, m.author]
+      [m.place, m.dish, m.note, tastingText(m.tasting), m.author]
         .join(" ")
         .toLowerCase()
         .includes(term),

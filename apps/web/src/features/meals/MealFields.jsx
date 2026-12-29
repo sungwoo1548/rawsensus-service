@@ -7,7 +7,7 @@ function nextField(e) {
   if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
   e.preventDefault();
   const { name, form } = e.currentTarget;
-  form.elements[name === "place" ? "dish" : "note"].focus();
+  form.elements[name === "place" ? "dish" : "signature"].focus();
 }
 
 export default function MealFields({

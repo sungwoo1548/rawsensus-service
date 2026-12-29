@@ -1,3 +1,4 @@
+import TastingSummary from "../meals/tasting/TastingSummary";
 import React from "react";
 import { Heart, MessageCircle, PenLine, MapPin } from "lucide-react";
 import Button from "../../ui/Button";
@@ -56,6 +57,7 @@ export default function FeedCard({
       <div className="caption">
         <h2>{dish}</h2>
         <small>{new Date(time).toLocaleDateString("ko-KR")} 게시</small>
+        <TastingSummary value={post.tasting} />
         {note && <p>{note}</p>}
         {scores.some(Boolean) && <ScoreSummary scores={scores} />}
         <div className="reactions">

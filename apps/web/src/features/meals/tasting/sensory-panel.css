@@ -1,0 +1,81 @@
+.sensory-panel {
+  border-top: 1px solid var(--line);
+}
+.sense-section {
+  border-bottom: 1px solid var(--line);
+}
+.sense-heading {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 0;
+  min-height: 50px;
+  font-size: var(--text-copy);
+  font-weight: 620;
+  white-space: nowrap;
+  justify-content: flex-start;
+}
+.sense-heading > span:first-child {
+  font: 550 var(--text-copy) var(--plus-font);
+  color: var(--accent);
+  width: 22px;
+  flex-shrink: 0;
+}
+.sense-heading[aria-expanded="true"] {
+  font-size: var(--text-body);
+  color: var(--accent);
+}
+.sense-heading svg {
+  margin-left: auto;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.sense-heading[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.sense-hint,
+.sense-result {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--text-caption);
+  margin-left: auto;
+}
+.sense-hint {
+  color: var(--muted);
+  font-weight: 400;
+}
+.sense-result {
+  color: var(--accent);
+  font-weight: 500;
+}
+.sense-heading[aria-expanded="false"] span + svg {
+  margin-left: 0;
+}
+.sense-content {
+  padding-bottom: 16px;
+}
+.sense-content input:not([type="checkbox"]) {
+  background: var(--surface);
+  border-color: var(--field-line);
+  font-size: var(--text-body);
+  padding: 10px;
+  margin: 14px 0 0;
+}
+.aroma-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+.aroma-selection button {
+  font-size: var(--text-caption);
+  color: var(--accent);
+  min-height: 40px;
+  gap: 3px;
+  padding: 6px;
+}
+@media (max-width: 350px) {
+  .sense-heading {
+    gap: 6px;
+  }
+}

@@ -30,8 +30,11 @@ export async function callApi(
     if (response.headers.get("content-type")?.startsWith("image/jpeg"))
       return await response.blob();
     const result = await response.json();
-    if (path === "journal")
+    if (path === "journal") {
       result.supportsMealMap = response.headers.get("X-Meal-Map") === "1";
+      result.supportsMealTasting =
+        response.headers.get("X-Meal-Tasting") === "1";
+    }
     return result;
   } finally {
     clearTimeout(timer);
@@ -74,7 +77,13 @@ export async function loadPhoto(user, meal, legacy) {
   return url;
 }
 
-export async function writeRecord(user, entry, signal, supportsMealMap) {
+export async function writeRecord(
+  user,
+  entry,
+  signal,
+  supportsMealMap,
+  supportsMealTasting = false,
+) {
   const { key, data, version, previousPhoto } = entry;
   if (!key.startsWith("meal:")) {
     const taste = key === "taste";
@@ -95,7 +104,13 @@ export async function writeRecord(user, entry, signal, supportsMealMap) {
   }
   const body = new FormData();
   // The local preview can point at an older Worker that rejects new fields.
-  const meal = supportsMealMap ? data : { ...data, mapInfo: undefined };
+  // Omission keeps a server value intact. Only a capable client sends an
+  // explicit null when all tasting fields have been cleared.
+  const meal = {
+    ...data,
+    mapInfo: supportsMealMap ? data.mapInfo : undefined,
+    tasting: supportsMealTasting ? (data.tasting ?? null) : undefined,
+  };
   body.append("payload", JSON.stringify({ data: meal, version }));
   if (data.photoKey && data.photoKey !== previousPhoto) {
     const image = await localPhoto(user, data.photoKey, !version);

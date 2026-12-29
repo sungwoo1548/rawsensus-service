@@ -61,7 +61,10 @@ test("only deliberate posts reach guests and other accounts, and reverting to pr
   await page.getByLabel("주소", { exact: true }).fill("서울 종로구 사직로 123");
   await button(page, "식당 정보 수정 완료").click();
   await page.getByPlaceholder("먹은 메뉴").fill(dish);
-  await page.getByLabel("한 줄 기록").fill("메밀 향이 은은해요.");
+  await page.getByLabel("추가 메모").fill("메밀 향이 은은해요.");
+  await page.getByLabel("이 집을 기억할 한마디").fill("면 한 가닥에 담긴 가을");
+  await button(page, "감칠맛").click();
+  await button(page, "다시마").click();
   await page
     .getByLabel("식사 사진 선택")
     .setInputFiles("public/1476224203421-9ac39bcb3327.jpg");
@@ -81,6 +84,7 @@ test("only deliberate posts reach guests and other accounts, and reverting to pr
     const proof = page.getByRole("region", { name: "시식 노트 미리보기" });
     await button(page, "미리보기").click();
     await expect(proof).toContainText("익명");
+    await expect(proof).toContainText("면 한 가닥에 담긴 가을");
     await expect(proof).not.toContainText(ownerName);
     await button(page, "계속 쓰기").click();
     await page.getByLabel("공개 닉네임").fill(nickname);
@@ -99,6 +103,8 @@ test("only deliberate posts reach guests and other accounts, and reverting to pr
     await expect(post(viewer)).not.toContainText("사직로 123");
     await expect(post(viewer)).not.toContainText(ownerName);
     await expect(post(viewer)).toContainText("메밀 향이 은은해요.");
+    await expect(post(viewer)).toContainText("면 한 가닥에 담긴 가을");
+    await expect(post(viewer)).toContainText("다시마 같은 감칠맛");
     const photo = post(viewer).getByRole("img", { name: dish });
     await expect
       .poll(() => photo.evaluate((el) => el.naturalWidth))
@@ -112,7 +118,7 @@ test("only deliberate posts reach guests and other accounts, and reverting to pr
 
     await edit(page);
     await expect(visibility).toBeChecked();
-    await page.getByLabel("한 줄 기록").fill("마지막 한 입이 고소해요.");
+    await page.getByLabel("추가 메모").fill("마지막 한 입이 고소해요.");
     await save(page, "게시글 수정");
     const revised = (await readFeed(viewer)).find((p) => p.id === published.id);
     await expect(post(viewer)).toHaveCount(1);
@@ -162,7 +168,7 @@ test("a stale editor cannot silently republish a meal hidden on another device",
     await button(other, "닫기").click();
     await synced(other);
     await edit(other);
-    await other.getByLabel("한 줄 기록").fill("수정 중인 메모");
+    await other.getByLabel("추가 메모").fill("수정 중인 메모");
     await button(post, "수정").click();
     await page.getByRole("switch", { name: "피드에 공개" }).uncheck();
     await save(page, "비공개로 저장");

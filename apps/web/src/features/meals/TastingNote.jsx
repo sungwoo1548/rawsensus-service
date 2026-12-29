@@ -1,31 +1,12 @@
+import finishText from "./finishText";
 import React, { useState } from "react";
 import { ChevronDown, History } from "lucide-react";
 import Button from "../../ui/Button";
 import ScoreSummary from "./ScoreSummary";
+import TastingSummary from "./tasting/TastingSummary";
+import SensoryPanel from "./tasting/SensoryPanel";
+import { limits } from "../../../shared/sensory";
 import "./tasting-note.css";
-
-const cues = [
-  [
-    "첫 향",
-    "코끝에 가장 먼저 닿은 향은 무엇인가요?",
-    "구운 파의 달큰한 향 뒤로 불향이 올라왔다.",
-  ],
-  [
-    "첫맛",
-    "첫입에 가장 또렷했던 맛은 무엇인가요?",
-    "산미가 먼저 느껴지고 뒤이어 단맛이 퍼졌다.",
-  ],
-  [
-    "식감",
-    "처음 깨물었을 때와 씹을 때, 어떻게 달랐나요?",
-    "얇은 껍질이 바삭하게 깨지고 속은 촉촉했다.",
-  ],
-  [
-    "여운",
-    "삼킨 뒤 어떤 맛과 향이 오래 남았나요?",
-    "짠맛은 금세 가시고 고소한 참깨 향이 남았다.",
-  ],
-];
 
 function LastVisit({ meal }) {
   const [open, setOpen] = useState(false);
@@ -40,6 +21,7 @@ function LastVisit({ meal }) {
       {open && (
         <div>
           <b>{meal.dish}</b>
+          <TastingSummary value={meal.tasting} />
           {meal.note && <p>{meal.note}</p>}
           {meal.scores.some(Boolean) && <ScoreSummary scores={meal.scores} />}
         </div>
@@ -49,7 +31,8 @@ function LastVisit({ meal }) {
 }
 
 export default function TastingNote({ form, change, meals, preset }) {
-  const [cue, setCue] = useState(0);
+  const value = form.tasting;
+  const update = (patch) => change({ tasting: { ...value, ...patch } });
   const place = form.place.trim();
   const last =
     place &&
@@ -57,38 +40,40 @@ export default function TastingNote({ form, change, meals, preset }) {
       (meal) =>
         meal.place === place && (!preset?.time || meal.time < preset.time),
     );
-  const [, question, example] = cues[cue];
   return (
     <>
       {last && <LastVisit key={last.id} meal={last} />}
       <section className="tasting-note" aria-label="시식평 작성">
-        <div className="note-line">
-          <label htmlFor="meal-note">시식평</label>
-          <div role="group" aria-label="관찰 포인트">
-            {cues.map(([label], i) => (
-              <Button
-                key={label}
-                aria-pressed={cue === i}
-                onClick={() => setCue(i)}
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
+        <div className="signature-title">
+          <label htmlFor="meal-signature">이 집을 기억할 한마디</label>
+          <span>
+            {value.signature?.length || 0} / {limits.signature}
+          </span>
         </div>
-        <p id="tasting-question" aria-live="polite">
-          {question}
-        </p>
+        <div className="signature-line">
+          <span aria-hidden="true">“</span>
+          <input
+            id="meal-signature"
+            name="signature"
+            enterKeyHint="done"
+            autoComplete="off"
+            maxLength={limits.signature}
+            value={value.signature || ""}
+            onChange={(e) => update({ signature: e.target.value })}
+            onKeyDown={finishText}
+            placeholder="예) 불향 끝에 배 한 조각"
+          />
+        </div>
+        <SensoryPanel {...{ value, update }} />
+        <label htmlFor="meal-note">추가 메모</label>
         <textarea
           id="meal-note"
-          aria-label="시식평 · 한 줄 기록"
-          aria-describedby="tasting-question"
-          rows={3}
+          rows={2}
           maxLength={1500}
           value={form.note}
           onChange={(e) => change({ note: e.target.value })}
           name="note"
-          placeholder={"예) " + example}
+          placeholder="예) 식으면서 배의 단맛이 더 선명해졌다."
         />
       </section>
     </>

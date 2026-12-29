@@ -13,19 +13,9 @@ import NotePreview from "./NotePreview";
 import { PublicationFields } from "./Publication";
 import { localRecordId } from "./recordId";
 import useMapPaste from "./useMapPaste";
+import { clean, tastingFields } from "./mealDraft";
 
 const draftId = (m) => m?.id || "new";
-const clean = (m) => ({
-  base: m?.time ? m : null,
-  place: m?.place || m?.name || "",
-  mapInfo: m?.mapInfo,
-  dish: m?.dish || "",
-  note: m?.note || "",
-  scores: m?.scores || [],
-  likes: m?.likes || false,
-  publish: !!m?.publicAuthor,
-  nickname: m?.publicAuthor || "",
-});
 export default function Composer({ preset, drafts, meals, onSave, lock }) {
   const { user, cloud } = useAccount();
   const editing = !!preset?.time;
@@ -109,6 +99,7 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
           mapInfo: { ...form.mapInfo, address: form.mapInfo.address.trim() },
         }),
         dish: form.dish.trim(),
+        ...tastingFields(form.tasting),
         note: form.note.trim(),
         likes: form.likes,
         scores: axes.map((_, i) => form.scores[i] || null),

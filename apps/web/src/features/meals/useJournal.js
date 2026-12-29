@@ -77,10 +77,11 @@ export function useJournal(user, toast) {
     const stale =
       base &&
       previous &&
-      (previous.publicAuthor !== base.publicAuthor ||
-        Object.keys(previous).some(
-          (field) => !same(previous[field] ?? null, base[field] ?? null),
-        ));
+      Object.keys({ ...previous, ...base }).some(
+        (field) =>
+          field !== "focusRating" &&
+          !same(previous[field] ?? null, base[field] ?? null),
+      );
     const updated = previous
       ? meals.map((m) => (m.id === meal.id ? meal : m))
       : [meal, ...meals];

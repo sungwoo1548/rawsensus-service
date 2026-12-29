@@ -2,6 +2,11 @@
 :root {
   --accent: #075349;
   --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--canvas));
+  --taste-sweet: #ad485a;
+  --taste-sour: #a47115;
+  --taste-salty: #397091;
+  --taste-umami: #b06232;
+  --taste-bitter: #765044;
   --ink: #211e19;
   --muted: #736b64;
   --canvas: #fffdfa;

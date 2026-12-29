@@ -28,6 +28,10 @@ async function addMeal(page) {
     .getByLabel("식사 사진 선택")
     .setInputFiles("public/1476224203421-9ac39bcb3327.jpg");
   await expect(page.locator(".meal-photo img")).toBeVisible();
+  await page.getByLabel("이 집을 기억할 한마디").fill("한 그릇 가득 깻잎 숲");
+  await button(page, "향과 재료").click();
+  await button(page, "풀·향신료").click();
+  await button(page, "깻잎").click();
   await page.locator("summary").click();
   await button(page, "조리4").click();
   await button(page, "기록 저장").click();
@@ -62,6 +66,7 @@ test("older Worker keeps the address in this browser and only syncs the restaura
     const response = await route.fetch();
     const headers = response.headers();
     delete headers["x-meal-map"];
+    delete headers["x-meal-tasting"];
     await route.fulfill({
       status: response.status(),
       headers,
@@ -77,10 +82,12 @@ test("older Worker keeps the address in this browser and only syncs the restaura
   );
   await addMeal(page);
   expect((await upload).postDataBuffer().toString()).not.toContain("mapInfo");
+  expect((await upload).postDataBuffer().toString()).not.toContain("tasting");
   await page.reload();
   await synced(page);
   await button(page, "내 식사").click();
   await expect(page.locator(".log")).toContainText("서울 마포구 연남로 10");
+  await expect(page.locator(".log")).toContainText("한 그릇 가득 깻잎 숲");
 });
 
 test("a clean second device restores the meal, photo, score and taste only for the original Google account", async ({
@@ -116,6 +123,8 @@ test("a clean second device restores the meal, photo, score and taste only for t
       log.getByRole("link", { name: "서울 마포구 연남로 10" }),
     ).toHaveAttribute("href", /^https:\/\/map\.kakao\.com\/link\/map\//);
     await expect(log).toContainText("조리 4");
+    await expect(log).toContainText("한 그릇 가득 깻잎 숲");
+    await expect(log.locator(".tasting-summary dd")).toHaveText("깻잎");
     const photo = log.getByRole("img", { name: dish, exact: true });
     await expect(photo).toBeVisible();
     await expect

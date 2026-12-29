@@ -48,7 +48,7 @@ test("shared Naver card works offline and the address is only editable on reques
     (await place(page).boundingBox()).y,
   );
   await page.getByLabel("먹은 메뉴").fill("칼국수");
-  await page.getByLabel("한 줄 기록").fill("마늘 향이 선명했다.");
+  await page.getByLabel("추가 메모").fill("마늘 향이 선명했다.");
   await paste(page, shared + "?tracking=discard");
   await expect(card(page)).toContainText("명동교자 본점");
   await expect(card(page)).toContainText("서울 중구 명동10길 29");
