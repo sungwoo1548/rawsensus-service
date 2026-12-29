@@ -1,26 +1,19 @@
 {
-  "name": "rawsensus-data",
-  "version": "1.0.0",
-  "description": "Rawsensus 설문 생성 데이터 파이프라인",
+  "name": "rawsensus-service",
+  "version": "0.1.0",
+  "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
   "scripts": {
-    "seed": "npx tsx scripts/generate-seed.ts",
-    "seed:openai": "npx tsx scripts/generate-seed.ts --provider=openai",
-    "seed:claude": "npx tsx scripts/generate-seed.ts --provider=claude",
-    "seed:compare": "npx tsx scripts/generate-seed.ts --provider=all",
-    "validate": "npx tsx scripts/validate-questions.ts",
-    "insert": "npx tsx scripts/insert-to-db.ts"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@types/node": "^25.5.2",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.2"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.82.0",
-    "openai": "^6.33.0"
+    "setup": "npm ci --prefix apps/web",
+    "dev": "npm --prefix apps/web run dev",
+    "test": "npm --prefix apps/web test",
+    "build": "npm --prefix apps/web run build",
+    "deploy:dry": "npm run build && node scripts/deploy-web.mjs --dry-run",
+    "deploy": "npm run build && node scripts/deploy-web.mjs",
+    "test:auth": "npx --yes firebase-tools@15.39.0 emulators:exec --config firebase.test.json --project demo-rawsensus --only auth \"npm --prefix apps/web run test:auth\"",
+    "check": "npm --prefix apps/web run check && node scripts/check-length.mjs"
   }
 }

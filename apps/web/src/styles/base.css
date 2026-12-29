@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  scroll-padding-bottom: calc(var(--bar) + 10px);
+}
+body {
+  margin: 0;
+  font: var(--text-body) var(--sans);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  background: var(--backdrop);
+}
+.theme {
+  margin: auto;
+  max-width: var(--app);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: var(--bar);
+  color: var(--ink);
+  background: var(--bg);
+  box-shadow: 0 0 42px #30271a14;
+}
+main {
+  width: calc(100% - 2 * var(--inset));
+  margin: auto;
+  padding-top: 22px;
+}
+footer {
+  padding: 28px 8px;
+  font-size: var(--text-meta);
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+}
+h1,
+h2,
+.tile h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -0.06em;
+  margin: 14px 0;
+}
+em {
+  font-style: normal;
+}
+.active,
+em,
+strong,
+.kicker,
+article > svg,
+h2 svg {
+  color: var(--a);
+}
+p {
+  color: #726f67;
+  line-height: 1.65;
+  margin: 10px 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+small {
+  display: block;
+  color: #807d75;
+  margin-top: 6px;
+  font-weight: 450;
+  font-size: var(--text-control);
+}
+.line,
+h4,
+.promo b {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.line {
+  justify-content: space-between;
+}
+article {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 18px;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+article .line {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+article > button,
+form > .primary {
+  margin-top: 18px;
+}
+
+.brand-mark {
+  display: inline-block;
+  aspect-ratio: 1;
+  background-color: var(--accent);
+  mask: url("/mark.svg") center / contain no-repeat;
+}

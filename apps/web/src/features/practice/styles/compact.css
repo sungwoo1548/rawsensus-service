@@ -1,0 +1,121 @@
+@media (max-height: 820px) {
+  .sheet:has(.practice) .sheet-heading {
+    padding-block: 11px 2px;
+  }
+  .practice-intro {
+    min-height: 94px;
+    padding-block: 9px;
+  }
+  .practice-intro h3 {
+    font-size: 20px;
+    margin-top: 3px;
+  }
+  .practice-row {
+    margin-top: 8px;
+  }
+  .practice-axis {
+    padding-block: 5px;
+  }
+  .practice .practice-guide {
+    margin-bottom: 7px;
+  }
+  .practice-scale {
+    min-height: 46px;
+  }
+  .practice-conditions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 9px;
+  }
+  .practice-conditions b {
+    font-size: 13px;
+  }
+  .practice-conditions small {
+    display: block;
+    text-align: center;
+    font-size: 11px;
+  }
+  .practice-conditions div {
+    margin-top: 0;
+    flex: 1;
+  }
+  .practice-conditions button {
+    font-size: 12px;
+  }
+  .practice-actions {
+    padding-top: 7px;
+  }
+  .practice-actions .primary {
+    height: 44px;
+  }
+  .practice-reward-note {
+    margin: 6px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 350px) {
+  .practice h3 {
+    font-size: 18px;
+  }
+  .practice-intro b {
+    font-size: 11px;
+  }
+  .practice-scale small {
+    font-size: 10px;
+  }
+  .practice-axis {
+    font-size: 11px;
+  }
+  .practice-reward-note {
+    font-size: 11px;
+  }
+  .practice-reward {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .practice-reward span {
+    font-size: 12px;
+  }
+  .sample-people {
+    gap: 4px;
+  }
+}
+
+@media (max-height: 665px) {
+  .practice-intro {
+    min-height: 80px;
+    padding-block: 4px;
+  }
+  .practice-intro h3 {
+    font-size: 18px;
+  }
+  .practice .practice-guide {
+    display: none;
+  }
+  .practice-row {
+    margin-top: 5px;
+  }
+  .practice-scale {
+    min-height: 45px;
+  }
+  .practice-scroll:not(.practice-result) {
+    padding-bottom: 5px;
+  }
+  .my-sensations {
+    margin: 4px 0 9px;
+    padding: 6px 0;
+  }
+  .practice-scroll label {
+    margin-top: 4px;
+    font-size: 18px;
+  }
+  .practice .writing-tip {
+    min-height: 58px;
+    padding-block: 5px;
+    font-size: 13px;
+  }
+  .practice textarea {
+    min-height: 82px;
+    height: 96px;
+  }
+}

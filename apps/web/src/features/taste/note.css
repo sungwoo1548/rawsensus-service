@@ -1,0 +1,150 @@
+.taste-line {
+  margin-bottom: 14px;
+}
+.taste-line h1 {
+  margin: 0;
+}
+.taste-line button {
+  color: var(--accent);
+  font-size: 14px;
+  padding-right: 0;
+}
+.continue-taste {
+  width: 100%;
+  margin-bottom: 16px;
+  background: #f6efe8;
+  color: #872d2f;
+  padding: 15px;
+  border-radius: 14px;
+}
+.taste-note article {
+  border-radius: var(--radius-card);
+}
+.taste-note h2 {
+  margin: 0 0 15px;
+  font-size: 20px;
+}
+.taste-note p {
+  font-size: 15px;
+}
+.taste-note .poll {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.taste-note .poll strong {
+  display: none;
+}
+.taste-note .poll h3 {
+  font-size: 16px;
+  margin: 12px 0;
+}
+.taste-note .answer {
+  font-size: 14px;
+  padding: 8px 0;
+}
+.bench-results > div {
+  justify-content: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  padding-block: 9px;
+}
+.bench-results > div + div {
+  border-top: 1px solid var(--line);
+}
+.bench-results .anchor-art {
+  width: 46px;
+  height: 46px;
+}
+.bench-results small,
+.standard small {
+  display: block;
+  color: #75675d;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 3px;
+}
+.earlier-picks {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.earlier-picks summary {
+  font-size: 14px;
+  color: #75675d;
+}
+.taste-match {
+  margin: 26px 0;
+}
+.match-img {
+  position: relative;
+}
+.match-img button:first-child {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+.match-img img {
+  width: 100%;
+  aspect-ratio: 2.12;
+  object-fit: cover;
+  border-radius: 15px;
+}
+.match-save {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fffdfaef;
+  color: var(--accent);
+}
+.taste-link {
+  margin: 10px 0 4px;
+  width: 100%;
+  padding: 0;
+  font-size: 17px;
+  min-height: 36px;
+}
+.taste-match small {
+  justify-content: start;
+  gap: 4px;
+  font-size: 13px;
+  margin: 0;
+}
+.taste-note .promo h2 {
+  margin-top: 14px;
+}
+.taste-note article > .taste-link {
+  font-size: 14px;
+  color: var(--accent);
+}
+.suggest-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.suggest-title h2 {
+  margin: 0;
+}
+.suggest-title button {
+  color: var(--accent);
+  font-size: 13px;
+  gap: 2px;
+  padding-right: 0;
+  min-height: 40px;
+}
+.match-locate {
+  color: var(--accent);
+}
+.match-locate {
+  margin-left: auto;
+  padding: 8px 0;
+}
+@media (max-width: 350px) {
+  .taste-match small {
+    font-size: 12px;
+  }
+}

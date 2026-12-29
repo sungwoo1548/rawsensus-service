@@ -1,0 +1,155 @@
+.practice-result {
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.practice-reward {
+  background: #fbf1dc;
+  font-size: 14px;
+  color: #754414;
+  border-radius: 13px;
+  padding: 13px;
+  gap: 6px;
+}
+.practice-reward span {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 650;
+}
+.practice .my-review,
+.practice .sample-review p,
+.past-notes p {
+  font-size: 15px;
+  white-space: pre-wrap;
+  line-height: 1.75;
+  color: #3f352d;
+}
+.practice .my-review {
+  margin: 5px 0 18px;
+}
+.comparison {
+  border-top: 1px solid var(--line);
+}
+.sample-people {
+  margin: 9px 0;
+}
+.sample-people button {
+  font-size: 12px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+}
+.sample-review {
+  border: 1px solid #e7dfd4;
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--surface);
+}
+.sample-review > small {
+  margin-left: 8px;
+  display: inline;
+  font-size: 12px;
+}
+.practice .sample-review p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.compare-scores {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.compare-scores > div {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: 15px 1fr 54px 1fr 15px;
+  align-items: center;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.compare-scores > div:first-child {
+  grid-template-columns: 1fr 60px 1fr;
+  margin-bottom: 3px;
+}
+.compare-scores > div:first-child b:first-child {
+  text-align: left;
+}
+.compare-scores > div:first-child b:last-child {
+  text-align: right;
+}
+.compare-scores b {
+  color: var(--accent);
+}
+.compare-scores b:last-child {
+  color: var(--practice-peer);
+}
+.compare-scores i {
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f1eee9;
+}
+.compare-scores i:before {
+  content: "";
+  display: block;
+  height: 7px;
+  width: calc(var(--level) * 20%);
+  background: var(--accent);
+  margin-left: auto;
+  border-radius: 5px;
+}
+.compare-scores i:last-of-type:before {
+  margin-left: 0;
+  background: var(--practice-peer);
+}
+.practice .sample-review .practice-insight {
+  font-size: 13px;
+  color: #655b50;
+  margin-top: 12px;
+}
+.ingredient-story {
+  background: #eef3e8;
+  padding: 17px;
+  margin: 15px 0;
+  border-radius: 15px;
+}
+.ingredient-story b,
+.ingredient-story a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #455e3b;
+  font-size: 13px;
+}
+.ingredient-story h3 {
+  font-size: 19px;
+  margin: 10px 0 6px;
+  word-break: keep-all;
+}
+.practice .ingredient-story p {
+  color: #4c5744;
+}
+.ingredient-story a {
+  margin-top: 12px;
+  text-underline-offset: 3px;
+}
+.past-notes summary {
+  justify-content: space-between;
+}
+.past-notes > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.past-notes small {
+  font-size: 12px;
+}
+.practice-finish button {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  min-height: 48px;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+}
+.practice-finish button:first-child {
+  background: #f5ede6;
+  color: var(--accent);
+}

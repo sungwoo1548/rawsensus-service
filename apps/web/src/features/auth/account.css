@@ -1,0 +1,107 @@
+.opening {
+  min-height: 70dvh;
+  display: grid;
+  place-items: center;
+}
+.opening .brand-mark {
+  width: 48px;
+}
+.login-link {
+  min-height: 44px;
+  padding: 0 3px;
+  font-size: 14px;
+  color: var(--a);
+  white-space: nowrap;
+}
+.initial {
+  background: var(--accent);
+  color: var(--on-accent);
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 15px;
+}
+.account {
+  padding: 0 5% calc(18px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 20px;
+}
+.identity .brand-mark,
+.identity .initial {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+}
+.identity h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.account p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+  color: #655e56;
+}
+.account .device-note {
+  margin: 16px 0 20px;
+}
+.account p[role="alert"] {
+  color: var(--a);
+  margin-bottom: 12px;
+}
+.rank-link,
+.guest-move {
+  background: #f6f0e7;
+  border-radius: 14px;
+  padding: 15px;
+  width: 100%;
+  font-size: 14px;
+}
+.rank-link strong {
+  margin-left: auto;
+}
+.rank-link svg:first-child {
+  color: var(--a);
+}
+.guest-move {
+  margin-bottom: 12px;
+}
+.guest-move p {
+  margin: 5px 0;
+}
+.guest-move button {
+  color: var(--a);
+  padding: 10px 0;
+}
+.google-login,
+.stay-guest,
+.sign-out {
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+  gap: 10px;
+}
+.google-login,
+.sign-out {
+  background: white;
+  color: #1f1f1f;
+  border-radius: 24px;
+  border: 1px solid #858783;
+  font-weight: 550;
+}
+.stay-guest {
+  margin-top: 4px;
+  color: #695f54;
+  font-weight: 500;
+}

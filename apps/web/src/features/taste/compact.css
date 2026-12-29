@@ -1,0 +1,121 @@
+@media (max-width: 360px) {
+  .taste-none button {
+    font-size: 12px;
+  }
+  .taste-hero p {
+    font-size: 12px;
+  }
+  .taste-hero h1 {
+    font-size: 19px;
+  }
+  .taste-choice {
+    gap: 11px;
+  }
+}
+@media (max-height: 740px) {
+  .standard {
+    padding-block: 6px;
+  }
+  .taste-rows {
+    margin-top: 10px;
+  }
+  .taste-hero {
+    min-height: 100px;
+  }
+  .taste-top {
+    height: 39px;
+  }
+  .taste-rows {
+    gap: 6px;
+  }
+  .taste-choice {
+    padding-block: 5px;
+    min-height: 60px;
+  }
+  .taste-none {
+    margin: 7px 0;
+  }
+  .taste-next {
+    padding: 6px 0 9px;
+  }
+}
+@media (max-height: 710px) {
+  .taste-rows {
+    gap: 5px;
+  }
+  .taste-choice .anchor-art {
+    width: 46px;
+    height: 46px;
+  }
+  .taste-choice {
+    min-height: 56px;
+    padding-block: 4px;
+  }
+  .taste-hero {
+    min-height: 94px;
+    padding-block: 5px;
+  }
+  .taste-hero h1 {
+    margin: 5px 0;
+  }
+  .taste-hero b {
+    font-size: 12px;
+  }
+  .taste-choice small {
+    margin-top: 0;
+  }
+  .taste-next .primary {
+    height: 47px;
+  }
+  .taste-none {
+    margin: 6px 0 0;
+  }
+  .taste-top {
+    height: 37px;
+  }
+  .taste-next {
+    padding: 6px 0;
+  }
+  .taste-meter {
+    padding: 3px 0;
+  }
+}
+@media (max-height: 650px) {
+  .standard {
+    padding-block: 4px;
+    gap: 10px;
+  }
+  .standard .anchor-art {
+    width: 46px;
+    height: 46px;
+  }
+  .standard b {
+    font-size: 16px;
+  }
+  .intensity {
+    height: 46px;
+    font-size: 16px;
+  }
+  .taste-hero {
+    min-height: 80px;
+  }
+  .taste-choice .anchor-art {
+    width: 43px;
+    height: 43px;
+  }
+  .taste-none button {
+    min-height: 38px;
+  }
+  .taste-hero p {
+    font-size: 12px;
+  }
+  .drawing {
+    width: 26%;
+  }
+  .taste-choice {
+    min-height: 52px;
+  }
+  .taste-choice span {
+    font-size: 15px;
+  }
+}

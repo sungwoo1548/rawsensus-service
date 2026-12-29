@@ -1,0 +1,41 @@
+/* Keep the brand palette, type families and app dimensions in sync with DESIGN.md. */
+:root {
+  --accent: #972b30;
+  --ink: #211e19;
+  --muted: #736b64;
+  --canvas: #fffdfa;
+  --surface: #fff;
+  --line: #eae6de;
+  --on-accent: #fff;
+  --backdrop: #edeae4;
+  --field-line: #ddd7cf;
+  --sans: "Noto Sans KR Variable", sans-serif;
+  --serif: "Nanum Myeongjo", serif;
+  --wordmark: "Fraunces Variable", Georgia, serif;
+  --text-title: 23px;
+  --text-body: 16px;
+  --text-copy: 15px;
+  --text-control: 14px;
+  --text-caption: 13px;
+  --text-meta: 11px;
+  --radius-card: 16px;
+  --radius-inner: calc(var(--radius-card) - 1px);
+  --radius-control: 12px;
+  --radius-sheet: 26px;
+  --app: 430px;
+  --bar: calc(68px + env(safe-area-inset-bottom, 0px));
+  --gutter: 4.6%;
+  --inset: 5%;
+}
+
+/* Re-evaluate the short aliases here so a theme can override the root palette. */
+.theme {
+  --a: var(--accent);
+  --bg: var(--canvas);
+}
+
+@media (max-width: 480px) {
+  :root {
+    --app: 100%;
+  }
+}

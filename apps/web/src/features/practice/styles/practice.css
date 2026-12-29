@@ -1,0 +1,122 @@
+.sheet:has(.practice) {
+  height: min(94dvh, 840px);
+}
+.sheet:has(.practice) .sheet-heading {
+  padding-block: 15px 5px;
+}
+.sheet:has(.practice) .sheet-heading h2 {
+  font-family: inherit;
+  font-size: 17px;
+}
+.practice {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  --practice-peer: #437275;
+}
+.practice-scroll {
+  padding: 0 5% 12px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px;
+}
+.practice-intro {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  align-items: center;
+  background: linear-gradient(110deg, #fbf2e4 25%, #f5e5d3);
+  border-radius: var(--radius-card);
+  padding: 14px 4.5%;
+  min-height: clamp(106px, 15dvh, 137px);
+}
+.practice-intro b {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.practice h3 {
+  font: 700 20px/1.4 var(--serif);
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.practice-intro h3 {
+  font-size: clamp(19px, 5.6vw, 24px);
+  margin-top: 6px;
+  line-height: 1.32;
+}
+.practice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0 3px;
+  min-height: 35px;
+}
+.practice-row button {
+  gap: 5px;
+  color: var(--accent);
+  padding: 7px 0 7px 6px;
+  font-size: 13px;
+}
+.practice-row button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.practice p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.practice-axis,
+.practice-actions,
+.practice-reward,
+.note-length {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.practice-conditions div,
+.note-prompts,
+.sample-people,
+.practice-finish {
+  display: flex;
+  gap: 7px;
+  margin-top: 9px;
+}
+.practice-conditions button,
+.note-prompts button,
+.sample-people button {
+  flex: 1;
+  padding: 4px 0;
+  min-height: 39px;
+  background: #f5f2ed;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #695e54;
+  font-weight: 550;
+}
+.practice-conditions [aria-pressed="true"],
+.note-prompts [aria-pressed="true"],
+.sample-people [aria-pressed="true"] {
+  color: var(--accent);
+  background: #fff3ec;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 700;
+}
+.practice-row small {
+  font-size: 13px;
+  margin: 0;
+}
+.sheet:has(.practice) .sheet-heading button {
+  border-radius: 50%;
+}
+.sheet-heading .switch-product {
+  width: auto;
+  margin: 0 0 0 auto;
+  padding-inline: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  gap: 3px;
+}

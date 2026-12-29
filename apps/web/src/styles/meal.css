@@ -1,0 +1,57 @@
+.food {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.16;
+  object-fit: cover;
+  background: var(--backdrop);
+  border-radius: var(--radius-inner);
+}
+.caption h2,
+.log h2 {
+  font-size: var(--text-title);
+  letter-spacing: -0.055em;
+  margin: 0;
+  line-height: 1.4;
+}
+.caption p,
+.log p {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  color: #453e37;
+  margin: 7px 0 3px;
+  font-size: var(--text-copy);
+  letter-spacing: -0.035em;
+}
+
+.scores,
+.comment {
+  display: flex;
+  align-items: center;
+}
+.scores {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.scores span {
+  padding: 7px 10px;
+  background: var(--bg);
+  border-radius: 9px;
+  font-size: var(--text-control);
+}
+.feed .scores {
+  margin: 10px 0 0;
+  gap: 5px;
+}
+.feed .scores span {
+  background: #f6efe8;
+  padding: 6px 9px;
+  font-size: var(--text-caption);
+}
+.comment {
+  gap: 4px;
+}
+.comment button {
+  flex: none;
+  font-size: var(--text-control);
+  color: var(--a);
+}

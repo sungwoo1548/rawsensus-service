@@ -1,0 +1,39 @@
+{
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/noto-sans-kr": "^6.0.0",
+    "@fontsource/nanum-myeongjo": "^6.0.0",
+    "firebase": "^13.5.1",
+    "idb-keyval": "^6.3.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.100.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "playwright test",
+    "test:auth": "RAWSENSUS_TEST_AUTH=1 playwright test",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint -D correctness src tests *.js && cd ../.. && apps/web/node_modules/.bin/oxlint -D correctness scripts",
+    "format:check": "prettier --check src tests *.js package.json tsconfig.json ../../scripts ../../package.json --ignore-path .gitignore",
+    "check": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "type": "module",
+  "name": "@rawsensus/web",
+  "version": "0.1.0",
+  "private": true
+}

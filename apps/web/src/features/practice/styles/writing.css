@@ -1,0 +1,91 @@
+.practice-actions {
+  padding: 10px 5% 0;
+  border-top: 1px solid var(--line);
+  gap: 15px;
+  flex: none;
+  font-size: 15px;
+}
+.practice-actions span,
+.practice-actions button:first-child {
+  width: 26%;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #67574c;
+  padding: 8px 0;
+}
+.practice-actions .primary {
+  flex: 1;
+  height: 49px;
+  padding: 0 12px;
+}
+.practice-actions .primary:disabled {
+  opacity: 1;
+  color: #8b8076;
+  background: #ece7df;
+}
+.practice-reward-note {
+  font-size: 12px;
+  color: #716257;
+  margin: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+.practice .practice-error {
+  color: var(--accent);
+  margin: 0 5%;
+}
+.practice .practice-return {
+  width: 100%;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 6px;
+}
+.my-sensations {
+  display: flex;
+  margin: 8px 0 24px;
+  padding: 12px 0;
+  background: #f6f1ea;
+  border-radius: 13px;
+}
+.my-sensations span {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #60544a;
+}
+.my-sensations span + span {
+  border-left: 1px solid #e4dbcf;
+}
+.my-sensations b {
+  display: block;
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 19px;
+}
+.practice-scroll label {
+  font: 700 20px/1.4 var(--serif);
+  letter-spacing: -0.05em;
+}
+.practice .writing-tip {
+  display: flex;
+  gap: 7px;
+  padding: 12px 0 8px;
+  font-size: 14px;
+  min-height: 66px;
+  color: #695848;
+}
+.writing-tip svg {
+  flex: none;
+  margin-top: 3px;
+  color: #a35d16;
+}
+.practice textarea {
+  line-height: 1.65;
+  border-color: #d4c6b7;
+  min-height: 116px;
+  resize: vertical;
+}
+.note-length {
+  color: #796b60;
+  font-size: 12px;
+}

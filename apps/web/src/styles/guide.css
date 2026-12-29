@@ -1,0 +1,140 @@
+.guide main {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+.wrap {
+  width: calc(100% - 2 * var(--inset));
+  margin: auto;
+}
+.cover {
+  background-size: cover;
+  background-position: 50% 56%;
+  color: var(--on-accent);
+}
+.cover .wrap {
+  position: relative;
+  padding: 52px 0 106px;
+}
+.eyebrow {
+  font: 600 10px Arial;
+  letter-spacing: 2px;
+}
+.cover h1 {
+  font-size: clamp(33px, 9vw, 38px);
+  line-height: 1.26;
+  white-space: pre-line;
+  margin: 24px 0 14px;
+  letter-spacing: -0.055em;
+}
+.cover p {
+  max-width: 90%;
+  color: #faf6ef;
+  font-size: var(--text-copy);
+  text-wrap: balance;
+}
+.read,
+.start {
+  border-bottom: 1px solid;
+  padding: 10px 0;
+  gap: 28px;
+  margin-top: 18px;
+}
+.cover button:hover {
+  color: #ffebc8;
+}
+.controls,
+.cover small {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-meta);
+}
+.controls {
+  bottom: 30px;
+  right: 0;
+  gap: 6px;
+  letter-spacing: 1px;
+}
+.cover small {
+  left: 0;
+  bottom: 44px;
+  color: var(--on-accent);
+  letter-spacing: 0;
+}
+.controls button,
+.mark {
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  height: 42px;
+  width: 42px;
+}
+.controls button {
+  width: 40px;
+  height: 40px;
+}
+.collection {
+  padding-top: 28px;
+}
+.collection h2 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: -0.06em;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 12px;
+  margin-top: 24px;
+}
+.tiles > div {
+  position: relative;
+}
+.tile {
+  display: block;
+  text-align: left;
+  padding: 0;
+  font-size: var(--text-control);
+  font-weight: 400;
+  width: 100%;
+}
+.tile img,
+.spread img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+.tile small {
+  margin-top: 18px;
+  color: var(--a);
+}
+.tile h3 {
+  margin: 9px 0;
+  font-size: 20px;
+}
+.tiles .mark {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #fffef8eb;
+  width: 36px;
+  height: 36px;
+}
+.mark[aria-pressed="true"],
+.start {
+  color: var(--a);
+}
+.start {
+  margin-top: 42px;
+}
+@media (max-width: 360px) {
+  .cover small {
+    font-size: 10px;
+  }
+  .controls {
+    gap: 3px;
+  }
+}

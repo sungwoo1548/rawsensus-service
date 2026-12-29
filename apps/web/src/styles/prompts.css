@@ -1,0 +1,34 @@
+.poll {
+  background: var(--surface);
+  padding: 18px;
+  border: 1px solid var(--line);
+  margin-bottom: 18px;
+  border-radius: var(--radius-inner);
+}
+.poll h3 {
+  font-size: 17px;
+  word-break: keep-all;
+}
+.poll strong {
+  font-size: var(--text-caption);
+}
+.poll button {
+  border: 1px solid #e3dcd2;
+  font-size: var(--text-caption);
+  padding: 10px 4px;
+  margin: 0 1% 6px;
+  width: 48%;
+  border-radius: 25px;
+  color: #423930;
+}
+.promo {
+  background: #3b2c29;
+  color: var(--on-accent);
+}
+.promo p {
+  color: #ddd;
+}
+.promo b,
+.promo button {
+  color: #ffdb77;
+}

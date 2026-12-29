@@ -1,0 +1,89 @@
+.lookup,
+.stats {
+  display: flex;
+  align-items: center;
+}
+
+.journal > * {
+  min-width: 0;
+}
+.journal {
+  margin-top: 10px;
+}
+.stats {
+  width: 100%;
+  justify-content: start;
+  gap: 6px;
+  padding: 14px 12px;
+  color: #823132;
+  background: #f5ede6;
+  border-radius: var(--radius-control);
+  margin-bottom: 18px;
+  font-size: var(--text-control);
+}
+.stats span {
+  margin-left: auto;
+}
+.first {
+  text-align: center;
+  padding: 24px 0;
+}
+.first .brand-mark {
+  width: 38px;
+}
+.first h2 {
+  margin: 9px 0;
+}
+.first p {
+  font-size: var(--text-control);
+}
+.lookup {
+  border: 1px solid var(--field-line);
+  background: var(--surface);
+  color: #7e766b;
+  padding: 0 13px;
+  gap: 8px;
+  border-radius: var(--radius-control);
+  margin-bottom: 15px;
+}
+.log .line {
+  padding: 0 0 10px;
+  margin-bottom: 12px;
+}
+.log .line button {
+  font-size: var(--text-caption);
+  padding: 6px;
+  color: var(--a);
+}
+.log .food {
+  aspect-ratio: 1.75;
+  margin-bottom: 13px;
+}
+.log > button {
+  font-size: var(--text-control);
+  margin: 4px 0;
+  padding: 8px 0;
+  color: var(--a);
+}
+.log h4 {
+  font-size: var(--text-control);
+  margin: 16px 0 0;
+  gap: 4px;
+}
+.log .scores {
+  margin-top: 12px;
+}
+.log .scores span {
+  font-size: var(--text-caption);
+  background: #f6f2ed;
+}
+.journal article {
+  border-radius: var(--radius-inner);
+}
+.journal h2 {
+  font-size: 21px;
+  margin: 6px 0 12px;
+}
+.journal p {
+  font-size: var(--text-copy);
+}

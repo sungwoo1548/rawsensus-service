@@ -1,0 +1,113 @@
+.anchor-art .product-pack,
+.image .product-pack {
+  width: 100%;
+  height: 100%;
+}
+.taste-choice .anchor-art:has(.ramyun-packet) {
+  width: clamp(68px, 10dvh, 92px);
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.taste-choice .ramyun-packet {
+  max-width: clamp(53px, 8dvh, 72px);
+}
+.taste-hero .drawing:has(.ramyun-bowl) {
+  width: 38%;
+  right: -5.55%;
+  height: 91%;
+}
+.ramyun-bowl {
+  display: block;
+  object-fit: contain;
+  object-position: center right;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 4px #6d330f20);
+}
+.image:has(.product-pack) {
+  height: clamp(84px, 14dvh, 130px);
+  padding: 6px;
+}
+.t1 .image:has(.product-pack) {
+  height: 180px;
+  padding: 12px;
+}
+.t2 .image:has(.product-pack) {
+  height: 62px;
+  width: 46px;
+  flex-shrink: 0;
+  padding: 2px;
+}
+@media (max-height: 710px) {
+  .taste-choice .anchor-art:has(.ramyun-packet) {
+    height: 48px;
+    width: 63px;
+  }
+  .taste-choice .ramyun-packet {
+    max-width: 50px;
+  }
+}
+@media (max-height: 650px) {
+  .taste-choice .anchor-art:has(.ramyun-packet) {
+    height: 43px;
+    width: 56px;
+  }
+  .taste-choice .ramyun-packet {
+    max-width: 45px;
+  }
+}
+.card .image:has(.product-pack) + .label + .tick {
+  box-shadow: 0 0 0 2px white;
+}
+.t0 .image:has(.product-pack) {
+  padding-inline: 13%;
+}
+.taste-hero .drawing:has(.taste-packs) {
+  width: 37%;
+  right: -1%;
+  height: 82%;
+  max-height: 118px;
+  mix-blend-mode: multiply;
+}
+.taste-packs {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: clip;
+  container-type: size;
+}
+.taste-packs .product-pack {
+  position: absolute;
+  height: min(75cqh, 59cqw);
+  aspect-ratio: 1;
+}
+.taste-packs .product-pack:first-child {
+  transform: translate(-45%, 2%) rotate(-9deg);
+}
+.taste-packs .product-pack:nth-child(2) {
+  transform: translate(45%, 2%) rotate(9deg);
+}
+.taste-packs .product-pack:last-child {
+  height: min(95cqh, 74cqw);
+}
+.taste-stage[data-id="saltiness"] .taste-packs .product-pack {
+  mix-blend-mode: normal;
+}
+.taste-stage[data-id="saltiness"] .taste-packs .product-pack:not(:last-child) {
+  height: min(69cqh, 54cqw);
+}
+.taste-packs .product-pack[data-product="fanta-orange"] {
+  mix-blend-mode: normal;
+  clip-path: inset(5% 26% round 10%);
+}
+.taste-packs .product-pack[data-product="saewookkang"] {
+  clip-path: inset(5% 18% 5% 17%);
+}
+@media (max-width: 350px) {
+  .taste-hero .drawing:has(.taste-packs) {
+    width: 34%;
+  }
+}

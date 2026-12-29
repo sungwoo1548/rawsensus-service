@@ -1,0 +1,53 @@
+.feed-tools button.feed-map {
+  margin-left: auto;
+  gap: 5px;
+  color: #3d342c;
+  font-size: 14px;
+}
+.feed-tools button.feed-map + button {
+  margin-left: -12px;
+}
+.guide-tools {
+  display: flex;
+  align-items: center;
+  padding: 2px 4.6% 10px;
+  gap: 3px;
+}
+.guide-tools button {
+  padding: 10px 12px;
+  color: #70675f;
+  font-size: 14px;
+  gap: 5px;
+  border-radius: 30px;
+}
+.guide-tools button[aria-pressed="true"] {
+  background: #f4e9e4;
+  color: var(--accent);
+}
+.guide-tools button:last-child {
+  margin-left: auto;
+}
+.guide-tools button:last-child[aria-pressed="false"] {
+  padding-right: 3px;
+}
+main:has(.wse-places) footer {
+  display: none;
+}
+@media (max-width: 360px) {
+  .feed-tools {
+    gap: 17px;
+  }
+}
+.detail-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.detail-tools button {
+  min-height: 42px;
+  padding: 0;
+}
+.detail-tools button + button {
+  color: var(--accent);
+}

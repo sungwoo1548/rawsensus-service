@@ -1,0 +1,53 @@
+.meal-photo {
+  margin: 5px 0;
+}
+.meal-photo input[hidden] {
+  display: none;
+}
+.meal-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  border-radius: 12px;
+  border: 1px solid #e9ded5;
+  background: #fcf8f3;
+}
+.meal-photo-row img {
+  width: min(30%, 90px);
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 4px 0;
+}
+.meal-photo-row button {
+  height: 46px;
+  gap: 7px;
+  padding: 0 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--a, #8c2226);
+}
+.meal-photo-pick {
+  flex: 1;
+}
+.meal-photo-row .meal-photo-remove {
+  width: 44px;
+  color: #625a52;
+}
+.meal-photo-error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--a, #8c2226);
+  word-break: keep-all;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meal-photo-row[aria-busy="true"] .meal-photo-pick svg {
+    animation: meal-photo-spin 1s linear infinite;
+  }
+  @keyframes meal-photo-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

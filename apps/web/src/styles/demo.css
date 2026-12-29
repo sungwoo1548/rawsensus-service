@@ -1,0 +1,108 @@
+/* Comparison routes #a, #b and #c share a switch, progress bar and action row. */
+.switch,
+.progress,
+.skip,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.switch {
+  padding: 4px;
+  background: #f4f0ea;
+  border-radius: var(--radius-control);
+  color: #716c65;
+  margin: 0 auto 20px;
+  gap: 2px;
+  font-size: 12px;
+}
+.switch button {
+  flex: 1;
+  height: 36px;
+  border-radius: 9px;
+  font-size: var(--text-caption);
+  padding: 7px 10px;
+}
+.switch .current {
+  background: var(--surface);
+  color: var(--a);
+  box-shadow: 0 1px 4px #2316070f;
+}
+.switch button:hover {
+  background: #ede8df;
+  color: #242420;
+}
+main:has(.picker) {
+  padding-top: 9px;
+}
+.intro {
+  text-align: center;
+  margin-bottom: 13px;
+}
+.intro h1 {
+  margin: 9px 0;
+  font-size: clamp(23px, 6.2vw, 26px);
+}
+.intro p {
+  text-wrap: balance;
+  font-size: var(--text-control);
+}
+.kicker {
+  font-size: var(--text-meta);
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+.progress,
+.skip {
+  gap: 7px;
+}
+.progress button {
+  border-radius: 5px;
+  height: 22px;
+  width: 68px;
+  padding: 0;
+  background: linear-gradient(#eae4dc, #eae4dc) center/100% 4px no-repeat;
+}
+.progress button.filled {
+  background: linear-gradient(var(--a), var(--a)) center/100% 4px no-repeat;
+}
+.skip {
+  margin-top: 13px;
+}
+.skip button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 24px;
+  font-size: 12px;
+  padding: 9px;
+  color: #77736b;
+}
+.skip .active {
+  color: var(--a);
+  border-color: currentColor;
+}
+.actions {
+  position: sticky;
+  bottom: var(--bar);
+  z-index: 2;
+  background: var(--bg);
+  padding: 12px 0;
+  gap: 4px;
+  justify-content: space-between;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  color: #827c73;
+}
+.actions span {
+  margin-left: auto;
+  font-size: 12px;
+  margin-right: 12px;
+}
+@media (max-width: 360px) {
+  .switch button {
+    padding-inline: 5px;
+  }
+  .actions .primary {
+    padding-inline: 10px;
+  }
+}

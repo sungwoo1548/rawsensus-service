@@ -1,0 +1,147 @@
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  background: var(--surface);
+  border-radius: 13px;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  display: block;
+  text-align: left;
+  border: 2px solid var(--surface);
+  box-shadow:
+    0 3px 10px #4123000c,
+    0 0 0 1px var(--line);
+  transition: 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+.card.on {
+  border-color: var(--a);
+}
+.image svg {
+  display: block;
+  width: 100%;
+  font-weight: 950;
+  text-anchor: middle;
+}
+.label {
+  padding: 11px;
+}
+.label b {
+  font-size: 17px;
+}
+.tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #0001;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+.on .tick {
+  background: var(--a);
+  color: var(--on-accent);
+}
+.t0 .image svg {
+  max-height: clamp(82px, 13dvh, 130px);
+}
+.t0 .card .label {
+  padding: 7px 10px 9px;
+}
+.t0 .card .label small {
+  font-size: 12px;
+  margin-top: 2px;
+}
+.t0 .card .label b {
+  font-size: 16px;
+}
+.t0 .actions {
+  margin-top: 14px;
+}
+.t1 .cards {
+  position: relative;
+  gap: 14px;
+}
+.t1 .cards:after {
+  content: "VS";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  background: #ffdf65;
+  padding: 10px;
+  font-size: 12px;
+  border-radius: 50%;
+  font-weight: 900;
+}
+.t1 .image svg {
+  height: 180px;
+}
+.t1 .label {
+  text-align: center;
+}
+.t1 .actions span {
+  display: none;
+}
+.t2 .intro {
+  text-align: left;
+}
+.t2 .picker {
+  border-top: 1px solid #bfcbe2;
+  padding: 14px 0;
+}
+.t2 h3 {
+  margin: 0 0 8px;
+}
+.t2 .card {
+  border-radius: 8px;
+  display: flex;
+  justify-content: start;
+}
+.t2 .image svg {
+  width: 46px;
+  height: 62px;
+}
+.t2 .label {
+  padding: 2px;
+  text-align: center;
+}
+.t2 .label b {
+  font-size: var(--text-caption);
+}
+.t2 small {
+  font-size: var(--text-meta);
+}
+.t2 .tick {
+  display: none;
+}
+.t2 .skip {
+  justify-content: end;
+  margin: 5px 0 0;
+}
+.t2 .skip button {
+  border: 0;
+  background: none;
+  padding: 4px;
+  font-size: var(--text-caption);
+}
+.t2 .actions {
+  margin-top: 0;
+}
+@media (max-width: 360px) {
+  .t2 .card {
+    display: block;
+  }
+  .t2 .image svg {
+    margin: auto;
+  }
+}

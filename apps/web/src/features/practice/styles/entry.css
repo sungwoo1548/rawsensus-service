@@ -1,0 +1,58 @@
+.taste-top .practice-entry {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 13px;
+}
+.practice-link {
+  width: 100%;
+  padding: 11px 15px;
+  border-radius: 15px;
+  text-align: left;
+  gap: 13px;
+  justify-content: flex-start;
+  background: linear-gradient(115deg, #fcf4e9, #f7ece3);
+  border: 1px solid #eee0d0;
+  margin: 0 0 18px;
+}
+.practice-link > svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.practice-link small {
+  margin: 0 0 4px;
+  color: #8d4d34;
+  font-size: 12px;
+  font-weight: 600;
+}
+.practice-link b {
+  font-size: 16px;
+}
+.feed .practice-link {
+  margin: 14px 4.6% 2px;
+  width: 90.8%;
+}
+.practice-stack {
+  display: block;
+  position: relative;
+  width: 74px;
+  height: 52px;
+  flex: none;
+}
+.practice-stack .product-pack {
+  width: 42px;
+  height: 44px;
+  position: absolute;
+  top: 5px;
+}
+.practice-stack .product-pack:nth-child(1) {
+  left: -5px;
+  transform: rotate(-12deg);
+}
+.practice-stack .product-pack:nth-child(2) {
+  left: 23px;
+  top: 0;
+}
+.practice-stack .product-pack:nth-child(3) {
+  right: -8px;
+  transform: rotate(10deg);
+}
