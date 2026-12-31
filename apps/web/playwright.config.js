@@ -3,6 +3,8 @@ const auth = process.env.RAWSENSUS_TEST_AUTH === "1";
 const baseURL = auth ? "http://127.0.0.1:5190" : "http://127.0.0.1:5187";
 const authTests = [
   "**/auth.spec.js",
+  "**/guide-sync.spec.js",
+  "**/guide-recovery.spec.js",
   "**/sync.spec.js",
   "**/persistence.spec.js",
   "**/api.spec.js",

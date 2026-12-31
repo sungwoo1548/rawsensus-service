@@ -1,0 +1,30 @@
+.walk-form > label {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+  margin: 14px 0 0;
+}
+.walk-form > label input,
+.walk-form > label textarea {
+  background: var(--surface);
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  font-weight: 450;
+  margin: 7px 0;
+  border-color: var(--field-line);
+  padding: 12px;
+  border-radius: var(--radius-control);
+}
+.walk-entry-pin button {
+  color: var(--accent);
+  font-size: 13px;
+  padding: 6px;
+  min-height: 35px;
+}
+.walk-entry-pin .wse-chart {
+  height: 265px;
+}
+.walk-form > .primary {
+  width: 100%;
+  margin: 18px 0 10px;
+}

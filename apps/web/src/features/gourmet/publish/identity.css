@@ -1,0 +1,134 @@
+.ge-heading h2 {
+  margin: 0;
+  font: 700 var(--text-title)/1.45 var(--serif);
+  letter-spacing: -0.055em;
+}
+.ge-heading button,
+.ge-meta button {
+  padding: 0;
+  font-size: var(--text-caption);
+  min-height: 44px;
+  gap: 4px;
+  color: var(--accent);
+}
+.ge-heading {
+  margin: 0 0 10px;
+}
+.ge-identity {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: 12px;
+}
+.ge-identity label {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 10px;
+  color: var(--accent);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.ge-identity label:focus-within {
+  border-color: var(--accent);
+}
+.ge-editor .ge-identity input:not([type="checkbox"]) {
+  border: 0;
+  padding: 10px 0;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.ge-meta {
+  margin-top: 4px;
+}
+.ge-reuse {
+  background: var(--accent-soft);
+  padding: 10px 12px 4px;
+  border-radius: var(--radius-control);
+  color: var(--accent);
+  margin: 12px 0;
+  font-size: var(--text-caption);
+}
+.ge-reuse button {
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  justify-content: flex-start;
+  font-weight: 500;
+}
+.ge-reuse svg {
+  flex: none;
+}
+.ge-meta > button {
+  min-width: 0;
+}
+.ge-meta svg {
+  flex-shrink: 0;
+}
+.ge-meta span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ge-meta button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.ge-meta div {
+  display: flex;
+  align-items: center;
+  font-size: var(--text-caption);
+  font-weight: 620;
+  flex-shrink: 0;
+}
+.ge-meta div button {
+  width: 36px;
+}
+.ge-meta div svg {
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+.ge-pin {
+  padding: 0 0 12px;
+}
+.ge-pin label {
+  margin: 0;
+}
+.ge-pin .line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (max-width: 355px) {
+  .ge-heading h2 {
+    font-size: 20px;
+  }
+  .ge-identity {
+    grid-template-columns: minmax(0, 1fr) 78px;
+    gap: 8px;
+  }
+}
+
+.ge-identity .ge-sample {
+  text-align: center;
+  margin-top: 3px;
+  font-size: var(--text-meta);
+}
+.ge-address label {
+  flex: 1;
+  min-width: 0;
+}
+.ge-address {
+  align-items: end;
+}
+.ge-address button {
+  margin-bottom: 5px;
+  min-height: 50px;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding-inline: 13px;
+}

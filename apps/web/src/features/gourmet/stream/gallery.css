@@ -1,0 +1,137 @@
+.sf-gallery {
+  position: relative;
+}
+.sf-rail {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+}
+.sf-rail::-webkit-scrollbar {
+  display: none;
+}
+.sf-rail > div {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: clamp(
+    188px,
+    calc(var(--rs-height) - 480px),
+    calc(var(--rs-height) * 0.46)
+  );
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  user-select: none;
+}
+.sf-rail > div > * {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sf-rail > div > .gd-placeholder {
+  display: grid;
+}
+.sf-counter {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  background: #181717b8;
+  color: white;
+  letter-spacing: 0;
+  border-radius: 24px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 550;
+  pointer-events: none;
+}
+.sf-dots {
+  position: absolute;
+  display: flex;
+  justify-content: safe center;
+  max-width: min(28%, calc(100% - 288px));
+  bottom: -44px;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: auto;
+  scrollbar-width: none;
+}
+.sf-dots button {
+  padding: 0 3px;
+  min-height: 40px;
+}
+.sf-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--field-line);
+}
+.sf-dots [aria-pressed="true"] span {
+  background: var(--accent);
+}
+.sf-gallery > .sf-next,
+.sf-gallery > .sf-prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 60px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.sf-gallery > .sf-next {
+  right: 0;
+}
+.sf-gallery > .sf-prev {
+  left: 0;
+}
+.sf-gallery > button svg {
+  flex: none;
+  padding: 3px;
+  background: #ffffffdf;
+  border-radius: 50%;
+  box-shadow: 0 1px 7px #0002;
+}
+.sf-gallery > button:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .sf-gallery > button {
+    pointer-events: none;
+  }
+}
+@media (hover: hover) {
+  .sf-gallery:hover > button {
+    opacity: 1;
+  }
+}
+.sf-pulse {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  filter: drop-shadow(0 1px 10px #0003);
+  animation: sf-fade 0.8s both;
+}
+@keyframes sf-fade {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  20%,
+  70% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-pulse {
+    display: none;
+  }
+}

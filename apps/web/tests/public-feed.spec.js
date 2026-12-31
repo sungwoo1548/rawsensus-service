@@ -33,7 +33,7 @@ async function readFeed(page) {
   const loaded = page.waitForResponse(
     (r) => new URL(r.url()).pathname === "/api/feed",
   );
-  await page.goto("/");
+  await page.goto("/classic");
   const response = await loaded;
   expect(response.status()).toBe(200);
   return (await response.json()).posts;
@@ -48,11 +48,11 @@ test("only deliberate posts reach guests and other accounts, and reverting to pr
   const dish = "메밀국수 " + crypto.randomUUID().slice(0, 8);
   const ownerName = "개인 계정 이름";
   const nickname = "국수산책";
-  const visibility = page.getByRole("switch", { name: "피드에 공개" });
+  const visibility = page.getByRole("radio", { name: "피드 공개" });
   const post = (p) => p.locator(".feed article").filter({ hasText: dish });
-  await page.goto("/");
+  await page.goto("/classic");
   await login(page, ownerName);
-  await button(page, "식사 기록").click();
+  await button(page, "글쓰기").click();
   await expect(visibility).not.toBeChecked();
   await page
     .getByPlaceholder("식당 이름")
@@ -127,7 +127,7 @@ test("only deliberate posts reach guests and other accounts, and reverting to pr
     expect((await viewer.request.get(url)).status()).toBe(200);
 
     await edit(page);
-    await visibility.uncheck();
+    await page.getByRole("radio", { name: "나만 보기" }).check();
     await save(page, "비공개로 저장");
     const after = await readFeed(viewer);
     expect(after.some((p) => p.dish === dish)).toBe(false);
@@ -149,28 +149,28 @@ test("a stale editor cannot silently republish a meal hidden on another device",
   baseURL,
 }) => {
   test.setTimeout(45000);
-  await page.goto("/");
+  await page.goto("/classic");
   const email = await testAccount(page, "기록가");
   await button(page, "닫기").click();
   await synced(page);
   const dish = "비공개 전환 " + crypto.randomUUID().slice(0, 8);
-  await button(page, "식사 기록").click();
+  await button(page, "글쓰기").click();
   await page.getByPlaceholder("식당 이름").fill("서울");
   await page.getByPlaceholder("먹은 메뉴").fill(dish);
-  await page.getByRole("switch", { name: "피드에 공개" }).check();
+  await page.getByRole("radio", { name: "피드 공개" }).check();
   await save(page, "피드에 게시");
   const post = page.locator(".feed article").filter({ hasText: dish });
   await expect(post).toContainText("내 글");
   const other = await browser.newPage({ baseURL, viewport });
   try {
-    await other.goto("/");
+    await other.goto("/classic");
     await returningAccount(other, email);
     await button(other, "닫기").click();
     await synced(other);
     await edit(other);
     await other.getByLabel("추가 메모").fill("수정 중인 메모");
     await button(post, "수정").click();
-    await page.getByRole("switch", { name: "피드에 공개" }).uncheck();
+    await page.getByRole("radio", { name: "나만 보기" }).check();
     await save(page, "비공개로 저장");
     const refresh = other.waitForResponse("**/api/journal");
     await other.evaluate(() => window.dispatchEvent(new Event("online")));

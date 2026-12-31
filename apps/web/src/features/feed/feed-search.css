@@ -1,0 +1,61 @@
+.feed-search {
+  padding: 10px var(--gutter);
+}
+.feed-search-field {
+  position: relative;
+  color: var(--muted);
+}
+.feed-search-field > svg {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.feed-search input[type="search"] {
+  margin: 0;
+  min-height: 46px;
+  padding: 9px 42px 9px 39px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-control);
+}
+.feed-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.feed-search input::placeholder {
+  font-size: var(--text-control);
+}
+.feed-search-field button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+}
+.feed-search-terms {
+  display: flex;
+  margin: 5px 0 -5px;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.feed-search-terms button {
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  font-size: var(--text-caption);
+  font-weight: 550;
+  outline-offset: -2px;
+}
+.feed-search-terms span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.feed-search-terms i {
+  font-style: normal;
+  opacity: 0.7;
+}

@@ -13,8 +13,8 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/feed", (r) =>
     r.fulfill({ json: { posts: [], next: null } }),
   );
-  await page.goto("/");
-  await button(page, "식사 기록").click();
+  await page.goto("/classic");
+  await button(page, "글쓰기").click();
 });
 
 test("a map thumbnail appears on the private card without becoming a meal photograph", async ({

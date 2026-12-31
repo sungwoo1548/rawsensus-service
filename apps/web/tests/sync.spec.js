@@ -16,7 +16,7 @@ const dish = "깻잎 들깨 칼국수";
 const tasteChoices = ["신라면 정도", "포카칩보다 더 짭짤하게"];
 
 async function addMeal(page) {
-  await button(page, "식사 기록").click();
+  await button(page, "글쓰기").click();
   await page
     .getByPlaceholder("식당 이름")
     .fill("https://map.kakao.com/link/map/연남동%20테스트%20식당,37.5,127");
@@ -30,7 +30,7 @@ async function addMeal(page) {
   await expect(page.locator(".meal-photo img")).toBeVisible();
   await page.getByLabel("이 집을 기억할 한마디").fill("한 그릇 가득 깻잎 숲");
   await button(page, "향과 재료").click();
-  await button(page, "풀·향신료").click();
+  await page.getByRole("tab", { name: "풀·향신료" }).click();
   await button(page, "깻잎").click();
   await page.locator("summary").click();
   await button(page, "조리4").click();
@@ -73,7 +73,7 @@ test("older Worker keeps the address in this browser and only syncs the restaura
       body: await response.body(),
     });
   });
-  await page.goto("/");
+  await page.goto("/classic");
   await testAccount(page, "지도 기록가");
   await button(page, "닫기").click();
   await synced(page);
@@ -96,7 +96,7 @@ test("a clean second device restores the meal, photo, score and taste only for t
   baseURL,
 }) => {
   test.setTimeout(60000);
-  await page.goto("/");
+  await page.goto("/classic");
   const email = await testAccount(page, "한 끼 기록가");
   await button(page, "닫기").click();
   await synced(page);
@@ -110,7 +110,7 @@ test("a clean second device restores the meal, photo, score and taste only for t
   });
   try {
     const second = await tablet.newPage();
-    await second.goto("/");
+    await second.goto("/classic");
     await expect(second.locator(".feed")).not.toContainText(dish);
     await returningAccount(second, email);
     await button(second, "닫기").click();
@@ -130,6 +130,9 @@ test("a clean second device restores the meal, photo, score and taste only for t
     await expect
       .poll(() => photo.evaluate((img) => img.naturalWidth))
       .toBeGreaterThan(0);
+    await button(second, "지도 보기").click();
+    await expect(button(second, "연남동 테스트 식당 선택")).toBeVisible();
+    await expect(second.locator(".map-selection")).toContainText(dish);
     await button(second, "취향").click();
     await expect(second.locator(".bench-results b")).toHaveText(tasteChoices);
 
@@ -142,6 +145,9 @@ test("a clean second device restores the meal, photo, score and taste only for t
     await button(second, "내 식사").click();
     await expect(second.locator(".first")).toBeVisible();
     await expect(second.locator(".log")).toHaveCount(0);
+    await button(second, "지도").click();
+    await expect(second.locator(".empty-places")).toBeVisible();
+    await expect(second.locator(".wse-pin")).toHaveCount(0);
     await button(second, "취향").click();
     await expect(second.locator(".taste-hero")).toContainText("맵기");
     await expect(second.locator(".intensity[aria-pressed=true]")).toHaveCount(

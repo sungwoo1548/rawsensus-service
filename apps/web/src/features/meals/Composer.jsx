@@ -10,7 +10,6 @@ import RatingFields from "./RatingFields";
 import NoteActions from "./NoteActions";
 import TastingNote from "./TastingNote";
 import NotePreview from "./NotePreview";
-import { PublicationFields } from "./Publication";
 import { localRecordId } from "./recordId";
 import useMapPaste from "./useMapPaste";
 import { clean, tastingFields } from "./mealDraft";
@@ -27,7 +26,7 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
   const publish = !!user && form.publish;
   const published = !!preset?.publicAuthor;
   const [preview, setPreview] = useState(false);
-  const [photo, setPhoto] = useState("");
+  const [photo, setPhoto] = useState(preset?.localOnly ? preset.img || "" : "");
   const [loading, load] = useState(!!preset?.photoKey);
   const [busy, process] = useState(false);
   const [saving, wait] = useState(false);
@@ -96,7 +95,11 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
       const meal = {
         place: form.place.trim(),
         ...(form.mapInfo && {
-          mapInfo: { ...form.mapInfo, address: form.mapInfo.address.trim() },
+          mapInfo: {
+            ...form.mapInfo,
+            address: form.mapInfo.address.trim(),
+            ...(!form.mapInfo.point && map.point && { point: map.point }),
+          },
         }),
         dish: form.dish.trim(),
         ...tastingFields(form.tasting),
@@ -106,6 +109,9 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
         id: editing ? preset.id : localRecordId(),
         time: editing ? preset.time : Date.now(),
         photoKey,
+        ...(preset?.localOnly && {
+          originalImage: !!preset.img && form.photo === undefined,
+        }),
         ...(publish && { publicAuthor: form.nickname.trim() || "익명" }),
       };
       if (!onSave(meal, editing, form.base)) {
@@ -160,18 +166,20 @@ export default function Composer({ preset, drafts, meals, onSave, lock }) {
             onChange={(e) => change({ likes: e.target.checked })}
           />
         </label>
-        <PublicationFields {...{ form, change, saving }} />
       </div>
       {preview && (
         <NotePreview
           {...{ form, publish }}
           image={form.photo ?? photo}
+          sampleLabel={preset?.localOnly ? "로컬 게시물" : ""}
           mapImage={map.image}
         />
       )}
       <NoteActions
         {...{
           error,
+          form,
+          change,
           publish,
           published,
           editing,

@@ -99,25 +99,34 @@ export function mergeRemote(journal, remote, decision = null) {
   const rows = remote.meals.map((row) => {
     const key = "meal:" + row.data.id;
     const previous = local.get(key);
+    const status = cloud[key];
+    const unchanged = !status?.dirty && status?.version === row.version;
     // An old Worker stored only the name. Keep local details for that
     // revision across upgrades, but respect subsequent remote removals.
     const keep =
       !row.data.mapInfo &&
-      (!remote.supportsMealMap || cloud[key]?.version === row.version) &&
+      (!remote.supportsMealMap || unchanged) &&
       previous?.mapInfo &&
       previous.place === row.data.place;
-    const status = cloud[key];
+    const link = row.data.mapInfo;
+    const keepPoint =
+      link &&
+      !link.point &&
+      (!remote.supportsMealPoint || unchanged) &&
+      previous?.mapInfo?.point &&
+      previous.mapInfo.url === link.url &&
+      previous.mapInfo.address === link.address;
     // An unsupported Worker omits tasting even after saving the rest of a
     // meal. After an upgrade, keep that local copy through the same version.
     // Never hide an outstanding edit by copying it into a capable response.
     const localTasting =
       !!previous?.tasting &&
       !row.data.tasting &&
-      (!remote.supportsMealTasting ||
-        (!status?.dirty && status?.version === row.version));
+      (!remote.supportsMealTasting || unchanged);
     const data = {
       ...row.data,
       ...(keep && { mapInfo: previous.mapInfo }),
+      ...(keepPoint && { mapInfo: { ...link, point: previous.mapInfo.point } }),
       ...(localTasting && { tasting: previous.tasting }),
     };
     return { ...row, key, data, localTasting };

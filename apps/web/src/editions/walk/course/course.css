@@ -1,0 +1,113 @@
+.course-editor {
+  padding: 0 var(--inset) calc(22px + env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+}
+.course-adjust {
+  gap: 3px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.course-adjust strong {
+  margin: 0 auto 0 7px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.course-adjust button {
+  flex: none;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.course-editor .primary,
+.course-taste .primary {
+  width: 100%;
+  margin-top: 14px;
+}
+.course-picker {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.course-picker button {
+  position: relative;
+  flex-direction: column;
+  font-size: 13px;
+  padding: 5px 5px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.course-picker button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.course-picker .course-photo {
+  width: 100%;
+  height: clamp(80px, 24vw, 103px);
+}
+.course-picker .course-step {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+}
+.course-sub {
+  font: 650 16px var(--sans);
+  margin: 20px 0 12px;
+}
+.walk-app .course-flavors button {
+  font-size: 13px;
+  padding: 7px 11px;
+  min-height: 36px;
+}
+.course-taste .walk-map {
+  height: clamp(230px, 32dvh, 350px);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.course-ticket {
+  background: var(--accent-soft);
+  padding: 10px 16px 16px;
+  border-radius: var(--radius-card);
+  margin-bottom: 20px;
+  font-size: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.course-ticket button {
+  padding: 8px 0;
+  color: var(--accent);
+  justify-content: start;
+}
+.course-ticket > div {
+  border-top: 1px dashed var(--accent);
+  padding-top: 12px;
+  grid-column: 1/-1;
+}
+.course-history {
+  list-style: none;
+  padding: 0;
+}
+.course-history li {
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--line);
+}
+.course-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.course-meta button {
+  color: var(--accent);
+  padding-right: 0;
+}

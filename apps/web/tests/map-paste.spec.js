@@ -31,8 +31,8 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/feed", (r) =>
     r.fulfill({ json: { posts: [], next: null } }),
   );
-  await page.goto("/");
-  await button(page, "식사 기록").click();
+  await page.goto("/classic");
+  await button(page, "글쓰기").click();
 });
 
 test("shared Naver card works offline and the address is only editable on request", async ({
@@ -68,7 +68,7 @@ test("shared Naver card works offline and the address is only editable on reques
   await button(page, "기록 저장").click();
   await expect(page.locator(".log")).toContainText("명동10길 29 1층");
   await page.reload();
-  await button(page, "식사 기록").click();
+  await button(page, "글쓰기").click();
   await paste(page, short);
   await expect(card(page)).toContainText("명동교자 본점");
   await expect(card(page)).toContainText("서울 중구 명동10길 29 1층");

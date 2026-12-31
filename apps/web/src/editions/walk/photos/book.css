@@ -1,0 +1,112 @@
+.bite-caption .meal-photo-row {
+  height: clamp(148px, 25dvh, 220px);
+  border-radius: var(--radius-card);
+}
+.bite-caption .meal-photo-pick:not(img + button) {
+  border: 1px dashed var(--accent);
+  border-radius: inherit;
+  font-size: 15px;
+}
+.bite-caption .meal-photo-pick svg {
+  width: 28px;
+  height: 28px;
+}
+.bite-picks {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  margin: 13px 0;
+  scrollbar-width: none;
+}
+.bite-picks button {
+  flex: none;
+  padding: 4px 10px 4px 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 36px;
+  font-size: 13px;
+}
+.bite-picks img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.bite-picks button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.bite-feel p {
+  font-size: 15px;
+  font-weight: 650;
+}
+.bite-feel small {
+  font-weight: 500;
+  color: var(--muted);
+}
+.bite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+  gap: 8px;
+}
+.bite-grid article {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  position: relative;
+  border-radius: var(--radius-card);
+  aspect-ratio: 0.83;
+  overflow: hidden;
+  background: var(--accent);
+}
+.bite-grid article:nth-child(3n + 1) {
+  grid-column: span 2;
+  aspect-ratio: 1.45;
+}
+.bite-grid button {
+  margin: 0;
+}
+.bite-grid button:first-child {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--on-accent);
+  text-align: left;
+}
+.bite-grid button + button {
+  position: absolute;
+  top: 9px;
+  right: 8px;
+  background: var(--canvas);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--accent);
+}
+.bite-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bite-grid span,
+.bite-grid small {
+  color: inherit;
+  text-shadow: 0 1px 4px #1119;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bite-grid small {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.bite-grid span {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #111d);
+  padding: 44px 11px 14px;
+  font-size: 16px;
+}

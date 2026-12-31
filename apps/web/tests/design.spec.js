@@ -6,7 +6,7 @@ test("brand and primary actions follow the same theme on a narrow phone", async 
   await page.route("**/api/feed", (route) =>
     route.fulfill({ json: { posts: [], next: null } }),
   );
-  await page.goto("/");
+  await page.goto("/classic");
   const logo = page.getByRole("button", { name: "Rawsensus", exact: true });
   await expect(logo).toBeVisible();
   await expect(logo.locator(".brand-mark")).toHaveCSS(
@@ -21,7 +21,7 @@ test("brand and primary actions follow the same theme on a narrow phone", async 
     page.locator('link[rel="icon"][type="image/svg+xml"]'),
   ).toHaveAttribute("href", "/favicon.svg");
   await expect(page.locator(".zero-feed")).toContainText(
-    "아직 올라온 식사가 없어요",
+    "오늘 먹은 음식 기록하기",
   );
   await expect(page.locator(".feed article")).toHaveCount(0);
   await expect(page.locator("link[rel=preload][as=image]")).toHaveCount(0);

@@ -28,7 +28,7 @@ function meal() {
 }
 
 test("journal advertises support for sensory notes", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic");
   const journal = page.waitForResponse("**/api/journal");
   await testAccount(page, "평가자");
   const response = await journal;

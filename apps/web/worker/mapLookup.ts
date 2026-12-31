@@ -1,4 +1,5 @@
 import { mapLink } from "../shared/mapLinks.js";
+import { mapPoint } from "../shared/mapPoint.js";
 import { mapMetadata } from "./mapMetadata.ts";
 import { fields, json, readBody, reject } from "./validation.ts";
 
@@ -24,12 +25,19 @@ function checkBurst(request: Request) {
   visits.set(ip, count + 1);
 }
 
-async function resolve(initial: Destination, signal: AbortSignal) {
+async function resolve(initial: Destination, signal: AbortSignal, raw: string) {
   let link = initial;
+  let point = mapPoint(raw);
   const seen = new Set<string>();
   while (seen.size < 3) {
     const { url, name, address, short } = link;
-    if (!short && name) return { url, name, address: address || undefined };
+    if (!short && name)
+      return {
+        url,
+        name,
+        address: address || undefined,
+        ...(point && { point }),
+      };
     if (!(short ? shortURL : placeURL).test(url)) reject();
     if (seen.has(url)) break;
     seen.add(url);
@@ -47,7 +55,11 @@ async function resolve(initial: Destination, signal: AbortSignal) {
       const location = response.headers.get("Location");
       let target = null;
       try {
-        if (location) target = mapLink(new URL(location, url).href);
+        if (location) {
+          const next = new URL(location, url).href;
+          target = mapLink(next);
+          point = mapPoint(next) ?? (target?.url === url ? point : null);
+        }
       } catch {
         reject();
       }
@@ -63,7 +75,7 @@ async function resolve(initial: Destination, signal: AbortSignal) {
       const metadata = await mapMetadata(response, link.provider).catch(
         () => ({}),
       );
-      return { url, ...metadata };
+      return { url, ...(point && { point }), ...metadata };
     }
     await response.body?.cancel();
     break;
@@ -71,6 +83,7 @@ async function resolve(initial: Destination, signal: AbortSignal) {
   if (link.short) reject(422, "unresolved_link");
   return {
     url: link.url,
+    ...(point && { point }),
     name: link.name || undefined,
     address: link.address || undefined,
   };
@@ -89,7 +102,7 @@ export async function handleMapLookup(request: Request) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4500);
   try {
-    return json(await resolve(link, controller.signal));
+    return json(await resolve(link, controller.signal, data.url));
   } finally {
     clearTimeout(timer);
   }

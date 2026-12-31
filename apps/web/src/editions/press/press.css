@@ -1,0 +1,166 @@
+.press-app {
+  padding: 0 5% 32px;
+  --edge: 1px solid var(--ink);
+  font-family: var(--serif);
+}
+.press-logo,
+.press-nav,
+.press-app .imprint,
+.issue-lede button,
+.issue-index button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.press-logo {
+  padding: calc(env(safe-area-inset-top, 0px) + 13px) 0 11px;
+  color: var(--accent);
+}
+.press-logo button:not(.edition-icon) {
+  width: 68%;
+  padding: 4px 0;
+}
+.press-nav {
+  border-block: var(--edge);
+  gap: 2px;
+}
+.press-nav button {
+  font-size: 14px;
+  padding: 0 4px;
+  height: 42px;
+}
+.press-nav button[aria-current] {
+  box-shadow: inset 0 -3px var(--accent);
+  color: var(--accent);
+  font-weight: 800;
+}
+.press-nav button:last-child {
+  color: var(--accent);
+  gap: 3px;
+}
+.press-app .imprint {
+  font: 550 12px var(--sans);
+  color: var(--muted);
+  padding: 13px 0;
+}
+.imprint span + span {
+  font: 550 14px var(--plus-font);
+  color: var(--accent);
+}
+.print-cover {
+  position: relative;
+  background: var(--accent);
+}
+.print-cover button:first-child {
+  position: relative;
+  width: 100%;
+  height: clamp(240px, 43svh, 408px);
+  padding: 0;
+  color: var(--canvas);
+}
+.print-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.print-cover span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 74px 6% 7%;
+  background: linear-gradient(transparent, #211e19e6);
+  text-align: left;
+}
+.print-cover i {
+  font: 500 12px var(--sans);
+  letter-spacing: 0.08em;
+}
+.print-cover b {
+  display: block;
+  font: 800 clamp(26px, 7vw, 33px)/1.28 var(--serif);
+  letter-spacing: -0.06em;
+  margin-top: 6px;
+}
+.print-cover .flag {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 12px 10px 18px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 83%, 0 100%);
+}
+.issue-lede button {
+  padding: 14px 0 0;
+  font: 700 15px var(--sans);
+  color: var(--accent);
+  width: 100%;
+  text-align: left;
+}
+.issue-lede p,
+.press-article p {
+  font: 700 16px/1.85 var(--serif);
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.issue-lede p:first-letter,
+.press-article p:first-letter {
+  font-size: 2em;
+  float: left;
+  line-height: 1.6;
+  padding-right: 5px;
+  color: var(--accent);
+}
+.issue-index {
+  border-top: 3px double var(--ink);
+  margin-top: 20px;
+}
+.issue-index h2 {
+  font-size: 19px;
+}
+.issue-index button {
+  width: 100%;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.issue-index em {
+  font: italic 18px var(--plus-font);
+  margin-right: 5px;
+}
+.issue-index button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.issue-index span {
+  font: 450 12px var(--sans);
+  color: var(--muted);
+  margin-left: auto;
+}
+.press-article {
+  padding-top: 12px;
+}
+.press-article img {
+  width: 100%;
+}
+.press-article button {
+  color: var(--accent);
+  padding: 10px 0;
+  font: 560 14px var(--sans);
+}
+.press-article blockquote {
+  margin: 1em 0;
+  color: var(--accent);
+  font-size: 15px;
+  border-left: 3px solid;
+  padding-left: 12px;
+}
+.press-article button:last-child {
+  float: right;
+}
+@media (max-width: 350px) {
+  .press-nav button {
+    font-size: 12px;
+  }
+}

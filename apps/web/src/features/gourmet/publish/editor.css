@@ -1,0 +1,174 @@
+.ge-editor {
+  padding: 10px var(--rs-gap) 0;
+  font-size: var(--text-control);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ge-editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.ge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ge-editor label {
+  font-size: var(--text-control);
+  font-weight: 650;
+}
+.ge-editor :is(input:not([type="checkbox"]), textarea) {
+  color: var(--ink);
+  background: var(--surface);
+  font-size: var(--text-body);
+  font-weight: 440;
+  line-height: 1.5;
+  border-radius: var(--radius-control);
+}
+.ge-editor textarea {
+  display: block;
+  margin: 8px 0 0;
+  resize: vertical;
+}
+.ge-editor :is(small, p) {
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+.ge-editor .ge-tip {
+  margin: 10px 0 18px;
+  font-size: var(--text-copy);
+}
+.ge-tip textarea {
+  min-height: 88px;
+}
+.ge-observations details {
+  border-block-start: 1px solid var(--line);
+}
+.ge-observations {
+  border-bottom: 1px solid var(--line);
+}
+.ge-observations summary {
+  font-size: var(--text-copy);
+  font-weight: 650;
+  gap: 8px;
+  white-space: nowrap;
+}
+.ge-observations summary svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.ge-observations summary small {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40%;
+}
+.ge-observations summary svg:last-child {
+  margin-left: 0;
+}
+.ge-detail {
+  padding: 4px 0 18px;
+}
+.ge-detail label:first-child {
+  margin: 0;
+}
+.ge-detail p {
+  margin-bottom: 12px;
+}
+.ge-scale {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr) 4.1em;
+  align-items: center;
+  gap: 7px;
+  margin: 5px 0;
+  font-size: var(--text-caption);
+}
+.ge-scale span {
+  color: var(--accent);
+  text-align: right;
+  font-size: 12px;
+}
+.ge-question,
+.ge-detail .taste-options {
+  margin: 16px 0 9px;
+  font-weight: 600;
+}
+.ge-options {
+  display: flex;
+  gap: 6px;
+}
+.ge-options button {
+  flex: 1;
+  padding: 8px 2px;
+  min-height: 44px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--text-caption);
+  gap: 5px;
+}
+.ge-options button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 750;
+}
+.ge-scale .ge-options {
+  gap: 3px;
+}
+.ge-scale button {
+  min-height: 38px;
+  padding: 0;
+  border-radius: 8px;
+}
+.ge-editor .ge-sponsor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0;
+  min-height: 44px;
+  font-weight: 500;
+  font-size: var(--text-caption);
+  cursor: pointer;
+}
+.ge-sponsor input {
+  margin: 0;
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.ge-editor .ge-sponsor + p {
+  margin: -4px 0 14px 26px;
+  color: var(--accent);
+}
+.ge-editor .ge-local {
+  text-align: center;
+  margin: 8px 0 14px;
+}
+.ge-editor .ge-save {
+  width: 100%;
+  margin: 0;
+}
+.ge-editor [role="alert"] {
+  margin-bottom: 10px;
+  color: var(--taste-sweet);
+}
+
+.ge-commit {
+  position: sticky;
+  bottom: 0;
+  margin-inline: calc(-1 * var(--rs-gap));
+  padding: 10px var(--rs-gap) calc(12px + var(--bar));
+  background: var(--canvas);
+  border-top: 1px solid var(--line);
+  z-index: 3;
+}
+.rs-app main:has(.ge-editor) {
+  scroll-padding-bottom: calc(85px + var(--bar));
+  padding-bottom: 0;
+}

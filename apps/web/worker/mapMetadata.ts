@@ -1,4 +1,5 @@
 import { placeName } from "../shared/mapLinks.js";
+import { placePoint } from "./mapGeo.ts";
 import { mapImage } from "../shared/mapImage.js";
 
 // Read only the public preview in the document head. Never evaluate page scripts.
@@ -82,9 +83,10 @@ function streetAddress(raw: string) {
 }
 
 export async function mapMetadata(response: Response, provider: string) {
-  const head = await readHead(response);
+  const head = (await readHead(response)).replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+  const markup = head.replace(/<script\b[\s\S]*?(?:<\/script\s*>|$)/gi, "");
   const meta = new Map<string, string>();
-  for (const [tag] of head.matchAll(/<meta\b[^>]{1,2048}>/gi)) {
+  for (const [tag] of markup.matchAll(/<meta\b[^>]{1,2048}>/gi)) {
     const attrs = new Map<string, string>();
     for (const [, key, value] of tag.matchAll(
       /\s(property|name|content)\s*=\s*("[^"]*"|'[^']*')/gi,
@@ -103,11 +105,13 @@ export async function mapMetadata(response: Response, provider: string) {
   }
   const title =
     meta.get("og:title") ||
-    head.match(/<title\b[^>]*>([^<]*)<\/title>/i)?.[1] ||
+    markup.match(/<title\b[^>]*>([^<]*)<\/title>/i)?.[1] ||
     "";
   const description =
     meta.get("og:description") || meta.get("description") || "";
+  const point = placePoint(head, meta);
   return {
+    ...(point && { point }),
     name: restaurantName(title),
     address: streetAddress(description),
     image: meta.get("og:image:secure_url") || meta.get("og:image"),

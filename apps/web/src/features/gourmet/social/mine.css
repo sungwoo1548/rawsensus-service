@@ -1,0 +1,46 @@
+.gs-mine > section {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 12px;
+}
+.gs-mine > .gs-line + p,
+.gs-mine h3 + p {
+  margin-top: 6px;
+}
+.gs-mine .gs-tools {
+  display: grid;
+}
+.gs-mine .gs-tools button,
+.gs-bookmark {
+  min-width: 42px;
+  min-height: 42px;
+  color: var(--accent);
+}
+.gs-mine .gs-tools button:last-child {
+  color: var(--muted);
+}
+.gs-mine .gs-row:last-child .gs-dish {
+  padding-bottom: 0;
+}
+.gs-mine .gs-row:last-child .gs-tools {
+  margin-top: 14px;
+}
+.gs-mine section > .gs-link {
+  display: flex;
+}
+.rn-venue {
+  padding: 14px 0 3px;
+}
+.rn-venue > .gs-line {
+  background: var(--accent-soft);
+  padding: 11px 12px;
+  border-radius: 12px;
+  color: var(--accent);
+}
+.rn-venue .gs-line strong {
+  font-size: 16px;
+}
+.rn-venue .gs-line small {
+  flex: none;
+  font-size: 12px;
+}

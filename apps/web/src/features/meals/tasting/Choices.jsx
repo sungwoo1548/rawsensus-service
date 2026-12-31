@@ -31,14 +31,7 @@ export default function Choices({
       : pressed
         ? undefined
         : item;
-    update({
-      [name]: next,
-      ...(name === "lead" && {
-        nuance: undefined,
-        support: undefined,
-        intensity: undefined,
-      }),
-    });
+    update({ [name]: next });
   };
   return (
     <div className={"taste-options " + layout} role="group" aria-label={label}>

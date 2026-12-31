@@ -1,0 +1,102 @@
+.gs-visit {
+  padding-top: 4px;
+}
+.gs-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 18px;
+}
+.gs-summary .gs-thumb {
+  width: 71px;
+  height: 71px;
+  border-radius: var(--radius-card);
+}
+.gs-summary h2 {
+  font-size: 20px;
+  margin-top: 4px;
+}
+.gs-summary strong {
+  color: var(--accent);
+  font-size: var(--text-caption);
+}
+.gs-visit .taste-options {
+  margin-top: 15px;
+}
+.gs-visit label {
+  font-weight: 580;
+}
+.gs-visit label small {
+  float: right;
+}
+.gs-visit textarea {
+  display: block;
+  resize: vertical;
+  margin: 8px 0;
+  background: var(--canvas);
+  font-size: var(--text-body);
+  font-weight: 400;
+  border-radius: var(--radius-control);
+}
+.gs-visit .gs-privacy {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.gs-visit .gs-actions .gs-link {
+  flex: none;
+}
+.gs-comparison {
+  background: var(--accent-soft);
+  padding: 13px 14px;
+  border-radius: var(--radius-card);
+}
+.gs-comparison strong {
+  color: var(--accent);
+  font-size: var(--text-copy);
+}
+.gs-comparison p {
+  font-size: var(--text-caption);
+  margin-top: 3px;
+}
+.gs-note {
+  margin: 16px 0 10px;
+}
+.gs-note p {
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+.gs-reactions {
+  display: grid;
+  margin: 10px 0 16px;
+  gap: 8px;
+}
+.gs-reactions button {
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--line) 42%, var(--canvas));
+  font-weight: 550;
+  text-align: left;
+}
+.gs-reactions [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.gs-visit > .gs-link:last-child {
+  width: 100%;
+  margin-top: 6px;
+}
+.gs-edit {
+  display: flex;
+  gap: 12px;
+}
+.gs-edit button:last-child {
+  color: var(--muted);
+}
+.gs-visit .gs-comparison {
+  margin-top: 12px;
+}

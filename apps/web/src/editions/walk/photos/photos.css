@@ -1,0 +1,152 @@
+.bite-reel {
+  --frame: clamp(174px, calc(61dvh - 191px), 345px);
+}
+.bite-reel .walk-map {
+  height: max(
+    280px,
+    calc(100dvh - var(--stand) - var(--frame) - var(--bar-height, 60px))
+  );
+}
+.bite-bar,
+.bite-bar > div {
+  display: flex;
+  align-items: center;
+}
+.bite-bar {
+  height: var(--bar-height, 58px);
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  color: var(--accent);
+}
+.bite-bar button {
+  padding: 8px 5px;
+  min-height: 40px;
+  font-size: 14px;
+  letter-spacing: -0.04em;
+}
+.bite-bar > div:first-child {
+  gap: 6px;
+}
+.bite-bar > div:first-child button {
+  padding-inline: 2px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.bite-bar > div:first-child [aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.bite-bar span {
+  font: 600 14px var(--plus-font);
+  padding: 0 4px;
+}
+.bite-rail {
+  display: flex;
+  height: var(--frame);
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--gutter);
+  padding-left: var(--gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.bite-rail::after {
+  content: "";
+  flex: none;
+  width: 11%;
+}
+.bite-frame {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  position: relative;
+  scroll-snap-align: start;
+  flex: none;
+  width: 89%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--accent);
+}
+.bite-frame .bite-view {
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: var(--on-accent);
+  text-align: left;
+}
+.bite-view > img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bite-view > svg:first-child {
+  position: absolute;
+  top: 24%;
+  left: 44%;
+  opacity: 0.5;
+}
+.bite-view > span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 48px 37px 17px 18px;
+  background: linear-gradient(transparent, #15140fbc 64%, #15140fe0);
+}
+.bite-view > svg:last-child {
+  position: absolute;
+  right: 14px;
+  bottom: 20px;
+}
+.bite-view small,
+.bite-view strong {
+  color: inherit;
+  text-shadow: 0 1px 4px #1119;
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.bite-view small {
+  font-size: 13px;
+  font-weight: 520;
+  margin-bottom: 5px;
+}
+.bite-view strong {
+  font: 700 clamp(19px, 5.5vw, 24px)/1.32 var(--serif);
+}
+.bite-frame .flag,
+.bite-frame .bite-camera {
+  position: absolute;
+  margin: 0;
+  top: 13px;
+  right: 13px;
+  color: var(--accent);
+  background: var(--canvas);
+  box-shadow: var(--shade);
+}
+.bite-frame .bite-camera {
+  inset: 13px auto auto 13px;
+  font-size: 13px;
+  border-radius: 20px;
+  min-height: 36px;
+  padding-inline: 12px;
+}
+@media (max-height: 650px) {
+  .bite-reel {
+    --bar-height: 44px;
+    --frame: clamp(144px, calc(100dvh - 422px), 178px);
+  }
+  .bite-frame .bite-camera,
+  .bite-frame .flag {
+    top: 8px;
+  }
+  .bite-view > span {
+    padding-bottom: 12px;
+  }
+  .bite-view small {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,24 @@
+.rs-app .gd-page {
+  padding-inline: var(--rs-gap);
+}
+.rs-app .gd-intensity {
+  margin-top: 9px;
+}
+.rs-app .gd-scale {
+  padding-block: 17px 14px;
+}
+.rs-app .gd-actions button {
+  border-radius: 14px;
+  min-height: 48px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gd-hero > img {
+    animation: rs-photo 0.3s ease-out;
+  }
+  @keyframes rs-photo {
+    from {
+      opacity: 0.74;
+      transform: scale(1.035);
+    }
+  }
+}

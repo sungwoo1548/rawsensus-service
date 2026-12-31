@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { feedPage } from "./feedPage";
 
 const initial = { posts: [], next: null, loading: true, error: false };
 
@@ -24,16 +25,7 @@ export default function usePublicFeed(data) {
     const timer = setTimeout(() => request.abort(), 15000);
     setFeed((last) => ({ ...last, loading: true, error: false }));
     try {
-      const query = cursor ? "?cursor=" + encodeURIComponent(cursor) : "";
-      const response = await fetch("/api/feed" + query, {
-        signal: request.signal,
-        credentials: "omit",
-        cache: "no-store",
-        redirect: "error",
-      });
-      if (!response.ok) throw Error();
-      const { posts, next } = await response.json();
-      if (!Array.isArray(posts)) throw Error();
+      const { posts, next } = await feedPage(cursor, request.signal);
       if (active.current !== request) return;
       setFeed((last) => ({
         posts: cursor ? [...last.posts, ...posts] : posts,
@@ -69,5 +61,11 @@ export default function usePublicFeed(data) {
     };
   }, [load, revision]);
 
-  return { ...feed, mine, load };
+  // Only the development sampler supplies this account-scoped overlay.
+  const local = data.localPosts ?? [];
+  for (const post of local) mine.set(post.id, post);
+  const posts = local.length
+    ? [...local, ...feed.posts].sort((a, b) => b.time - a.time)
+    : feed.posts;
+  return { ...feed, posts, mine, load };
 }

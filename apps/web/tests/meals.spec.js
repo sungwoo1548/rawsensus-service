@@ -5,12 +5,12 @@ test("quick entry", async ({ page: p }) => {
   await p.route("**/api/feed", (route) =>
     route.fulfill({ json: { posts: [], next: null } }),
   );
-  await p.goto("/");
+  await p.goto("/classic");
   await p.evaluate(() => document.fonts.ready);
   const tap = (name) => p.getByRole("button", { name, exact: true }).click();
   await expect(p.locator(".zero-feed")).toBeVisible();
   await p.screenshot({ path: "preview/feed.png" });
-  await tap("식사 기록");
+  await tap("글쓰기");
   await p.screenshot({ path: "preview/write.png" });
   await p.getByPlaceholder("식당 이름").fill("정원");
   await p.getByPlaceholder("먹은 메뉴").fill("국밥");
@@ -51,7 +51,7 @@ test("only API posts appear in search, likes and bookmarks", async ({
     }),
   );
   await p.setViewportSize({ width: 375, height: 740 });
-  await p.goto("/");
+  await p.goto("/classic");
   const tap = (name) => p.getByRole("button", { name, exact: true }).click();
   await expect(p.locator(".feed article")).toHaveCount(2);
   await tap("피드 검색");
@@ -68,9 +68,9 @@ test("only API posts appear in search, likes and bookmarks", async ({
 });
 test("draft, image, rating and edit persistence", async ({ page: p }) => {
   await p.setViewportSize({ width: 320, height: 630 });
-  await p.goto("/");
+  await p.goto("/classic");
   const tap = (name) => p.getByRole("button", { name, exact: true }).click();
-  await tap("식사 기록");
+  await tap("글쓰기");
   await tap("기록 저장");
   await expect(p.getByRole("alert")).toBeVisible();
   await p.getByPlaceholder("식당 이름").fill("테스트");
@@ -82,7 +82,7 @@ test("draft, image, rating and edit persistence", async ({ page: p }) => {
     .setInputFiles("public/1476224203421-9ac39bcb3327.jpg");
   await p.locator(".meal-photo img").waitFor();
   await p.keyboard.press("Escape");
-  await tap("식사 기록");
+  await tap("글쓰기");
   await expect(p.getByPlaceholder("먹은 메뉴")).toHaveValue("감자구이");
   await expect(p.locator(".meal-photo img")).toBeVisible();
   await p.locator("summary").click();

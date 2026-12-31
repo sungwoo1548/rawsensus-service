@@ -7,6 +7,7 @@ export function syncController({ user, read, commit, report }) {
   const controller = new AbortController();
   const { signal } = controller;
   let supportsMealMap = false;
+  let supportsMealPoint = false;
   let supportsMealTasting = false;
   let running = false,
     pull = true,
@@ -31,6 +32,7 @@ export function syncController({ user, read, commit, report }) {
           const remote = await callApi(user, "journal", {}, signal);
           if (signal.aborted) return;
           supportsMealMap = remote.supportsMealMap;
+          supportsMealPoint = remote.supportsMealPoint;
           supportsMealTasting = remote.supportsMealTasting;
           const merged = mergeRemote(read(), remote, decision);
           decision = null;
@@ -59,6 +61,7 @@ export function syncController({ user, read, commit, report }) {
               signal,
               supportsMealMap,
               supportsMealTasting,
+              supportsMealPoint,
             );
             if (signal.aborted) return;
             const next = acknowledged(

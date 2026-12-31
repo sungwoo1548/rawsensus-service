@@ -35,11 +35,16 @@ export default function Account({
   sync,
   retry,
   close,
+  guide = null,
 }) {
   const [error, warn] = useState("");
   const [busy, wait] = useState(false);
   const key = journalKey(user);
-  const guest = sync.state === "synced" ? guestJournal(key) : null;
+  const guest = guide
+    ? guide.guest
+    : sync.state === "synced"
+      ? guestJournal(key)
+      : null;
   const authenticate = async () => {
     wait(true);
     warn("");
@@ -52,16 +57,28 @@ export default function Account({
       wait(false);
     }
   };
-  const transfer = () => {
+  const transfer = async () => {
+    wait(true);
+    warn("");
     try {
+      if (guide) {
+        await guide.transfer();
+        return;
+      }
       const latest = moveGuestJournal(key, guest);
       if (!latest) {
         warn("다른 탭에서 기록이 바뀌었어요. 새로고침 후 확인해 주세요.");
         return;
       }
       onTransfer(latest);
-    } catch {
-      warn("기록을 옮기지 못했어요. 브라우저의 저장 공간을 확인해 주세요.");
+    } catch (e) {
+      warn(
+        guide && e.name === "Error"
+          ? e.message
+          : "기록을 옮기지 못했어요. 브라우저의 저장 공간을 확인해 주세요.",
+      );
+    } finally {
+      wait(false);
     }
   };
   return (
@@ -77,14 +94,15 @@ export default function Account({
           </p>
         </div>
       </div>
-      <SyncStatus {...{ sync, retry }} />
+      <SyncStatus {...{ sync, retry }} guide={!!guide} />
       {guest && (
         <div className="guest-move">
           <b>비회원으로 남긴 기록이 있어요</b>
+          <p>{guest.summary}</p>
           <p>
-            식사 {guest.meals.length}건과 취향, 평가 연습, 댓글, 좋아요와
-            북마크를 내 계정에 저장해요. 옮기면 이 브라우저의 비회원 목록은
-            비워져요.
+            {guide
+              ? "사진과 가심비를 포함해 내 계정으로 옮겨요. 옮긴 기록은 비회원 목록에서 사라져요."
+              : "내 계정에 비공개로 옮기면 이 브라우저의 비회원 목록은 비워져요."}
           </p>
           <Button disabled={busy} onClick={transfer}>
             <NotebookText size={17} />
@@ -92,16 +110,22 @@ export default function Account({
           </Button>
         </div>
       )}
-      <Button className="rank-link" onClick={openRank}>
-        <Medal size={19} />
-        {level}
-        <strong>{points} P</strong>
-        <ChevronRight size={16} />
-      </Button>
+      {!guide && (
+        <Button className="rank-link" onClick={openRank}>
+          <Medal size={19} />
+          {level}
+          <strong>{points} P</strong>
+          <ChevronRight size={16} />
+        </Button>
+      )}
       <p className="device-note">
-        {user
-          ? "피드에 공개한 식사는 누구나 볼 수 있어요. 나머지 식사와 취향, 평가 연습, 댓글, 좋아요, 북마크는 나만 볼 수 있어요."
-          : "비회원 기록은 이 브라우저에만 남아요. 로그인 후 빈 계정으로 직접 옮길 수 있어요."}
+        {guide
+          ? user
+            ? "시식 기록, 사진, 간단 평가와 가심비는 계정에 비공개로 저장돼요. 입맛 설정, 좋아요, 댓글과 저장한 메뉴는 이 브라우저에만 남아요."
+            : "비회원 기록은 이 브라우저에만 저장돼요. 로그인 후 직접 선택해야 내 계정으로 옮겨져요."
+          : user
+            ? "피드에 공개한 식사는 누구나 볼 수 있어요. 나머지 식사와 취향, 평가 연습, 댓글, 좋아요, 북마크는 나만 볼 수 있어요."
+            : "비회원 기록은 이 브라우저에만 남아요. 로그인 후 빈 계정으로 직접 옮길 수 있어요."}
       </p>
       {!auth && (
         <p role="alert">

@@ -1,0 +1,123 @@
+.walk-app .walk-log {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.walk-app .walk-log li {
+  position: relative;
+  margin-left: 6px;
+  padding: 0 0 16px 24px;
+}
+.walk-app .walk-log li::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: inset 0 0 0 2px var(--canvas);
+  background: var(--accent);
+  z-index: 1;
+}
+.walk-app .walk-log li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22px;
+  height: 100%;
+  border-left: 2px dotted var(--field-line);
+}
+.walk-app .walk-day {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+.walk-app .walk-day time {
+  font-weight: 650;
+  color: var(--ink);
+}
+.walk-app .walk-day button {
+  color: var(--accent);
+  padding-right: 0;
+}
+.walk-app .walk-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 8px 10px 8px 8px;
+  background: var(--surface);
+}
+.walk-app .walk-entry button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+.walk-app .walk-entry img,
+.walk-app .walk-entry button:first-child > svg:first-child {
+  width: clamp(54px, 18vw, 74px);
+  height: clamp(54px, 18vw, 74px);
+  object-fit: cover;
+  border-radius: 10px;
+  flex: none;
+}
+.walk-app .walk-entry b {
+  color: var(--ink);
+  margin-top: 3px;
+  font: 700 16px/1.45 var(--serif);
+  display: block;
+}
+.walk-app .walk-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  place-items: center;
+  gap: 7px;
+  padding: 14px 8px;
+  border-block: 1px dashed var(--field-line);
+  margin-bottom: 24px;
+}
+.walk-app .walk-stamps button {
+  width: min(100%, 90px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--accent);
+  background: var(--canvas);
+  font-size: 14px;
+  border: 4px double var(--accent);
+  border-radius: 50%;
+  transform: rotate(-6deg);
+}
+.walk-app .walk-stamps button:nth-child(even) {
+  transform: rotate(5deg);
+}
+.walk-app .walk-stamps span {
+  font-size: 12px;
+}
+.walk-app .walk-stamps [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--canvas);
+  outline: 1px solid var(--accent);
+}
+.walk-app .walk-body h2 {
+  font-size: 19px;
+}
+@media (max-width: 356px) {
+  .walk-app .walk-entry b svg {
+    display: none;
+  }
+}

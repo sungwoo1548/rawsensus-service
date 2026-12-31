@@ -25,7 +25,7 @@ export default function TasteMatch({
   if (!entry)
     return selected.some((s) => s.match === null) ? (
       <p>
-        아직 이 기준에 맞춰 추천할 메뉴가 없어요. 가이드에서 다른 한 끼를
+        아직 이 기준에 맞춰 추천할 메뉴가 없어요. 피드에서 다른 한 끼를
         찾아보세요.
       </p>
     ) : null;
@@ -62,12 +62,6 @@ export default function TasteMatch({
       <small>
         <MapPin size={14} />
         {entry.area} · {entry.name} · 가상 식당{" "}
-        <Button
-          className="match-locate"
-          onClick={() => openGuide("map:" + entry.id)}
-        >
-          지도 보기
-        </Button>
       </small>
       <p>
         <strong>

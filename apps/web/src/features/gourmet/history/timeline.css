@@ -1,0 +1,133 @@
+.rh-preview {
+  display: flex;
+  width: 100%;
+  gap: 14px;
+  text-align: left;
+  padding: 11px 0;
+  color: var(--accent);
+  border-block: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.rh-preview svg {
+  flex: none;
+}
+.rh-preview > span {
+  flex: 1;
+  min-width: 0;
+}
+.rh-preview strong,
+.rh-body strong {
+  display: block;
+  font-size: var(--text-control);
+  line-height: 1.5;
+}
+.rh-preview strong {
+  overflow-wrap: anywhere;
+}
+.rh-body {
+  overflow: auto;
+  padding: 4px var(--inset) calc(16px + var(--bar));
+  font-size: var(--text-control);
+  line-height: 1.55;
+}
+.rh-body small,
+.rh-preview small,
+.rh-body time {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.rh-body ol {
+  margin: 20px 0 0;
+  list-style: none;
+  padding: 0 0 0 6px;
+}
+.rh-body li {
+  position: relative;
+  display: flow-root;
+  border-left: 1px solid var(--field-line);
+  padding: 0 0 20px 18px;
+}
+.rh-body li:last-child {
+  border-color: transparent;
+}
+.rh-body li:before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 13px;
+  width: 9px;
+  height: 9px;
+  background: var(--field-line);
+  border-radius: 50%;
+}
+.rh-body li:first-child:before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.rh-body li > div {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 7px;
+  color: var(--accent);
+}
+.rh-body time {
+  margin-right: auto;
+}
+.rh-body li button {
+  height: 38px;
+  width: 33px;
+  color: var(--muted);
+}
+.rh-body li img {
+  width: 62px;
+  height: 66px;
+  border-radius: 10px;
+  object-fit: cover;
+  float: right;
+  margin: 0 0 5px 8px;
+}
+.rh-body li p,
+.rh-body li small {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+@media (max-width: 365px) {
+  .rh-preview {
+    gap: 7px;
+  }
+  .rh-preview svg:first-child {
+    max-width: 60px;
+  }
+}
+.rh-again {
+  width: 100%;
+  min-height: 44px;
+  color: var(--accent);
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-control);
+  margin-top: 8px;
+  font-size: var(--text-control);
+}
+.rh-mine + .rh-mine {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.rh-mine .rh-preview {
+  margin: 0;
+  border-bottom: 0;
+}
+.rs-app .rh-body h3 {
+  margin: 4px 0 14px;
+  font: 700 20px/1.4 var(--serif);
+}
+.rh-body details summary {
+  font-size: var(--text-caption);
+  padding: 8px 0;
+  color: var(--accent);
+}
+.rh-body li p {
+  color: var(--ink);
+}

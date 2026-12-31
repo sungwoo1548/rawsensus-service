@@ -1,0 +1,148 @@
+.gd-page {
+  padding: 12px var(--gutter) 4px;
+  font-size: var(--text-control);
+  line-height: 1.48;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.gd-page :is(h2, h3, small) {
+  margin: 0;
+}
+.gd-page h2 {
+  font: 700 var(--text-title)/1.4 var(--serif);
+  letter-spacing: -0.045em;
+}
+.gd-page h3 {
+  font-size: var(--text-body);
+  font-weight: 740;
+  color: var(--ink);
+}
+.gd-page :is(small, .gd-sub) {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+.gd-page svg {
+  flex: none;
+}
+.gd-caption {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.gd-choices,
+.gd-location {
+  display: flex;
+  gap: 6px;
+}
+.gd-choices {
+  margin-block: 12px;
+}
+.gd-page[data-map] > .gd-choices {
+  margin-top: 0;
+}
+.gd-choices button {
+  flex: 1;
+  min-height: 41px;
+  padding: 7px 4px;
+  font-size: var(--text-caption);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--canvas);
+  color: var(--ink);
+}
+.gd-choices button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.gd-clear {
+  margin-bottom: 10px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: var(--text-caption);
+  border-radius: var(--radius-control);
+}
+.gd-empty {
+  text-align: center;
+  padding-block: 24px;
+  color: var(--accent);
+}
+.gd-row {
+  width: 100%;
+  padding: 14px 0;
+  gap: 12px;
+  text-align: left;
+}
+.gd-row + .gd-row {
+  border-top: 1px solid var(--line);
+}
+.gd-row > :first-child {
+  border-radius: var(--radius-control);
+  object-fit: cover;
+  flex: none;
+  width: clamp(63px, 21vw, 83px);
+  height: clamp(77px, 23vw, 91px);
+}
+.gd-row > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.gd-row small {
+  font-size: 12px;
+}
+.gd-row strong {
+  color: var(--ink);
+  font-size: var(--text-body);
+  line-height: 1.3;
+}
+.gd-row em {
+  color: var(--accent);
+  font-size: var(--text-caption);
+  font-weight: 550;
+}
+.gd-row[aria-current] > :first-child {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.gd-settings {
+  width: 100%;
+  margin-top: 12px;
+}
+@media (max-width: 365px) {
+  .gd-row {
+    gap: 8px;
+  }
+}
+.gd-mode {
+  display: flex;
+  margin: -12px calc(-1 * var(--gutter)) 12px;
+  border-bottom: 1px solid var(--line);
+}
+.gd-mode button {
+  flex: 1;
+  min-height: 46px;
+  padding: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.gd-mode button[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px;
+}
+.gd-follow {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 13vh;
+}
+.gd-follow p {
+  max-width: 245px;
+  margin: 0 auto 12px;
+}
+.gd-follow button {
+  width: min(220px, 100%);
+  min-height: 44px;
+}

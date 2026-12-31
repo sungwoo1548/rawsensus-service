@@ -1,0 +1,112 @@
+.audience {
+  min-width: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.audience-choices {
+  padding: 3px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+}
+.audience-choices label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 6px;
+  font-size: var(--text-control);
+  color: var(--muted);
+  border-radius: calc(var(--radius-control) - 3px);
+  height: 38px;
+  margin: 0;
+}
+.audience-choices label:has(:checked) {
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #1b3a2720;
+}
+.audience-choices label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.audience-choices input[type="radio"] {
+  position: absolute;
+  inset: -3px 0;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 44px;
+  opacity: 0;
+}
+.author-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 6px;
+  padding-top: 7px;
+}
+.author-edit label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--text-caption);
+  white-space: nowrap;
+  font-weight: 600;
+}
+.author-edit input:not([type="checkbox"]) {
+  margin: 0;
+  padding: 8px;
+  font-size: var(--text-body);
+  font-weight: 400;
+  border-color: var(--field-line);
+}
+.author-edit button,
+.author-summary {
+  color: var(--accent);
+  font-size: var(--text-control);
+  min-height: 42px;
+}
+.author-summary {
+  width: 100%;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  gap: 4px;
+}
+.author-summary span {
+  max-width: 52%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.commit .author-edit p {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.commit .audience small,
+.commit p[role="alert"] {
+  margin-top: 6px;
+}
+.commit:has(.audience) {
+  padding-top: 7px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.commit:has(.audience) .note-actions {
+  margin-top: 7px;
+}
+
+@media (max-height: 680px) {
+  .audience-choices label {
+    height: 35px;
+  }
+  .commit:has(.audience) .primary {
+    height: 46px;
+  }
+}

@@ -1,0 +1,166 @@
+.album {
+  padding: 6px var(--gutter) 20px;
+}
+.album-heading,
+.album-byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.album-heading {
+  margin-bottom: 8px;
+}
+.album-heading h2 {
+  font-size: var(--text-title);
+  margin: 0;
+  letter-spacing: -0.055em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.album-heading button {
+  min-height: 44px;
+  padding-inline: 0;
+  flex-shrink: 0;
+  color: var(--a);
+  font-size: var(--text-caption);
+}
+.album-page + .album-page {
+  margin-top: 22px;
+}
+.album-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: clamp(326px, 100svh - 379px, 500px);
+  gap: 16px 12px;
+}
+.album-print {
+  position: relative;
+}
+.album-print:first-child,
+.album-print:nth-child(2):last-child {
+  grid-row: span 2;
+}
+.album-print:only-child {
+  grid-column: span 2;
+}
+.album-open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  text-align: left;
+}
+.album-picture {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--accent-soft);
+  color: var(--a);
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.album-picture .food {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+}
+.album-index {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--a);
+  color: var(--canvas);
+  font: italic 500 16px var(--plus-font);
+  padding: 4px 8px;
+}
+.album-print .flag {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  color: var(--a);
+  background: radial-gradient(circle, var(--canvas) 52%, transparent 55%);
+}
+.album-open b,
+.album-place,
+.album-byline span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.album-open b {
+  font-size: var(--text-control);
+  letter-spacing: -0.045em;
+}
+.album-print:first-child b {
+  font-size: var(--text-body);
+}
+.album-place {
+  font-size: var(--text-caption);
+  color: var(--muted);
+  font-weight: 480;
+}
+.album-tip,
+.album-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.album-tip {
+  margin-top: 9px;
+  font: 700 18px/1.45 var(--serif);
+  color: var(--a);
+  letter-spacing: -0.055em;
+}
+.album-note {
+  margin-top: 18px;
+  border-block: 1px solid var(--field-line);
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 12px 0 14px;
+}
+.album-byline {
+  color: var(--a);
+  font-size: var(--text-caption);
+}
+.album-byline em {
+  font: italic 500 18px var(--plus-font);
+}
+.album-byline svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.album-excerpt {
+  margin-top: 6px;
+  font-size: var(--text-control);
+  font-weight: 450;
+  line-height: 1.6;
+}
+.album-proof {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  margin-top: 9px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .album-picture .food {
+    transition: transform 220ms ease;
+  }
+  .album-open:hover .food {
+    transform: scale(1.045);
+  }
+}

@@ -1,3 +1,4 @@
+import { validPoint } from "../../../shared/mapPoint";
 import { useRef, useState, useEffect } from "react";
 import { parseShare, resolveShare, mapPreview } from "./mapPaste";
 import { mapLink } from "../../../shared/mapLinks";
@@ -8,7 +9,7 @@ const unsupported =
   "네이버 지도, 카카오맵, Google 지도의 장소 링크 한 개를 붙여넣어 주세요.";
 
 // Shared text works immediately. A slow or missing image never blocks saving.
-function usePlaceImage(url, initial) {
+function usePlacePreview(url, initial) {
   const [photo, setPhoto] = useState(null);
   useEffect(() => {
     const link = mapLink(url);
@@ -16,8 +17,9 @@ function usePlaceImage(url, initial) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
     mapPreview(link, controller.signal)
-      .then(({ image }) => {
-        if (!controller.signal.aborted) setPhoto({ url, image });
+      .then(({ image, data }) => {
+        if (!controller.signal.aborted)
+          setPhoto({ url, image, point: data.point });
       })
       .catch(() => {})
       .finally(() => clearTimeout(timer));
@@ -26,7 +28,11 @@ function usePlaceImage(url, initial) {
       controller.abort();
     };
   }, [url, initial]);
-  return initial ?? (photo?.url === url ? photo?.image : "");
+  const current = photo?.url === url ? photo : null;
+  return {
+    image: initial ?? current?.image ?? "",
+    point: validPoint(current?.point) ? current.point : null,
+  };
 }
 
 export default function useMapPaste(form, change, meals) {
@@ -113,7 +119,7 @@ export default function useMapPaste(form, change, meals) {
   };
   return {
     input,
-    image: usePlaceImage(form.mapInfo?.url, form.mapImage),
+    ...usePlacePreview(form.mapInfo?.url, form.mapImage),
     pending,
     message,
     cancel,

@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("taste steps resume and recommendations", async ({ page: p }) => {
   await p.setViewportSize({ width: 320, height: 630 });
   const tap = (name) => p.getByRole("button", { name, exact: true }).click();
-  await p.goto("/");
+  await p.goto("/classic");
   await tap("취향");
   await expect(p.locator(".taste-none")).toBeInViewport({ ratio: 1 });
   await expect(p.locator(".taste-hero")).toContainText("맵기");
@@ -35,8 +35,13 @@ test("taste steps resume and recommendations", async ({ page: p }) => {
     "포카칩보다 더 짭짤하게",
   ]);
   await expect(p.locator(".taste-match")).toContainText("구운 감자");
-  await tap("지도 보기");
-  await expect(p.locator(".wse-link")).toContainText("오후의 정원");
+  await expect(p.getByRole("button", { name: "지도 보기" })).toHaveCount(0);
+  await p.locator(".match-save").click();
+  await tap("내 식사");
+  await expect(p.locator(".my-guide")).toContainText("오후의 정원");
+  await tap("지도");
+  await expect(p.locator(".empty-places")).toBeVisible();
+  await expect(p.locator(".wse-pin")).toHaveCount(0);
   await tap("취향");
   await tap("다시 고르기");
   await expect(p.locator(".intensity[aria-pressed=true]")).toHaveText(

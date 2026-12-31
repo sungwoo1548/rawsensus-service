@@ -1,0 +1,63 @@
+.gd-mode button {
+  gap: 6px;
+}
+.gx-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  margin-inline: calc(-1 * var(--gutter));
+  container-type: inline-size;
+}
+.gx-tiles button {
+  position: relative;
+  padding: 0;
+  color: white;
+  aspect-ratio: 3 / 4;
+  border-radius: 0;
+  overflow: hidden;
+}
+.gx-tiles button:first-child:not(:only-child) {
+  grid-area: span 2 / span 2;
+  aspect-ratio: auto;
+}
+.gx-tiles button:only-child {
+  grid-column: span 3;
+  aspect-ratio: 4/3;
+}
+.gx-tiles button > :is(img, .gd-placeholder) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+.gx-tiles button > svg {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  filter: drop-shadow(0 1px 4px #000a);
+  color: white;
+}
+.gx-info {
+  position: absolute;
+  inset: auto 0 0;
+  color: white;
+  text-align: left;
+  padding: 40px 9px 10px;
+  background: linear-gradient(transparent, #000b);
+  font-size: clamp(11px, 3.25cqw, 14px);
+}
+.gx-info > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gx-info span {
+  font-size: 0.88em;
+  margin-bottom: 2px;
+}
+.gx-tiles button:first-child .gx-info {
+  font-size: 18px;
+  padding: 60px 14px 14px;
+}

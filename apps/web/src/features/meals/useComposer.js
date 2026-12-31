@@ -20,6 +20,11 @@ export function useComposer(
   function onSave(updated, editing, base) {
     if (!saveMeal(updated, base)) return false;
     findMeal("");
+    if (base?.localOnly) {
+      close();
+      toast("이 브라우저의 게시물을 수정했어요.");
+      return true;
+    }
     if (updated.publicAuthor) {
       setFilters(allPosts);
       view("feed");

@@ -4,14 +4,6 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Maximize, Minus, Plus } from "lucide-react";
 
-// Approximate neighbourhood centres for the fictional guide, never geocoded user input.
-export const centres = {
-  서촌: [37.5795, 126.9697],
-  연남: [37.5632, 126.9249],
-  한남: [37.5341, 127.0016],
-  성수: [37.5449, 127.0545],
-  망원: [37.554, 126.9025],
-};
 // Stadia's unauthenticated development tiles only support loopback hosts.
 const useStadia =
   import.meta.env.DEV && ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -26,74 +18,98 @@ const credits = useStadia
       ["OpenStreetMap", osmCopyright],
     ]
   : [["OpenStreetMap contributors", osmCopyright]];
-export default function Basemap({ places, active, pick }) {
+export default function Basemap({
+  places,
+  active,
+  pick,
+  editing = false,
+  onMove = null,
+  skin = null,
+  visible = null,
+  autoPan = true,
+  label = "저장한 식당 지도",
+}) {
   const node = useRef(null),
     state = useRef(null);
   const [offline, setOffline] = useState(false);
-  const ids = places.map((p) => p.id).join(",");
+  const ids = JSON.stringify(
+    places.map((p) => [p.key, p.point, p.name, p.label]),
+  );
   useEffect(() => {
     const map = L.map(node.current, {
       zoomControl: false,
       attributionControl: false,
-      minZoom: 10,
-      maxZoom: 16,
+      minZoom: 2,
+      maxZoom: 19,
       zoomSnap: 0.25,
       zoomDelta: 1,
-      maxBounds: [
-        [37.32, 126.55],
-        [37.83, 127.43],
-      ],
-      maxBoundsViscosity: 0.8,
+      worldCopyJump: true,
     });
-    const fit = () =>
-      map.fitBounds(
-        places.map((p) => centres[p.area]),
-        {
-          maxZoom: 13,
-          paddingTopLeft: [32, 70],
-          paddingBottomRight: [32, 63],
-          animate: false,
-        },
-      );
+    const fit = () => {
+      if (places.length === 1)
+        map.setView(places[0].point, 17, { animate: false });
+      else if (places.length)
+        map.fitBounds(
+          places.map((p) => p.point),
+          {
+            maxZoom: 17,
+            paddingTopLeft: skin?.top || [68, 113],
+            paddingBottomRight: skin?.bottom || [68, 42],
+            animate: false,
+          },
+        );
+      else map.setView([37.5665, 126.978], 12, { animate: false });
+    };
     fit();
+    skin?.draw?.(map, places);
+    if (editing) {
+      map.on("moveend", () => {
+        const { lat, lng } = map.getCenter().wrap();
+        onMove([+lat.toFixed(7), +lng.toFixed(7)]);
+      });
+      map.on("click", ({ latlng }) => map.panTo(latlng, { animate: false }));
+    }
     const layers = L.tileLayer(tileUrl, {
-      maxZoom: 16,
+      maxZoom: 19,
       updateWhenIdle: true,
       referrerPolicy: "strict-origin-when-cross-origin",
     })
       .on("tileerror", () => setOffline(true))
       .addTo(map);
     const markers = new Map();
-    for (const p of places) {
+    for (const p of editing ? [] : places) {
       const label = document.createElement("span");
-      label.textContent = p.area;
-      const pin = L.marker(centres[p.area], {
+      const text = document.createElement("b");
+      text.textContent = p.name;
+      label.append(text);
+      skin?.marker(label, p, markers.size);
+      const pin = L.marker(p.point, {
         icon: L.divIcon({
-          className: "wse-pin" + (p.area === "망원" ? " below" : ""),
+          className: "wse-pin",
           html: label,
-          iconSize: [48, 46],
-          iconAnchor: [24, p.area === "망원" ? 5 : 41],
+          iconSize: [40, 44],
+          iconAnchor: [20, skin?.anchor ?? 44],
         }),
-        title: p.area + " · " + p.name,
+        title: p.name,
       })
-        .on("click", () => pick(p.id))
+        .on("click", () => pick(p.key))
         .addTo(map);
       const el = pin.getElement();
-      el.setAttribute("aria-label", p.area + " " + p.name + " 선택");
+      el.setAttribute("aria-label", p.name + " 선택");
       el.addEventListener("keydown", (ev) => {
         if (ev.key === " " || ev.key === "Enter") {
           ev.preventDefault();
           ev.stopPropagation();
-          pick(p.id);
+          pick(p.key);
         }
       });
-      markers.set(p.id, pin);
+      markers.set(p.key, pin);
     }
     state.current = { map, fit, markers, layers };
     const watch = new ResizeObserver(() => {
       if (!node.current?.clientWidth) return;
       map.invalidateSize({ pan: false });
-      fit();
+      if (!editing) fit();
     });
     watch.observe(node.current);
     return () => {
@@ -102,7 +118,13 @@ export default function Basemap({ places, active, pick }) {
       map.remove();
       state.current = null;
     };
-  }, [ids, pick]);
+  }, [ids, pick, editing, onMove, skin]);
+  useEffect(() => {
+    if (!visible) return;
+    state.current.markers.forEach((marker, key) => {
+      marker.getElement().style.display = visible.has(key) ? "" : "none";
+    });
+  }, [visible, ids, skin, pick, editing, onMove]);
   useEffect(() => {
     const { map, markers } = state.current;
     markers.forEach((pin, id) => {
@@ -111,16 +133,23 @@ export default function Basemap({ places, active, pick }) {
       pin.setZIndexOffset(chosen ? 1000 : 0);
     });
     const loc = markers.get(active)?.getLatLng();
-    if (loc) map.panInside(loc, { padding: [35, 55], animate: false });
-  }, [active, ids]);
+    if (autoPan && loc) {
+      map.panInside(loc, {
+        paddingTopLeft: skin?.top || [64, 106],
+        paddingBottomRight: skin?.bottom || [64, 36],
+        animate: false,
+      });
+    }
+  }, [active, ids, skin, pick, editing, onMove, autoPan]);
   return (
     <div className="wse-chart">
       <div
         ref={node}
         className="wse-canvas"
         role="region"
-        aria-label="서울 가이드 식당 지도"
+        aria-label={editing ? "핀 위치 선택 지도" : label}
       />
+      {editing && <span className="pin-centre" aria-hidden="true" />}
       <Button className="wse-fit" onClick={() => state.current.fit()}>
         <Maximize size={15} />
         지도 맞춤

@@ -2,6 +2,7 @@
   box-sizing: border-box;
 }
 :root {
+  scroll-padding-top: calc(66px + env(safe-area-inset-top, 0px));
   scroll-padding-bottom: calc(var(--bar) + 10px);
 }
 body {

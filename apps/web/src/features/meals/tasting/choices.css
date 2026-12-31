@@ -45,8 +45,7 @@
   display: none;
 }
 .taste-wheel .taste-items,
-.taste-options.scale .taste-items,
-.taste-options.families .taste-items {
+.taste-options.scale .taste-items {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -91,8 +90,7 @@
   top: 3px;
   font-size: 10px;
 }
-.taste-options.scale button,
-.taste-options.families button {
+.taste-options.scale button {
   padding-inline: 0;
   font-size: var(--text-caption);
 }
@@ -102,9 +100,44 @@
     padding-inline: 8px;
   }
   .taste-options.scale button,
-  .taste-options.families button,
   .taste-wheel button {
     padding-inline: 0;
     gap: 2px;
+  }
+}
+.aroma-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 16px;
+  padding: 4px;
+  gap: 2px;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--field-line) 40%, var(--canvas));
+}
+.aroma-tabs button {
+  color: var(--muted);
+  min-height: 44px;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  padding: 6px 0;
+  border-radius: calc(var(--radius-control) - 3px);
+}
+.aroma-tabs button[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--surface);
+  font-weight: 700;
+  box-shadow: 0 1px 4px #211e191a;
+}
+@media (max-height: 680px) {
+  .taste-wheel button {
+    min-height: 60px;
+    padding-block: 5px;
+    gap: 3px;
+  }
+  .taste-options + .taste-options {
+    margin-top: 12px;
+  }
+  .taste-label {
+    margin-bottom: 5px;
   }
 }

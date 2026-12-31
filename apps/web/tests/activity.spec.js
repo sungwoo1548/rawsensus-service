@@ -10,7 +10,7 @@ const viewport = { width: 375, height: 812 };
 test.use({ viewport, isMobile: true, hasTouch: true });
 
 async function login(page, email = null) {
-  await page.goto("/");
+  await page.goto("/classic");
   if (email) await returningAccount(page, email);
   else email = await testAccount(page, "라멘 기록가");
   await button(page, "닫기").click();
@@ -37,10 +37,10 @@ test("feed reactions can be undone elsewhere and independent comments merge afte
 }) => {
   test.setTimeout(60000);
   const email = await login(page);
-  await button(page, "식사 기록").click();
+  await button(page, "글쓰기").click();
   await page.getByPlaceholder("식당 이름").fill("작은 식당");
   await page.getByPlaceholder("먹은 메뉴").fill(dish);
-  await page.getByRole("switch", { name: "피드에 공개" }).check();
+  await page.getByRole("radio", { name: "피드 공개" }).check();
   await button(page, "피드에 게시").click();
   await synced(page);
   await expect(card(page)).toContainText("익명");
@@ -83,7 +83,7 @@ test("feed reactions can be undone elsewhere and independent comments merge afte
     }
     await button(page, "내 식사").click();
     await button(page, "기록 수정").click();
-    await page.getByRole("switch", { name: "피드에 공개" }).uncheck();
+    await page.getByRole("radio", { name: "나만 보기" }).check();
     await button(page, "비공개로 저장").click();
     await synced(page);
   } finally {

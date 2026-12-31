@@ -5,6 +5,9 @@ aside {
   align-items: center;
 }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   flex-wrap: wrap;
   gap: 4px;
   justify-content: space-between;
@@ -28,18 +31,6 @@ aside button {
   padding: 0;
   width: 40px;
   height: 44px;
-}
-.upgrade {
-  font-family: var(--plus-font);
-  color: #794c1a;
-  border-radius: 24px;
-  gap: 4px;
-  border: 1px solid #eedfbe;
-  background: #fff6e3;
-  padding: 6px 10px;
-}
-.upgrade svg {
-  width: 15px;
 }
 nav {
   position: fixed;
@@ -72,23 +63,29 @@ nav .active,
 nav button[aria-current="page"] {
   color: var(--a);
 }
-nav .compose {
-  width: 50px;
-  height: 50px;
-  margin: auto;
-  border-radius: 50%;
-  background: var(--a);
+aside .compose {
+  background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 3px 9px color-mix(in srgb, var(--accent) 18%, transparent);
+  height: 38px;
+  gap: 5px;
+  padding: 0 13px;
+  border-radius: 24px;
 }
-nav .compose:hover {
+aside .compose:hover {
   color: var(--on-accent);
 }
 @media (max-width: 360px) {
-  .upgrade {
-    padding: 5px 7px;
+  aside .compose {
+    font-size: var(--text-caption);
+    padding: 0 9px;
   }
   aside {
     gap: 3px;
+  }
+  aside .login-link {
+    padding-inline: 4px;
+  }
+  .brand {
+    width: min(44vw, 151px);
   }
 }

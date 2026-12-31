@@ -1,3 +1,4 @@
+import { dishPrompts } from "./dishPrompts";
 import React from "react";
 import { ChevronDown, ClipboardList } from "lucide-react";
 import Button from "../../ui/Button";
@@ -13,12 +14,12 @@ const questions = {
 };
 const scale = ["미흡", "아쉬움", "무난", "우수", "탁월"];
 
-function Criterion({ axis, score, select }) {
+function Criterion({ axis, score, select, question }) {
   return (
     <div className="rubric-row" role="group" aria-label={axis}>
       <div className="rubric-question">
         <b>{axis}</b>
-        <span>{questions[axis]}</span>
+        <span>{question}</span>
         {score && <strong>{scale[score - 1]}</strong>}
       </div>
       <div className="rubric-scale">
@@ -48,7 +49,9 @@ export default function RatingFields({
   details,
   scoreOpen,
   expand,
+  sample = false,
 }) {
+  const cues = dishPrompts(form.dish);
   const ratingCount = form.scores.filter(Boolean).length;
   return (
     <details
@@ -69,7 +72,11 @@ export default function RatingFields({
         </small>
         <ChevronDown size={18} />
       </summary>
-      <p>첫 방문에는 일관성을 비워 두세요.</p>
+      <p>
+        {sample
+          ? "연습 점수는 내 식사에 함께 저장돼요."
+          : "첫 방문에는 일관성을 비워 두세요."}
+      </p>
       <div className="rubric-scale rubric-key">
         {scale.map((word, i) => (
           <span key={word}>
@@ -81,6 +88,7 @@ export default function RatingFields({
         <Criterion
           key={axis}
           axis={axis}
+          question={cues.questions?.[axis] || questions[axis]}
           score={form.scores[index]}
           select={(value) => {
             const scores = [...form.scores];

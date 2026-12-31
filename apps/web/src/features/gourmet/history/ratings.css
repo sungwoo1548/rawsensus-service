@@ -1,0 +1,71 @@
+.rh-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: var(--accent-soft);
+  border-radius: 16px;
+  padding: 14px;
+  color: var(--accent);
+}
+.rh-summary > div + div {
+  border-left: 1px solid color-mix(in srgb, var(--accent) 14%, transparent);
+  padding-left: 12px;
+}
+.rh-body .rh-summary strong {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+  font-size: 16px;
+}
+.rh-body .rh-summary small {
+  font-size: 11px;
+}
+.rh-ratings {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.rh-ratings span {
+  padding: 4px 8px;
+  background: var(--accent-soft);
+  border-radius: 7px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+.ratings {
+  margin: 14px 0 18px;
+}
+.ratings .rr-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 14px 0 8px;
+}
+.rr-line small {
+  font-weight: 500;
+}
+.ratings .rr-options {
+  display: flex;
+  gap: 5px;
+}
+.rr-options button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 0;
+  border-radius: 10px;
+  min-height: 41px;
+  flex: 1;
+  font-size: 12px;
+  letter-spacing: -0.04em;
+}
+.rr-options button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--canvas);
+  border-color: var(--accent);
+}

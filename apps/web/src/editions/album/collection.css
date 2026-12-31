@@ -1,0 +1,119 @@
+.album-app .film-library {
+  flex: 1;
+  background: var(--canvas);
+  color: var(--ink);
+  padding: 14px var(--gutter) 24px;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+}
+.album-app .film-library h1 {
+  margin: 8px 0 12px;
+}
+.album-app .film-return {
+  font-size: var(--text-control);
+  align-self: center;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.album-app .film-picks {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 13px;
+}
+.album-app .film-picks button {
+  height: 46px;
+  padding: 0 5px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  font-size: var(--text-control);
+}
+.album-app .film-picks b {
+  font: 500 16px var(--plus-font);
+}
+.album-app .film-picks button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.album-app .film-sheet {
+  margin-top: 24px;
+}
+.album-app .film-sheet .film-count {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.album-app .film-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.album-app .film-grid button {
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  padding: 0;
+  gap: 9px;
+  margin-bottom: 8px;
+  font-size: var(--text-caption);
+}
+.album-app .film-grid img,
+.album-app .film-grid .film-icon {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.album-app .film-grid button > span:not(.film-icon) {
+  padding-left: 2px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.album-app .film-library .film-empty button {
+  color: var(--accent);
+}
+.album-app .film-grid small {
+  margin: -6px 0 0 2px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: left;
+}
+.album-app .is-compact .film-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.album-app .film-rolls button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48% 20px;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  color: var(--accent);
+}
+.album-app .film-rolls .film-count {
+  font: 700 20px/1.25 var(--serif);
+  align-items: start;
+  flex-direction: column;
+  gap: 8px;
+}
+.album-app .film-rolls .film-count span:last-child {
+  color: var(--muted);
+  font: 500 var(--text-caption) var(--sans);
+}
+.album-app .film-samples {
+  display: flex;
+  gap: 3px;
+  height: 93px;
+}
+.album-app .film-samples > * {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  border-radius: 4px;
+}

@@ -1,0 +1,182 @@
+.talk {
+  display: flex;
+  flex-direction: column;
+  height: max(
+    390px,
+    calc(100dvh - 108px - var(--bar) - env(safe-area-inset-top, 0px))
+  );
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--text-copy);
+}
+.talk-title,
+.talk-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.talk-title {
+  padding: 18px var(--gutter) 6px;
+}
+.talk-title h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.talk-title span {
+  margin-left: auto;
+  font: 500 15px var(--plus-font);
+}
+.thread {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.talk-log {
+  padding: 0 var(--gutter) 12px;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.talk-ask,
+.talk-reply,
+.talk-pick {
+  padding: 12px 16px;
+  border-radius: 20px;
+  line-height: 1.55;
+  font-weight: 500;
+  width: fit-content;
+  max-width: 88%;
+}
+.talk-ask {
+  margin: 18px 0 12px auto;
+  border-top-right-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.talk-author {
+  font-size: var(--text-caption);
+  margin-bottom: 6px;
+}
+.talk-author .initial {
+  color: var(--accent);
+  width: 30px;
+  height: 30px;
+  background: var(--canvas);
+  font-size: 14px;
+}
+.talk-pick,
+.talk-reply {
+  border-top-left-radius: 4px;
+  background: var(--canvas);
+  color: var(--ink);
+  margin-top: 6px;
+  word-break: keep-all;
+}
+.talk-pick {
+  position: relative;
+  padding: 5px;
+  width: min(270px, 81%);
+  border-radius: 4px 20px 20px;
+}
+.talk-link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.talk-link .food {
+  width: 100%;
+  height: clamp(90px, 19svh, 182px);
+  border-radius: 3px 16px 10px 10px;
+  object-fit: cover;
+}
+.talk-link span {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  padding: 6px 38px 9px 10px;
+}
+.talk-link b {
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  color: var(--ink);
+}
+.talk-pick .flag {
+  position: absolute;
+  right: 5px;
+  bottom: 12px;
+  color: var(--accent);
+  width: 40px;
+  height: 40px;
+}
+.talk-actions {
+  background: var(--canvas);
+  padding: 13px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: flex-end;
+  border-radius: 24px 24px 0 0;
+}
+.talk-actions button {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0 12px;
+  min-height: 40px;
+  border-radius: 24px;
+  font-size: var(--text-control);
+  font-weight: 550;
+  gap: 6px;
+}
+.talk-actions button:hover {
+  background: var(--accent-soft);
+}
+.talk-actions .talk-next {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+@media (max-width: 365px), (max-height: 730px) {
+  .talk-actions {
+    gap: 5px;
+    padding: 8px 10px;
+  }
+  .talk-actions button {
+    min-height: 39px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 730px) {
+  .talk-title {
+    padding-block: 10px 4px;
+  }
+  .talk-ask {
+    margin: 9px 0 9px auto;
+  }
+  .talk-ask,
+  .talk-reply {
+    padding: 9px 13px;
+  }
+  .talk-link {
+    display: flex;
+    justify-content: start;
+  }
+  .talk-link .food {
+    width: 34%;
+    height: 86px;
+    border-radius: 4px 10px 10px;
+  }
+  .talk-link b {
+    font-size: 15px;
+  }
+  .talk-pick {
+    width: 90%;
+  }
+  .talk-pick .flag {
+    bottom: calc(50% - 20px);
+  }
+}

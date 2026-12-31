@@ -11,7 +11,7 @@ test.use({
   hasTouch: true,
 });
 async function login(page, email = null) {
-  await page.goto("/");
+  await page.goto("/classic");
   if (!email) email = await testAccount(page, "미식가");
   else await returningAccount(page, email);
   await button(page, "닫기").click();
@@ -19,7 +19,7 @@ async function login(page, email = null) {
   return email;
 }
 async function create(page, dish) {
-  await button(page, "식사 기록").click();
+  await button(page, "글쓰기").click();
   await page.getByPlaceholder("식당 이름").fill("한옥");
   await page.getByPlaceholder("먹은 메뉴").fill(dish);
   await button(page, "기록 저장").click();

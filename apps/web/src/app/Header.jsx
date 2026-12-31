@@ -8,13 +8,13 @@ import {
   House,
   ChartNoAxesColumn,
   Utensils,
-  Plus,
-  Crown,
+  Map as MapIcon,
+  PenLine,
 } from "lucide-react";
 const tabs = [
   { label: "피드", Icon: House, target: "feed" },
+  { label: "지도", Icon: MapIcon, target: "map" },
   { label: "가이드", Icon: BookOpen, target: "guide" },
-  { label: "식사 기록", Icon: Plus, target: "new" },
   { label: "취향", Icon: ChartNoAxesColumn, target: "note" },
   { label: "내 식사", Icon: Utensils, target: "journal" },
 ];
@@ -38,7 +38,6 @@ export default function Header({
           <Button
             key={label}
             onClick={() => {
-              if (target === "new") return compose();
               if (
                 target === "note" &&
                 page !== "taste" &&
@@ -54,22 +53,17 @@ export default function Header({
                 ? "page"
                 : undefined
             }
-            className={
-              target === "new" ? "compose" : page === target ? "active" : ""
-            }
+            className={page === target ? "active" : ""}
           >
-            <Icon
-              size={target === "new" ? 29 : 21}
-              strokeWidth={1.7}
-              aria-hidden="true"
-            />
-            {target !== "new" && label}
+            <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+            {label}
           </Button>
         ))}
       </nav>
       <aside>
-        <Button className="upgrade" onClick={() => openModal("pro")}>
-          <Crown size={17} /> Plus
+        <Button className="compose" onClick={() => compose()}>
+          <PenLine size={16} />
+          글쓰기
         </Button>
         {user ? (
           <Button

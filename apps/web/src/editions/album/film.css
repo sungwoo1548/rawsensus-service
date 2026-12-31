@@ -1,0 +1,153 @@
+.album-app .film-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: clamp(12px, 2svh, 22px);
+  padding: 6px 0 18px;
+}
+.album-app .film-stage > .film-count {
+  margin-inline: 7%;
+  letter-spacing: 0.02em;
+}
+.album-app .film-pack {
+  width: 86%;
+  margin: 12px auto;
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+.album-app .film-pack::before,
+.album-app .film-pack::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  background: var(--field-line);
+  border-radius: 3px;
+  transform: rotate(-5deg);
+  box-shadow: 0 3px 9px var(--film-shadow);
+}
+.album-app .film-pack::after {
+  transform: rotate(4deg);
+  background: var(--backdrop);
+}
+.album-app .film-primary {
+  width: 100%;
+  padding: 11px 11px 0;
+  display: block;
+  text-align: left;
+}
+.album-app .film-print {
+  display: block;
+  width: 100%;
+  height: clamp(184px, min(88vw, calc(100svh - 470px)), 366px);
+  position: relative;
+}
+.album-app .film-print img,
+.album-app .film-thumbs img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.album-app .film-print > span:not(.film-icon) {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 7px;
+  border-radius: 12px;
+  font-size: 10px;
+  background: var(--film-shadow);
+  color: var(--on-accent);
+}
+.album-app .film-label {
+  padding: 17px 44px 19px 5px;
+  display: block;
+}
+.album-app .film-label b {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font: 700 clamp(18px, 5vw, 22px)/1.35 var(--serif);
+  letter-spacing: -0.055em;
+  word-break: keep-all;
+}
+.album-app .film-label > span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 7px;
+  font-size: var(--text-caption);
+  color: var(--accent);
+  word-break: keep-all;
+}
+.album-app .film-label svg {
+  flex: none;
+}
+.album-app .film-pack .flag {
+  position: absolute;
+  bottom: 24px;
+  right: 9px;
+  height: 44px;
+  width: 42px;
+  color: var(--accent);
+}
+.album-app .film-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-inline: var(--gutter);
+}
+.album-app .film-strip > button {
+  width: 40px;
+  height: 44px;
+  flex: none;
+}
+.album-app .film-thumbs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.album-app .film-thumbs button {
+  width: clamp(48px, 15vw, 62px);
+  aspect-ratio: 1;
+  padding: 2px;
+  border: 2px solid transparent;
+  opacity: 0.68;
+  flex: none;
+}
+.album-app .film-thumbs button[aria-pressed="true"] {
+  border-color: var(--canvas);
+  opacity: 1;
+}
+.album-app .film-thumbs button:focus-visible {
+  outline-offset: -5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .album-app .film-pack .film-paper {
+    animation: film-slide 0.22s ease-out;
+  }
+  @keyframes film-slide {
+    from {
+      transform: translateY(-6px) rotate(-2deg);
+    }
+  }
+}
+@media (max-height: 700px) {
+  .album-app .film-stage {
+    gap: 8px;
+    padding-block: 3px 10px;
+  }
+  .album-app .film-label {
+    padding-block: 10px 14px;
+  }
+  .album-app .film-pack .flag {
+    bottom: 17px;
+  }
+}

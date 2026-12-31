@@ -1,28 +1,18 @@
-.guide-tools {
-  display: flex;
-  align-items: center;
-  padding: 2px 4.6% 10px;
-  gap: 3px;
-}
-.guide-tools button {
-  padding: 10px 12px;
-  color: #70675f;
-  font-size: 14px;
-  gap: 5px;
-  border-radius: 30px;
-}
-.guide-tools button[aria-pressed="true"] {
-  background: var(--accent-soft);
+.upcoming {
+  text-align: center;
+  padding: 16vh 4% 12vh;
   color: var(--accent);
 }
-.guide-tools button:last-child {
-  margin-left: auto;
+.upcoming h1 {
+  font-size: var(--text-title);
+  color: var(--ink);
 }
-.guide-tools button:last-child[aria-pressed="false"] {
-  padding-right: 3px;
+.upcoming p {
+  font-size: var(--text-control);
+  margin: 12px 0 22px;
 }
-main:has(.wse-places) footer {
-  display: none;
+.upcoming button {
+  font-size: var(--text-control);
 }
 .detail-tools {
   display: flex;
@@ -33,7 +23,4 @@ main:has(.wse-places) footer {
 .detail-tools button {
   min-height: 42px;
   padding: 0;
-}
-.detail-tools button + button {
-  color: var(--accent);
 }

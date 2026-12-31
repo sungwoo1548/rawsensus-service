@@ -1,0 +1,153 @@
+.app-board {
+  --a: var(--accent);
+  --gap: clamp(10px, 1.6vw, 34px);
+  padding: clamp(10px, 2vw, 30px);
+  max-width: 2180px;
+  margin: auto;
+}
+.app-board a {
+  text-decoration: none;
+  color: inherit;
+}
+.board-head,
+.board-head > div,
+.board-mode,
+.board-tabs,
+.phone-name,
+.phone-caption {
+  display: flex;
+  align-items: center;
+}
+.board-head {
+  justify-content: space-between;
+  max-width: 1800px;
+  margin: auto;
+  gap: 12px;
+}
+.board-head .brand-logo {
+  width: clamp(132px, 15vw, 194px);
+}
+.board-head h1 {
+  margin: 0 0 0 18px;
+  font: 600 17px var(--sans);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.board-mode {
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--canvas);
+}
+.board-mode button {
+  font-size: 14px;
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+.board-mode [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--canvas);
+}
+.board-tabs {
+  margin: clamp(12px, 2vh, 24px) auto;
+  gap: 5px;
+  border-bottom: 1px solid var(--field-line);
+  justify-content: center;
+}
+.board-tabs button {
+  font-size: 16px;
+  padding: 12px clamp(10px, 2.3vw, 36px);
+  color: var(--muted);
+  font-weight: 550;
+}
+.board-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent);
+  color: var(--accent);
+  font-weight: 750;
+}
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: auto;
+  width: min(100%, max(1090px, calc((100dvh - 254px) * 2.31 + 4 * var(--gap))));
+}
+.board-grid.dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(
+    100%,
+    max(610px, calc((100dvh - 264px) * 0.924 + var(--gap))),
+    817px
+  );
+}
+.phone-name,
+.phone-caption {
+  gap: 8px;
+  line-height: 1.25;
+}
+.phone-name {
+  font-size: clamp(15px, 1.3vw, 22px);
+  font-weight: 720;
+  letter-spacing: -0.06em;
+  padding: 0 1px 12px;
+  white-space: nowrap;
+}
+.phone-name svg {
+  margin-left: auto;
+}
+.phone-name i {
+  font: italic 560 1.1em var(--plus-font);
+  color: var(--accent);
+}
+.app-board .phone-caption {
+  justify-content: center;
+  color: var(--accent);
+  padding: 12px 0 0;
+  font-weight: 610;
+  font-size: 14px;
+}
+.phone-screen {
+  position: relative;
+  aspect-ratio: 390/844;
+  overflow: hidden;
+  background: var(--canvas);
+  border-radius: clamp(11px, 1.3vw, 22px);
+  box-shadow: 0 3px 12px #211e1912;
+}
+.phone iframe {
+  display: block;
+  width: 390px;
+  height: 844px;
+  border: none;
+  transform-origin: left top;
+  transform: scale(var(--scale, 0));
+  pointer-events: none;
+}
+.phone-screen a {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.phone-screen:focus-within,
+.phone-screen:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.phone select {
+  display: block;
+  width: 100%;
+  color: var(--accent);
+  background: var(--canvas);
+  border: none;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 0 10px;
+  font: 650 16px var(--sans);
+  margin-bottom: 12px;
+}
+.app-board p {
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  margin: 16px auto 0;
+}

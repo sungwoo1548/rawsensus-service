@@ -1,4 +1,5 @@
 import { mealFields } from "./mealFields.ts";
+import { preservePoint } from "./mealMap.ts";
 import {
   maxPhotoBytes,
   removePhoto,
@@ -42,7 +43,7 @@ async function parseMeal(request: Request, id: string) {
 async function current(db: D1Database, uid: string, id: string) {
   return db
     .prepare(
-      `SELECT version, photo_key, photo_object, post_id, published_at, tasting
+      `SELECT version, photo_key, photo_object, post_id, published_at, tasting, map_info
        FROM journal_meals WHERE uid = ? AND id = ?`,
     )
     .bind(uid, id)
@@ -52,6 +53,7 @@ async function current(db: D1Database, uid: string, id: string) {
         post_id: string | null;
         published_at: number | null;
         tasting: string | null;
+        map_info: string | null;
       }
     >();
 }
@@ -92,7 +94,7 @@ export async function putMeal(
     JSON.stringify(meal.scores),
     meal.photoKey,
     object ?? null,
-    meal.mapInfo,
+    preservePoint(meal.mapInfo, prior?.map_info),
     // Older clients omit this key. Only an explicit null clears an existing note.
     meal.tasting === undefined ? (prior?.tasting ?? null) : meal.tasting,
     postId,

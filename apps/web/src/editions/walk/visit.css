@@ -1,0 +1,64 @@
+.walk-app .walk-visit .wse-chart {
+  height: clamp(250px, 33svh, 335px);
+  border: 1px solid var(--line);
+}
+.walk-app .walk-pins {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  padding: 10px 0 0;
+  scrollbar-width: none;
+}
+.walk-app .walk-pins button {
+  flex: none;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 10px 12px;
+}
+.walk-app .walk-pins [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.walk-app .walk-locator {
+  display: flex;
+  color: var(--muted);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 10px;
+}
+.walk-app .walk-locator span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.walk-app .walk-locator button {
+  flex: none;
+  color: var(--accent);
+}
+.walk-app .walk-pin-edit {
+  text-align: right;
+}
+.walk-app .walk-pin-edit p {
+  font-size: 14px;
+}
+.walk-app .walk-visit label,
+.walk-app .walk-field-title {
+  margin: 20px 0 8px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.walk-app .walk-visit input:not([type="checkbox"]),
+.walk-app .walk-visit textarea {
+  font-size: 16px;
+  font-weight: 450;
+  margin: 8px 0 0;
+}
+.walk-app .walk-visit > .primary {
+  width: 100%;
+}
+.walk-app .walk-visit .walk-pills button {
+  padding-inline: 10px;
+}

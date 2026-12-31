@@ -1,0 +1,183 @@
+.sf-stream {
+  --pad: clamp(13px, 3.8vw, 17px);
+  line-height: 1.45;
+  font-size: 14px;
+  word-break: keep-all;
+  color: var(--ink);
+}
+.sf-post {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--canvas);
+}
+.sf-post + .sf-post {
+  border-top: 1px solid var(--line);
+}
+.sf-byline,
+.sf-actions,
+.sf-name,
+.sf-eval {
+  display: flex;
+  align-items: center;
+}
+.sf-byline {
+  padding: 9px var(--pad);
+  min-height: 61px;
+  gap: 8px;
+}
+.sf-byline > button {
+  min-height: 40px;
+  padding: 0;
+}
+.sf-byline > button:last-child {
+  width: 40px;
+  margin-right: -9px;
+}
+.sf-venue {
+  text-align: left;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.sf-venue > span + span {
+  display: grid;
+  min-width: 0;
+}
+.sf-venue b {
+  font-size: 15px;
+  font-weight: 750;
+}
+.sf-venue small {
+  margin: 1px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sf-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--canvas);
+  width: 37px;
+  height: 37px;
+  font: 700 19px var(--serif);
+  flex: none;
+}
+.sf-post:nth-of-type(3n + 2) .sf-avatar {
+  background: var(--taste-bitter);
+}
+.sf-post:nth-of-type(3n + 3) .sf-avatar {
+  background: var(--taste-salty);
+}
+.sf-actions {
+  margin: 0 calc(var(--pad) - 8px);
+  min-height: 48px;
+  gap: 0;
+}
+.sf-actions > button {
+  min-height: 44px;
+  min-width: 41px;
+  padding: 7px;
+  gap: 4px;
+}
+.sf-actions > button svg {
+  stroke-width: 1.85;
+}
+.sf-like[aria-pressed="true"] {
+  color: var(--taste-sweet);
+}
+.sf-actions .sf-save {
+  margin-left: auto;
+}
+.sf-save[aria-pressed="true"] {
+  color: var(--accent);
+}
+.sf-copy {
+  padding: 0 var(--pad) 14px;
+}
+.sf-copy > small,
+.sf-copy > .rh-preview small {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.sf-name {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sf-name button {
+  padding: 0;
+  min-height: 27px;
+  gap: 1px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 750;
+}
+.sf-name button + button {
+  font-size: 12px;
+  gap: 3px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.sf-copy > p {
+  margin: 3px 0 0;
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink);
+}
+.sf-copy > p > button {
+  padding: 0 2px 0 0;
+  font-weight: 750;
+}
+.sf-eval {
+  gap: 8px;
+  justify-content: space-between;
+  margin: 4px 0;
+}
+.sf-eval button {
+  font-size: 13px;
+  color: var(--accent);
+  padding: 4px 0;
+  gap: 2px;
+  min-height: 36px;
+}
+.sf-eval button + button {
+  background: var(--accent-soft);
+  border-radius: 9px;
+  padding: 5px 12px;
+  min-height: 32px;
+  flex: none;
+}
+.sf-copy > .rh-preview {
+  display: flex;
+  width: fit-content;
+  margin: 0 6px 0 0;
+  gap: 2px;
+  border: 0;
+  padding: 0;
+  min-height: 27px;
+  vertical-align: middle;
+}
+.sf-copy > .rh-preview svg {
+  width: 13px;
+  color: var(--muted);
+}
+.sf-copy > small {
+  display: inline;
+  vertical-align: middle;
+}
+.sf-stream .gd-evidence :is(h2, h3) {
+  margin-bottom: 0;
+}
+.sf-stream .gd-evidence h2 {
+  margin-top: 3px;
+}
+.sf-stream .gd-evidence .gd-sub {
+  font-size: var(--text-caption);
+}

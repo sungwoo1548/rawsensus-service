@@ -1,0 +1,64 @@
+.mv-price p,
+.mv-price > small,
+.mv-price [aria-live] small {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.mv-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 10px 8px;
+}
+.mv-price .mv-fields label {
+  display: grid;
+  gap: 5px;
+  font-size: var(--text-caption);
+  margin: 0;
+}
+.mv-fields label > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 10px;
+  color: var(--muted);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--field-line);
+  background: var(--surface);
+}
+.mv-price .mv-fields input {
+  border: 0;
+  padding: 10px 0 10px 8px;
+  min-height: 44px;
+  text-align: right;
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+.mv-fields input::placeholder {
+  color: var(--field-line);
+}
+.mv-price .rr-options button {
+  min-height: 40px;
+  padding-inline: 3px;
+}
+.mv-price .rr-options button:nth-child(2) {
+  flex: 1.25;
+}
+.mv-result {
+  margin-block: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--text-caption);
+}
+.mv-result strong {
+  font-size: var(--text-copy);
+}

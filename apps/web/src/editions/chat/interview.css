@@ -1,0 +1,46 @@
+.chat-app .chat-recent {
+  margin: 20px 0 10px;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--accent);
+}
+.chat-app .edition-photo {
+  margin-top: 14px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.chat-app .edition-photo .meal-photo-row {
+  height: 90px;
+  background: var(--surface);
+}
+.chat-app .chat-reference {
+  width: 92%;
+  background: var(--surface);
+  display: flex;
+  text-align: left;
+  border-radius: 4px 16px 16px;
+  margin-bottom: 7px;
+  gap: 12px;
+  padding: 9px;
+  font-size: var(--text-caption);
+  color: var(--accent);
+}
+.chat-app .chat-reference img {
+  width: 60px;
+  height: 60px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.chat-app .chat-reference b {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-size: var(--text-copy);
+}
+.chat-app .chat-reference svg {
+  margin-left: auto;
+  flex: none;
+}
+.chat-app .chat-actions + .chat-mine {
+  margin-top: 18px;
+}

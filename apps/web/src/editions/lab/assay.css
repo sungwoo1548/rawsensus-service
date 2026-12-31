@@ -1,0 +1,73 @@
+.assay-progress {
+  display: flex;
+  gap: 3px;
+}
+.assay-progress button {
+  flex: 1;
+  white-space: nowrap;
+  border-top: 3px solid var(--line);
+  padding: 8px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.assay-progress button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.assay h3 {
+  font-size: 16px;
+  margin: 22px 0 10px;
+}
+.assay-choices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.assay-choices button {
+  border: 1px solid var(--field-line);
+  border-radius: 9px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 12px;
+}
+.assay-choices button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.assay-lead > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.assay-lead button {
+  justify-content: start;
+  gap: 11px;
+  min-height: 60px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.assay-lead span {
+  font: italic 15px var(--plus-font);
+  opacity: 0.8;
+}
+.assay label {
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 23px;
+  font-size: 14px;
+}
+.assay label input,
+.assay label textarea {
+  font-weight: 450;
+  font-size: 16px;
+  color: var(--ink);
+  margin: 7px 0;
+}
+.assay-submit {
+  margin-top: 18px;
+  display: flex;
+  gap: 8px;
+}
+.assay-submit .primary {
+  flex: 1;
+}

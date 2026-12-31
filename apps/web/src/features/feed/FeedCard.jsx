@@ -1,12 +1,20 @@
-import TastingSummary from "../meals/tasting/TastingSummary";
-import React from "react";
-import { Heart, MessageCircle, PenLine, MapPin } from "lucide-react";
+import React, { useState } from "react";
+import {
+  Heart,
+  MessageCircle,
+  PenLine,
+  ChevronDown,
+  NotebookText,
+  MapPin,
+} from "lucide-react";
 import Button from "../../ui/Button";
 import UserInitial from "../../ui/UserInitial";
-import Photo from "../../ui/Photo";
-import BookmarkButton from "../../ui/BookmarkButton";
-import { toggleBookmark } from "../guide/bookmarks";
 import ScoreSummary from "../meals/ScoreSummary";
+import TastingSummary, { tastingRows } from "../meals/tasting/TastingSummary";
+import StoryCover from "./StoryCover";
+import DishClues from "./DishClues";
+import { storyText } from "./discovery";
+import "./feed-card.css";
 
 export default function FeedCard({
   post,
@@ -15,51 +23,69 @@ export default function FeedCard({
   save,
   comments,
   compose,
-  toast,
+  bookmark,
   opened,
   show,
   priority,
+  index,
+  select,
 }) {
-  const { id, author, place, dish, time, note, scores } = post;
+  const { id, author, place, dish, time, scores } = post;
+  const note = storyText(post);
   const liked = !!data.hearts?.[id];
-  const saved = !!data.saved?.includes(id);
   const count = data.comments[id]?.length;
+  const [full, read] = useState(false);
+  const [details, expand] = useState(false);
+  const tasting = { ...post.tasting, signature: undefined };
+  const rated = scores.some(Boolean);
+  const canOpen = rated || tastingRows(tasting).some(Boolean);
+  const explore = (kind, word = "") => select({ origin: id, kind, word });
   return (
-    <article>
-      <div className="who">
-        <UserInitial name={author} />
-        <div className="byline">
-          <b>{author}</b>
-          {ownMeal && <small>내 글</small>}
+    <article className="post" id={"meal-post-" + id} tabIndex={-1}>
+      <StoryCover {...{ post, priority, bookmark, explore, index }} />
+      <div className="caption">
+        <div className="dish-line">
+          <h2>{dish}</h2>
           <span>
-            <MapPin size={13} />
+            <MapPin size={15} />
             {place}
           </span>
         </div>
-        {ownMeal && (
-          <Button className="edit-btn" onClick={() => compose(ownMeal)}>
-            <PenLine size={15} />
-            수정
-          </Button>
+        {note && (
+          <p className="tip">
+            {note.length > 155 && !full
+              ? note.slice(0, 155).trimEnd() + "…"
+              : note}
+            {note.length > 155 && (
+              <Button onClick={() => read(!full)} aria-expanded={full}>
+                {full ? "접기" : "더 읽기"}
+              </Button>
+            )}
+          </p>
         )}
-        <BookmarkButton
-          className="flag"
-          label={dish}
-          saved={saved}
-          size={22}
-          onToggle={() => {
-            if (toggleBookmark(data, save, id))
-              toast(saved ? "저장을 해제했어요." : "저장한 피드에 추가했어요.");
-          }}
-        />
-      </div>
-      <Photo priority={priority} key={post.img || id} meal={post} />
-      <div className="caption">
-        <h2>{dish}</h2>
-        <small>{new Date(time).toLocaleDateString("ko-KR")} 게시</small>
-        <TastingSummary value={post.tasting} />
-        {note && <p>{note}</p>}
-        {scores.some(Boolean) && <ScoreSummary scores={scores} />}
+        <DishClues {...{ post, index, explore }} />
+        <div className="who">
+          <UserInitial name={author} />
+          <div className="byline">
+            <b>{author}</b>
+            {ownMeal && (
+              <small>{post.localOnly ? "내 글 · 로컬" : "내 글"}</small>
+            )}
+            <time dateTime={new Date(time).toISOString()}>
+              {new Date(time).toLocaleDateString("ko-KR")}
+              {import.meta.env.DEV &&
+                post.localOnly &&
+                post.img &&
+                " · AI 예시 사진"}
+            </time>
+          </div>
+          {ownMeal && (
+            <Button className="edit-btn" onClick={() => compose(ownMeal)}>
+              <PenLine size={14} />
+              수정
+            </Button>
+          )}
+        </div>
         <div className="reactions">
           <Button
             aria-pressed={liked}
@@ -68,16 +94,33 @@ export default function FeedCard({
               save(({ hearts }) => ({ hearts: { ...hearts, [id]: !liked } }))
             }
           >
-            <Heart size={21} fill={liked ? "currentColor" : "none"} />
+            <Heart size={20} fill={liked ? "currentColor" : "none"} />
             좋아요
           </Button>
           <Button
             aria-expanded={opened}
             onClick={() => show(opened ? null : id)}
           >
-            <MessageCircle size={20} /> 댓글{count ? " " + count : ""}
+            <MessageCircle size={19} /> 댓글{count ? " " + count : ""}
           </Button>
+          {canOpen && (
+            <Button
+              aria-expanded={details}
+              className="show-tasting"
+              onClick={() => expand(!details)}
+            >
+              <NotebookText size={17} />
+              시식 노트
+              <ChevronDown size={15} />
+            </Button>
+          )}
         </div>
+        {canOpen && (
+          <div className="post-notes" hidden={!details}>
+            <TastingSummary value={tasting} />
+            {rated && <ScoreSummary scores={scores} showPending />}
+          </div>
+        )}
         {opened && (
           <>
             <small>댓글은 나만 볼 수 있어요.</small>

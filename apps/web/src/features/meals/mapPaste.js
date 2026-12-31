@@ -1,3 +1,4 @@
+import { mapPoint, validPoint } from "../../../shared/mapPoint";
 import { mapLink, placeName } from "../../../shared/mapLinks";
 import { mapImage } from "../../../shared/mapImage";
 
@@ -13,7 +14,8 @@ function addressLine(value = "") {
 export function parseShare(text) {
   const urls = text.match(/https?:\/\/[^\s<>"'\u200b]+/gi);
   if (urls?.length !== 1) return null;
-  const link = mapLink(urls[0].replace(/[.,，。)\]]+$/, ""));
+  const raw = urls[0].replace(/[.,，。)\]]+$/, "");
+  const link = mapLink(raw);
   if (!link) return null;
   const before = text.split(urls[0])[0].trim();
   const lines = before
@@ -33,19 +35,30 @@ export function parseShare(text) {
       : "";
   return {
     ...link,
+    point: mapPoint(raw),
     name: name || link.name,
     address: shared && street.test(address) ? address : link.address,
   };
 }
 
 function previous(meals, url) {
+  // A Google search without a place ID can match multiple branches.
+  if (
+    url.startsWith("https://www.google.com/maps/search/") &&
+    !url.includes("&query_place_id=")
+  )
+    return undefined;
   return meals.find(
     ({ mapInfo }) => mapInfo?.url === url || mapInfo?.sourceUrl === url,
   );
 }
 
-function fill(link, place, address, source = link.url) {
-  const mapInfo = { url: link.url, address: addressLine(address) };
+function fill(link, place, address, point, source = link.url) {
+  const mapInfo = {
+    url: link.url,
+    address: addressLine(address),
+    ...(validPoint(point) && { point }),
+  };
   return {
     place,
     mapInfo: source === link.url ? mapInfo : { ...mapInfo, sourceUrl: source },
@@ -76,11 +89,18 @@ export async function resolveShare(link, meals, signal) {
     if (known && !link.name)
       return {
         place: known.place,
-        mapInfo: known.mapInfo,
+        mapInfo: link.point
+          ? { ...known.mapInfo, point: link.point }
+          : known.mapInfo,
         mapImage: undefined,
       };
     return {
-      ...fill(link, link.name, link.address || known?.mapInfo.address),
+      ...fill(
+        link,
+        link.name,
+        link.address || known?.mapInfo.address,
+        link.point || known?.mapInfo.point,
+      ),
       mapImage: undefined,
     };
   }
@@ -94,6 +114,10 @@ export async function resolveShare(link, meals, signal) {
         link.address ||
         data.address ||
         resolved.address,
+      link.point ||
+        data.point ||
+        saved?.mapInfo.point ||
+        mapPoint(resolved.url),
       link.url,
     ),
     mapImage: image,

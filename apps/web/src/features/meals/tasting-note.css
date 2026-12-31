@@ -1,3 +1,26 @@
+.recent-dishes {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+.recent-dishes button {
+  flex: none;
+  max-width: 85%;
+  min-height: 44px;
+  padding: 4px 0;
+  color: var(--accent);
+  font-size: var(--text-caption);
+}
+.recent-dishes span {
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  border-radius: 99px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .last-visit {
   font-size: var(--text-caption);
   line-height: 1.6;
@@ -54,7 +77,7 @@
   letter-spacing: -0.05em;
 }
 .signature-line {
-  margin: 10px 0 14px;
+  margin: 10px 0 3px;
   background: var(--accent-soft);
   border-radius: var(--radius-control);
   color: var(--accent);
@@ -80,10 +103,34 @@
   color: color-mix(in srgb, var(--accent) 75%, var(--muted));
   font-weight: 400;
 }
-.tasting-note > label {
+.dining-tip {
+  margin-bottom: 14px;
+}
+.dining-tip > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+.dining-tip label {
   font-size: var(--text-control);
-  margin: 14px 0 7px;
+  margin: 0;
   font-weight: 600;
+}
+.dining-tip button {
+  padding: 0 0 0 8px;
+  min-height: 44px;
+  font-size: var(--text-caption);
+  gap: 4px;
+  color: var(--accent);
+}
+.dining-tip small {
+  display: block;
+  margin: 6px 0 0;
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
 }
 .tasting-note textarea {
   min-height: 66px;

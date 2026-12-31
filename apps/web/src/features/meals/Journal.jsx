@@ -9,7 +9,6 @@ import {
   Medal,
   MessageCircle,
   PenLine,
-  Plus,
   Search,
 } from "lucide-react";
 import Photo from "../../ui/Photo";
@@ -18,6 +17,7 @@ import { Visibility } from "./Publication";
 import { PlaceLink } from "./PlaceCard";
 export default function Journal({
   data,
+  places,
   level,
   points,
   practiceLink,
@@ -43,13 +43,15 @@ export default function Journal({
           입맛 찾기 <ChevronRight />
         </Button>
       </div>
+
+      <Button className="stats" onClick={() => openModal("rank")}>
+        <Medal size={20} />
+        {level} · {points} P <span>식사 {data.meals.length}회</span>
+        <ChevronRight size={16} />
+      </Button>
+      {places}
       <div className="journal">
         <section>
-          <Button className="stats" onClick={() => openModal("rank")}>
-            <Medal size={20} />
-            {level} · {points} P <span>식사 {data.meals.length}회</span>
-            <ChevronRight size={16} />
-          </Button>
           {practiceLink}
           {!data.meals.length ? (
             <article className="first">
@@ -61,7 +63,7 @@ export default function Journal({
                 사진과 맛 평가는 천천히 더해도 돼요.
               </p>
               <Button variant="primary" onClick={() => compose()}>
-                <Plus size={20} />첫 식사 기록하기
+                <PenLine size={18} />첫 식사 기록하기
               </Button>
             </article>
           ) : (

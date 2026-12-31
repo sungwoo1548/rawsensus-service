@@ -32,6 +32,7 @@ export async function callApi(
     const result = await response.json();
     if (path === "journal") {
       result.supportsMealMap = response.headers.get("X-Meal-Map") === "1";
+      result.supportsMealPoint = response.headers.get("X-Meal-Point") === "1";
       result.supportsMealTasting =
         response.headers.get("X-Meal-Tasting") === "1";
     }
@@ -55,7 +56,7 @@ async function localPhoto(user, key, legacy) {
   return original;
 }
 
-function dataUrl(blob) {
+export function dataUrl(blob) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(reader.error);
@@ -66,7 +67,7 @@ function dataUrl(blob) {
 
 export async function loadPhoto(user, meal, legacy) {
   const local = await localPhoto(user, meal.photoKey, legacy).catch(() => null);
-  if (local || !user) return local;
+  if (local || !user || meal.localOnly) return local;
   const path =
     "meals/" +
     encodeURIComponent(meal.id) +
@@ -83,6 +84,7 @@ export async function writeRecord(
   signal,
   supportsMealMap,
   supportsMealTasting = false,
+  supportsMealPoint = false,
 ) {
   const { key, data, version, previousPhoto } = entry;
   if (!key.startsWith("meal:")) {
@@ -108,7 +110,13 @@ export async function writeRecord(
   // explicit null when all tasting fields have been cleared.
   const meal = {
     ...data,
-    mapInfo: supportsMealMap ? data.mapInfo : undefined,
+    mapInfo:
+      supportsMealMap && data.mapInfo
+        ? {
+            ...data.mapInfo,
+            point: supportsMealPoint ? data.mapInfo.point : undefined,
+          }
+        : undefined,
     tasting: supportsMealTasting ? (data.tasting ?? null) : undefined,
   };
   body.append("payload", JSON.stringify({ data: meal, version }));

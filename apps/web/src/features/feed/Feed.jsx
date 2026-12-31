@@ -1,83 +1,119 @@
-import { tastingText } from "../../../shared/sensory";
-import React, { useState } from "react";
-import { Map as MapIcon, RefreshCw, Search, X } from "lucide-react";
+import { explorePosts, matches, collectionFor } from "./discovery";
+import FeedTools from "./FeedTools";
+import Sheet from "../../ui/Sheet";
+import BookmarkButton from "../../ui/BookmarkButton";
+import { toggleBookmark } from "../guide/bookmarks";
+import { layoutNumber } from "./views/layout";
+import DiscoverSheet from "./DiscoverSheet";
+import React, { useState, lazy, Suspense } from "react";
+
 import Button from "../../ui/Button";
+import FirstMeal from "./FirstMeal";
 import EmptyFeed from "./EmptyFeed";
 import FeedCard from "./FeedCard";
 import usePublicFeed from "./usePublicFeed";
 
+const Layouts =
+  import.meta.env.DEV && import.meta.env.MODE === "development"
+    ? lazy(() => import("./views/Layouts"))
+    : null;
 export default function Feed({
   data,
-  save,
+  activitySave,
   comments,
   compose,
-  openGuide,
   filters,
   setFilters,
   toast,
   login,
+  practiceLink,
+  hasDraft,
   view,
 }) {
   const [opened, show] = useState(null);
   const { posts, mine, error, loading, next, load } = usePublicFeed(data);
+  const [explore, select] = useState(null);
+  const index = explorePosts(posts);
+  const comparison = !!Layouts && !!data.localPosts?.length;
+  const [look, changeLook] = useState(() => layoutNumber() || 1);
+  const [detail, setDetail] = useState(null);
+  const detailPost = index.byId.get(detail);
+  const collection = collectionFor(index, explore);
   const { tab, query, search } = filters;
   const update = (patch) => setFilters({ ...filters, ...patch });
   const term = query.toLowerCase().trim();
+  const first = !data.meals.length && !tab && !search;
   const visible = posts.filter(
     (m) =>
       (tab === 0 ||
         (tab === 1 ? data.hearts?.[m.id] : data.saved?.includes(m.id))) &&
-      [m.place, m.dish, m.note, tastingText(m.tasting), m.author]
-        .join(" ")
-        .toLowerCase()
-        .includes(term),
+      matches(m, term),
   );
-  return (
-    <section className="feed" aria-label="공개 피드">
-      <div className="feed-tools">
-        {["전체", "좋아요", "저장"].map((x, i) => (
-          <Button
-            key={x}
-            aria-pressed={tab === i}
-            onClick={() => update({ tab: i })}
-          >
-            {x}
-          </Button>
-        ))}
-        <Button
-          className="feed-map"
-          onClick={() => openGuide(tab === 2 ? "map-saved" : "map")}
-        >
-          <MapIcon size={17} />
-          지도
-        </Button>
-        <Button
-          aria-label="피드 새로고침"
-          disabled={loading}
-          onClick={() => load()}
-        >
-          <RefreshCw size={18} />
-        </Button>
-        <Button
-          aria-label={search ? "검색 닫기" : "피드 검색"}
-          onClick={() => update({ search: !search, query: "" })}
-        >
-          {search ? <X size={21} /> : <Search size={21} />}
-        </Button>
-      </div>
-      {search && (
-        <div className="feed-query">
-          <input
-            type="search"
-            autoFocus
-            placeholder="식당, 메뉴, 작성자 검색"
-            aria-label="피드 검색어"
-            value={query}
-            onChange={(e) => update({ query: e.target.value })}
-          />
+  function jump(id) {
+    select(null);
+    if (detail) {
+      setDetail(id);
+      return;
+    }
+    if (!visible.some((post) => post.id === id))
+      update({ tab: 0, query: "", search: false });
+    requestAnimationFrame(() => {
+      const card = document.getElementById("meal-post-" + id);
+      card?.scrollIntoView({ block: "start" });
+      card?.focus({ preventScroll: true });
+    });
+  }
+  function setLook(n) {
+    const url = new URL(location.href);
+    url.searchParams.set("look", String(n));
+    history.replaceState(history.state, "", url);
+    update({ tab: 0, query: "", search: false });
+    setDetail(null);
+    select(null);
+    show(null);
+    changeLook(n);
+    window.scrollTo(0, 0);
+  }
+  function bookmark(post, size = 19) {
+    const saved = !!data.saved?.includes(post.id);
+    return (
+      <BookmarkButton
+        label={post.dish}
+        className="flag"
+        size={size}
+        saved={saved}
+        onToggle={() => {
+          if (toggleBookmark(data, activitySave(post.id), post.id))
+            toast(saved ? "저장을 해제했어요." : "내 식사에 저장했어요.");
+        }}
+      />
+    );
+  }
+  const renderPost = (post, position) => (
+    <FeedCard
+      key={post.id}
+      compose={(meal) => {
+        setDetail(null);
+        compose(meal);
+      }}
+      priority={position === 0}
+      {...{ index, select }}
+      ownMeal={mine.get(post.id)}
+      opened={opened === post.id}
+      save={activitySave(post.id)}
+      bookmark={bookmark(post, 22)}
+      {...{ post, data, comments, show }}
+    />
+  );
+  const timeline = (
+    <>
+      <FeedTools {...{ posts, update, tab, query, search, loading, load }} />
+      {first && !posts.length && (
+        <div className="zero-feed welcome">
+          <FirstMeal {...{ compose, practiceLink, data, view, hasDraft }} />
         </div>
       )}
-      {!loading && !error && !next && !visible.length && (
+      {!first && !loading && !error && !next && !visible.length && (
         <EmptyFeed
           tab={tab}
           query={term}
@@ -87,15 +123,36 @@ export default function Feed({
           journal={data.meals.length ? () => view("journal") : null}
         />
       )}
-      {visible.map((post, index) => (
-        <FeedCard
-          key={post.id}
-          priority={index === 0}
-          ownMeal={mine.get(post.id)}
-          opened={opened === post.id}
-          {...{ post, data, save, comments, compose, toast, show }}
-        />
-      ))}
+      {visible.map(renderPost)}
+      {first && posts.length > 0 && (
+        <FirstMeal {...{ compose, practiceLink, data, view, hasDraft }} />
+      )}
+    </>
+  );
+  return (
+    <section className="feed" aria-label="공개 피드">
+      {comparison && (
+        <Suspense fallback={timeline}>
+          <Layouts
+            look={look}
+            setLook={setLook}
+            posts={posts}
+            openPost={(post) => setDetail(post.id)}
+            bookmark={bookmark}
+          >
+            {timeline}
+          </Layouts>
+        </Suspense>
+      )}
+      {!comparison && timeline}
+      {detailPost && !collection && (
+        <Sheet title={detailPost.place} close={() => setDetail(null)}>
+          <div className="post-detail">{renderPost(detailPost, 0)}</div>
+        </Sheet>
+      )}
+      {collection && (
+        <DiscoverSheet {...{ collection, jump }} close={() => select(null)} />
+      )}
       {(loading || error || next) && (
         <div className="feed-status" role="status">
           {loading ? (

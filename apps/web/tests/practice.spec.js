@@ -123,7 +123,7 @@ test("practice from my journal stays independent of meals", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/classic");
   const tap = (name) => button(page, name).click();
   await expect(page.locator(".feed .practice-link")).toHaveCount(0);
   await tap("내 식사");
@@ -143,7 +143,7 @@ test("practice from my journal stays independent of meals", async ({
   await tap("평가 완료");
   await tap("완료");
   await expect(page.locator(".stats")).toContainText("식사 0회");
-  await tap("식사 기록");
+  await tap("글쓰기");
   await page.getByPlaceholder("식당 이름").fill("예시식당");
   await page.getByPlaceholder("먹은 메뉴").fill("순두부");
   await tap("기록 저장");

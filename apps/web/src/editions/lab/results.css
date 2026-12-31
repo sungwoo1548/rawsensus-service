@@ -1,0 +1,97 @@
+.lab-switch {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0;
+}
+.lab-switch button {
+  flex: 1;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  border-radius: 10px;
+  height: 40px;
+}
+.lab-switch [aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.specimen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border-bottom: 1px solid var(--field-line);
+}
+.specimen button:first-child {
+  padding: 17px 0;
+  text-align: left;
+  display: grid;
+  justify-items: start;
+  font-size: 14px;
+}
+.specimen span {
+  color: var(--accent);
+  font-weight: 530;
+}
+.specimen b {
+  font-size: 18px;
+}
+.specimen small {
+  margin: 0;
+  line-height: 1.5;
+}
+.specimen .flag {
+  height: 44px;
+  flex: none;
+  color: var(--accent);
+}
+.lab-results p {
+  font-size: 14px;
+  margin-top: -10px;
+}
+.lab-test {
+  margin-top: 20px;
+  color: var(--accent);
+  padding: 12px 0;
+  font-size: 15px;
+}
+.lab-meter,
+.lab-hit {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 520;
+  text-align: left;
+}
+.lab-meter span:first-child {
+  width: 28%;
+  overflow-wrap: anywhere;
+}
+.lab-meter span:nth-child(2) {
+  flex: 1;
+  height: 11px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.lab-meter i {
+  background: var(--muted);
+  display: block;
+  height: 100%;
+}
+.lab-meter[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 750;
+}
+.lab-meter[aria-pressed="true"] i {
+  background: var(--accent);
+}
+.lab-meter b {
+  font-size: 12px;
+  margin-left: 5px;
+}
+.lab-hit {
+  border-top: 1px solid var(--line);
+}

@@ -7,11 +7,14 @@
   height: clamp(
     250px,
     calc(
-      100dvh - 337px - env(safe-area-inset-bottom, 0px) -
+      100dvh - 417px - env(safe-area-inset-bottom, 0px) -
         env(safe-area-inset-top, 0px)
     ),
     600px
   );
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
   isolation: isolate;
   position: relative;
 }
@@ -21,11 +24,16 @@
   font: inherit;
 }
 .wse-chart .wse-pin {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
   outline-offset: 0;
 }
 .wse-pin span {
+  max-width: 132px;
+  overflow: visible;
+  flex: none;
   background: #fffdf9;
   box-shadow:
     0 2px 5px #3b190527,
@@ -48,8 +56,13 @@
   background: inherit;
   transform: translateX(-50%) rotate(45deg);
 }
-.wse-pin.below span:after {
-  top: -4px;
+.wse-pin span b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inline-places .wse-chart {
+  height: clamp(245px, 38dvh, 380px);
 }
 .wse-pin[aria-pressed="true"] span {
   background: var(--pin);

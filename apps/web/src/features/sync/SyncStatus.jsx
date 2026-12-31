@@ -16,7 +16,7 @@ const messages = {
   422: "이 기기에 원본 사진이 없어요. 식사 기록에서 사진을 바꾸거나 빼 주세요.",
 };
 
-export function SyncStatus({ sync, retry, compact = false }) {
+export function SyncStatus({ sync, retry, compact = false, guide = false }) {
   if (sync.state === "guest") return null;
   if (sync.state === "error" || sync.state === "conflict") {
     if (compact) return null;
@@ -59,7 +59,9 @@ export function SyncStatus({ sync, retry, compact = false }) {
         ? "동기화 중…"
         : sync.localTasting
           ? "일부 시식 정보는 이 기기에만 저장됐어요"
-          : "서버와 동기화됨"}
+          : guide
+            ? "서버에 저장됨"
+            : "서버와 동기화됨"}
       {!compact && done && (
         <Button aria-label="서버 기록 새로고침" onClick={() => retry()}>
           <RefreshCw size={16} />
@@ -74,6 +76,8 @@ function Conflict({ conflict, retry }) {
   const [kind, target] = key.split(":");
   const product = exercises.find((x) => x.id === target)?.name;
   const subject = {
+    entry: "같은 시식 기록을",
+    rating: "같은 메뉴 평가를",
     meal: "같은 식사를",
     taste: "입맛을",
     heart: "좋아요를",
@@ -133,6 +137,20 @@ function TastingChanges({ entry, other }) {
 }
 
 function summary(entry) {
+  if (!entry) return "삭제된 기록";
+  if (entry.name || entry.sense != null)
+    return (
+      [
+        entry.name,
+        entry.tip || entry.note,
+        entry.paidPrice != null ? "낸 가격 " + entry.paidPrice + "원" : "",
+        entry.fairPrice != null
+          ? "다시 사 먹을 가격 " + entry.fairPrice + "원"
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" · ") || "간단 평가"
+    );
   if (typeof entry.active === "boolean") return entry.active ? "표시" : "해제";
   if (entry.text) return entry.text;
   if (entry.draft === null) return "초안 없음";

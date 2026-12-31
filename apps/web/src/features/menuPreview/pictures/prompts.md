@@ -1,0 +1,27 @@
+# 강남역 메뉴 이미지
+
+기본 제공 이미지 생성 도구로 만든 예시 사진이다. 실제 매장 사진이 아니다. 개발용 메뉴 미리보기와 별도 가이드 체험에서만 쓴다.
+
+## jeongdon.webp
+
+Create ONE landscape 3:2 high-end Korean dining magazine food photograph, full bleed, no borders, no collage. Realistic lived-in Seoul restaurant table, fine natural texture, restrained highlights, directional soft window light, true food colors, appetizing. Focus on the food centered within a safe 4:3 crop, believable portions and natural variation. No people, hands, signs, text, watermark, logos, placemats with writing, branding, or graphic elements. Thick Japanese style Korean special pork loin tonkatsu, cut neatly into six thick slices. Juicy ivory cooked pork with a thin fat cap and a thick irregular golden honey-colored panko crust. Two slices turned with the moist interior facing the camera. Served on a stainless steel wire rack over a large dark slate plate with a loose tall tuft of finely shredded raw cabbage and a small lemon wedge at the back right. A small dish of tonkatsu sauce blurred in the background, warm oak table. Low 35 degree close up. Rich, crisp golden detail.
+
+## tamtam.webp
+
+Create ONE landscape 3:2 high-end Korean dining magazine food photograph, full bleed, no borders, no collage. Realistic lived-in Seoul restaurant table, fine natural texture, restrained highlights, directional soft window light, true food colors, appetizing. Focus on the food centered within a safe 4:3 crop, believable portions and natural variation. No people, hands, signs, text, watermark, logos, placemats with writing, branding, or graphic elements. Seoul-style Vietnamese spicy beef gopchang pho (매운 소곱창 쌀국수). Deep dark stoneware bowl filled with shimmering scarlet-red chili beef broth and rice noodles, generously topped with small caramelized golden brown pieces of pan-seared Korean beef small intestine sliced into bite-sized cylinders, fine fresh green scallion rounds, a few bean sprouts and thin slivers of onion. Food is lush and steaming, garnishes very fresh. Dark rustic walnut table with a small out-of-focus lime plate far behind. Nearly overhead 62-degree angle, punchy green and red.
+
+## gyoja.webp
+
+Create ONE landscape 3:2 high-end Korean dining magazine food photograph, full bleed, no borders, no collage. Realistic lived-in Seoul restaurant table, fine natural texture, restrained highlights, directional soft window light, true food colors, appetizing. Focus on the food centered within a safe 4:3 crop, believable portions and natural variation. No people, hands, signs, text, watermark, logos, placemats with writing, branding, or graphic elements. Korean kalguksu-shop steamed gyoja mandu (교자만두). Ten handmade Korean round dumplings with translucent tender off-white skins and beautiful tightly pinched pleated tops, tiny glimpses of green chive pork filling. Arrange in an inviting orderly circle with two in the middle in a round Korean stainless steel restaurant steamer tray, subtle steam, small white saucer of dark soy vinegar at the lower left and a side dish of red napa kimchi blurred behind. Bright window light, pale ash wood tabletop. View from a moderate overhead 48-degree angle. No fried bottoms, no sauce poured over.
+
+## brisket.webp
+
+One square, full-bleed close-up food photograph in a Seoul neighborhood restaurant, natural lived-in Korean dining magazine photography. Large delicious food fills the frame edge to edge, believable portion, soft side light from a window. Crisp natural detail, realistic texture and appetizing true colors. No people, no hands, no text, no logos, no graphics, no watermark. Seoul style Vietnamese brisket pho, 양지 쌀국수. Matte dark blue stoneware bowl of luminous clear golden beef broth with thin, fully cooked tender beef brisket slices with warm brown edges, supple flat white rice noodles, fine white onion, green onions and bean sprouts. Small out-of-focus lime wedge in the background. Walnut table. Several scallion rings in the foreground. 55 degree angle.
+
+## fillet.webp
+
+One square, full-bleed close-up food photograph in a Seoul neighborhood restaurant, natural lived-in Korean dining magazine photography. Large delicious food fills the frame edge to edge, believable portion, soft side light from a window. Crisp natural detail, realistic texture and appetizing true colors. No people, no hands, no text, no logos, no graphics, no watermark. Korean premium tenderloin tonkatsu, 안심 돈카츠. Five plump almost round thick tenderloin medallions with golden crisp panko crust, ivory cooked interior facing viewer, no fat cap, served cut open on a small stainless steel wire rack on a charcoal ceramic plate. Behind them finely shredded raw cabbage and lemon. Low 35 degree angle. Warm oak table.
+
+## kalguksu.webp
+
+One square, full-bleed close-up food photograph in a Seoul neighborhood restaurant, natural lived-in Korean dining magazine photography. Large delicious food fills the frame edge to edge, believable portion, soft side light from a window. Crisp natural detail, realistic texture and appetizing true colors. No people, no hands, no text, no logos, no graphics, no watermark. Korean chicken broth knife-cut noodle soup kalguksu, 서울식 칼국수. Steaming wide stainless steel bowl filled with light amber cloudy chicken broth, soft creamy wheat knife cut noodles and a generous central topping of browned crumbled minced pork, fresh julienned zucchini and finely chopped scallions, three small delicate folded dumplings. Out of focus side dish of red napa kimchi behind. Pale ash wood table. 55 degree angle.

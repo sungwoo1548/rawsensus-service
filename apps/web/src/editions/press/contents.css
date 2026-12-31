@@ -1,0 +1,59 @@
+.contents h1 {
+  margin: 12px 0 22px;
+  font-size: 32px;
+}
+.press-switch,
+.contents .words {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.press-switch button,
+.contents .words button {
+  font: 500 13px var(--sans);
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 9px 13px;
+  border-radius: 4px;
+}
+.contents [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.contents section {
+  margin: 26px 0;
+  border-top: 3px double;
+}
+.contents h2 {
+  font-size: 20px;
+}
+.press-entry {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  grid-template-columns: 34px minmax(0, 1fr) 64px;
+  gap: 9px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.press-entry span:first-child {
+  color: var(--accent);
+  font-size: 14px;
+}
+.press-entry img {
+  width: 64px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.press-entry b {
+  font-weight: 800;
+  line-height: 1.45;
+}
+.press-entry small {
+  font: 450 12px var(--sans);
+}
+.contents > button {
+  color: var(--accent);
+  padding: 15px 0;
+}

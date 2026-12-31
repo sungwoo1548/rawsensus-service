@@ -1,0 +1,120 @@
+.gd-hero {
+  touch-action: pan-y pinch-zoom;
+  position: relative;
+  isolation: isolate;
+  min-height: 188px;
+  margin: 0;
+  padding: 60px 9px 0 15px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  color: #fffdfa;
+  background: var(--accent);
+}
+.gd-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+}
+.gd-placeholder .brand-mark {
+  width: 44%;
+}
+.gd-hero > .gd-placeholder {
+  background: radial-gradient(ellipse at top right, var(--accent), #1c3228);
+}
+.gd-hero .brand-mark {
+  width: 72px;
+  margin-right: 15px;
+  justify-self: end;
+  background: var(--on-accent);
+  opacity: 0.32;
+}
+.gd-hero img,
+.gd-hero > .gd-placeholder,
+.gd-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.gd-hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #120b0738,
+    transparent 28%,
+    #110d0977 62%,
+    #110f0bf5
+  );
+}
+.gd-tag {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  max-width: calc(100% - 76px);
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 30px;
+  background: #141b17c7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gd-bookmark {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #11251fc4;
+}
+.gd-bookmark[aria-pressed="true"] {
+  background: var(--accent);
+}
+.gd-hero button {
+  color: #fff;
+}
+.gd-hero figcaption {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  padding-bottom: 15px;
+  font-size: var(--text-caption);
+  font-weight: 550;
+  text-shadow: 0 1px 4px #08070394;
+}
+.gd-page .gd-hero h2 {
+  font-size: clamp(18px, 5.7vw, 25px);
+}
+.gd-flip {
+  display: flex;
+  align-items: center;
+  flex: none;
+  font-size: 12px;
+  font-weight: 560;
+  margin-bottom: 10px;
+}
+.gd-flip button {
+  width: 32px;
+  min-height: 40px;
+  padding: 0;
+  outline-offset: -2px;
+}
+@media (max-width: 365px) {
+  .gd-hero {
+    padding-inline: 11px 5px;
+  }
+  .gd-page .gd-hero h2 {
+    font-size: 18px;
+  }
+  .gd-flip button {
+    width: 28px;
+  }
+}

@@ -16,8 +16,8 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/feed", (route) =>
     route.fulfill({ json: { posts: [], next: null } }),
   );
-  await page.goto("/");
-  await button(page, "식사 기록").click();
+  await page.goto("/classic");
+  await button(page, "글쓰기").click();
   await expect(page.locator(".note-title")).toContainText("No. 001");
   await expect(button(page, "미리보기")).toBeDisabled();
   await page.getByLabel("식당 이름").fill("서촌 주방");
@@ -70,6 +70,35 @@ test("a signature and specific observations coexist with free text and preview p
   ]);
 });
 
+test("returning diners can pick a past dish and compare the matching visit without importing notes", async ({
+  page,
+}) => {
+  await page.getByLabel("추가 메모").fill("처음 먹은 갈비");
+  await button(page, "기록 저장").click();
+  const visit = async () => {
+    await button(page, "글쓰기").click();
+    await page.getByLabel("식당 이름").fill("서촌 주방");
+  };
+  await visit();
+  await page.getByLabel("먹은 메뉴").fill("쌀국수");
+  await page.getByLabel("추가 메모").fill("지난번 국수");
+  await button(page, "기록 저장").click();
+  await visit();
+  const previous = page.getByRole("group", { name: "이 식당의 최근 메뉴" });
+  await expect(previous.getByRole("button")).toHaveCount(2);
+  await page.getByRole("button", { name: /지난 방문과 비교하기/ }).click();
+  await expect(page.locator(".last-visit")).toContainText("지난번 국수");
+  await button(previous, "숯불 갈비").click();
+  await expect(page.getByLabel("먹은 메뉴")).toHaveValue("숯불 갈비");
+  await expect(page.getByLabel("추가 메모")).toHaveValue("");
+  await page.getByRole("button", { name: /같은 메뉴와 비교하기/ }).click();
+  await expect(page.locator(".last-visit")).toContainText("처음 먹은 갈비");
+  await page.getByLabel("먹은 메뉴").fill("숯불갈비");
+  await expect(page.locator(".last-visit")).toContainText("처음 먹은 갈비");
+  await page.getByLabel("식당 이름").fill("다른 지점");
+  await expect(page.locator(".last-visit")).toHaveCount(0);
+});
+
 test("previous visit can be consulted without copying the private note or scores", async ({
   page,
 }) => {
@@ -80,7 +109,7 @@ test("previous visit can be consulted without copying the private note or scores
   await page.locator(".meal-rubric summary").click();
   await button(page, "재료4").click();
   await button(page, "기록 저장").click();
-  await button(page, "식사 기록").click();
+  await button(page, "글쓰기").click();
   await expect(page.locator(".note-title")).toContainText("No. 002");
   const place = page.getByLabel("식당 이름");
   await place.fill("서촌 주방");

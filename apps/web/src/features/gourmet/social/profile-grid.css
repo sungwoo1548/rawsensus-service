@@ -1,0 +1,113 @@
+.gp-album {
+  margin: 0 calc(-1 * var(--gutter));
+}
+.gp-stats,
+.gp-filters,
+.gp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gp-stats {
+  grid-template-columns: auto repeat(3, 1fr);
+  padding: 3px var(--gutter) 18px;
+  align-items: center;
+}
+.gp-stats .brand-mark {
+  width: clamp(64px, 18vw, 78px);
+  padding: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-right: 10px;
+}
+.gp-stats > button {
+  min-height: 44px;
+  display: grid;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0;
+  gap: 1px;
+}
+.gp-stats b {
+  font-size: 19px;
+}
+.gp-filters {
+  border-block: 1px solid var(--line);
+}
+.gp-filters button {
+  padding: 0;
+  min-height: 45px;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.gp-filters [aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px currentColor;
+}
+.gp-grid {
+  gap: 2px;
+}
+.gp-grid button {
+  position: relative;
+  padding: 0;
+  aspect-ratio: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+.gp-grid :is(img, .gd-placeholder) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gp-grid button > span:last-child {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: linear-gradient(transparent, #000a);
+  padding: 22px 7px 7px;
+  color: white;
+  font-size: 12px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gp-album .gs-muted {
+  padding: 24px var(--gutter);
+  text-align: center;
+}
+.gp-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0 var(--gutter) 15px;
+}
+.gp-shortcuts button {
+  font-size: 14px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  padding: 10px;
+}
+.gp-visits {
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.gp-visits .gs-thumb {
+  width: 56px;
+  height: 56px;
+}
+.gp-visits .gs-dish {
+  padding-block: 10px;
+}
+.gp-visits .gs-dish small {
+  margin: 0;
+}
+.gp-visits .gp-place .gs-row {
+  margin-left: 36px;
+}
+.gp-visits .rs-option svg {
+  flex: none;
+}

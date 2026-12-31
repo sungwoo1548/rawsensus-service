@@ -4,7 +4,7 @@ import { practiceStats } from "../practice/practiceCatalog";
 import { syncController } from "../sync/controller";
 import { applyPatch, same } from "../sync/records";
 
-export function useJournal(user, toast) {
+export function useJournal(user, toast, preview = null) {
   const key = journalKey(user);
   const [data, setData] = useState(() => readJournal(key));
   const [sync, report] = useState({ state: user ? "saving" : "guest" });
@@ -71,6 +71,7 @@ export function useJournal(user, toast) {
     return true;
   }
   function saveMeal(meal, base) {
+    if (base?.localOnly) return preview?.edit(meal) ?? false;
     // Read after photo processing to preserve meals added in the meantime.
     const { meals } = readJournal(key);
     const previous = meals.find((m) => m.id === meal.id);
@@ -93,10 +94,12 @@ export function useJournal(user, toast) {
   }
   const retry = (choice = undefined) => queue.current?.request(true, choice);
   const training = practiceStats(data);
-  const points = data.meals.length * 10 + training.points;
+  const displayed = preview ? preview.merge(data) : data;
+  const points = displayed.meals.length * 10 + training.points;
   const level = points >= 50 ? "미식 기록가" : "새싹 미식가";
   return {
-    data,
+    data: displayed,
+    activitySave: (id) => (preview?.owns(id) ? preview.save : save),
     save,
     saveMeal,
     imported,

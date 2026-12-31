@@ -1,0 +1,128 @@
+.gs-screen {
+  padding: 16px var(--gutter) 12px;
+  font-size: var(--text-control);
+  line-height: 1.52;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.gs-screen :is(h2, h3, p, small) {
+  margin: 0;
+}
+.gs-screen h2 {
+  font: 700 var(--text-title)/1.4 var(--serif);
+  letter-spacing: -0.045em;
+}
+.gs-screen h3 {
+  font-size: var(--text-body);
+  font-weight: 740;
+}
+.gs-screen p {
+  color: var(--ink);
+  line-height: 1.55;
+}
+.gs-screen :is(.gs-muted, small) {
+  color: var(--muted);
+  font-size: var(--text-caption);
+  font-weight: 450;
+}
+.gs-screen svg {
+  flex: none;
+}
+.gs-line,
+.gs-row,
+.gs-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gs-line > :last-child:not(:first-child) {
+  margin-left: auto;
+}
+.gs-link {
+  font-size: var(--text-caption);
+  color: var(--accent);
+  padding: 8px 0;
+  min-height: 40px;
+  flex: none;
+  gap: 4px;
+}
+.gs-actions {
+  align-items: stretch;
+}
+.gs-actions > button,
+.gs-soft {
+  flex: 1;
+  min-height: 46px;
+  padding: 10px 8px;
+  border-radius: var(--radius-inner);
+  font-size: var(--text-control);
+}
+.gs-soft {
+  width: 100%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.gs-row + .gs-row {
+  border-top: 1px solid var(--line);
+}
+.gs-dish {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 0;
+  gap: 12px;
+  text-align: left;
+}
+.gs-thumb {
+  overflow: hidden;
+  display: block;
+  flex: none;
+  width: 83px;
+  height: 91px;
+  border-radius: var(--radius-control);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.gs-thumb > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gs-dish > span:not(.gs-thumb) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.gs-dish small {
+  font-size: 12px;
+}
+.gs-dish b {
+  font-size: var(--text-body);
+  font-weight: 720;
+  line-height: 1.32;
+}
+.gs-dish em {
+  color: var(--accent);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gs-screen .taste-options.scale [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+@media (max-width: 365px) {
+  .gs-thumb {
+    width: 63px;
+    height: 77px;
+  }
+  .gs-dish {
+    gap: 8px;
+  }
+  .gs-dish b {
+    font-size: var(--text-copy);
+  }
+}

@@ -29,6 +29,10 @@
   --radius-control: 12px;
   --radius-sheet: 26px;
   --app: 430px;
+  --guide-width: 440px;
+  --guide-height: 910px;
+  --guide-header: 54px;
+  --guide-tabs: 54px;
   --bar: calc(68px + env(safe-area-inset-bottom, 0px));
   --gutter: 4.6%;
   --inset: 5%;

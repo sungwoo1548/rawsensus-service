@@ -1,34 +1,7 @@
-.publication {
-  background: var(--accent-soft);
-  border-radius: var(--radius-control);
-  padding: 0 14px;
-  margin: 10px 0 6px;
-}
-.publication .repeat {
-  border: 0;
-  height: 48px;
-  cursor: pointer;
-}
-.publication p {
-  color: var(--muted);
-  font-size: var(--text-caption);
-  margin: 10px 0;
-}
 .meal-visibility {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-.public-author {
-  font-size: var(--text-caption);
-  margin: 0;
-  padding-bottom: 8px;
-}
-.public-author input {
-  font-size: var(--text-body);
-  background: var(--surface);
-}
-.meal-visibility {
   font-size: var(--text-caption);
   color: var(--accent);
   margin-top: 3px;

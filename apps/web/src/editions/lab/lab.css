@@ -1,0 +1,119 @@
+.lab-app {
+  --rail: 56px;
+  background: var(--canvas);
+  min-height: 100dvh;
+}
+.lab-header {
+  display: flex;
+  align-items: center;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px 16px;
+  min-height: 66px;
+  border-bottom: 1px solid var(--field-line);
+  color: var(--accent);
+}
+.lab-header button:first-child {
+  width: clamp(118px, 37vw, 150px);
+  padding: 0;
+}
+.lab-header > span {
+  border-left: 1px solid var(--field-line);
+  padding-left: 9px;
+  margin: 0 auto 0 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.lab-frame {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: calc(100dvh - 66px);
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--rail),
+    transparent var(--rail)
+  );
+}
+.lab-rail {
+  position: sticky;
+  top: 0;
+  height: fit-content;
+  display: grid;
+  padding: 12px 6px;
+  gap: 8px;
+}
+.lab-rail button {
+  font-size: 13px;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 10px;
+  height: 65px;
+  color: var(--canvas);
+  font-weight: 480;
+}
+.lab-rail button[aria-current] {
+  background: var(--canvas);
+  color: var(--accent);
+  font-weight: 750;
+}
+.lab-app .palate {
+  background: radial-gradient(var(--line) 0.85px, transparent 1px) 0 0/15px 15px;
+  padding-top: 32px;
+}
+.lab-app .palate h2,
+.lab-page h1 {
+  font: 750 25px/1.4 var(--sans);
+  letter-spacing: -0.06em;
+}
+.lab-app .palate-wheel {
+  margin: 24px auto;
+}
+.lab-app .palate-result {
+  background: var(--canvas);
+  padding: 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 14px;
+  box-shadow: 0 3px var(--line);
+}
+.lab-app .palate-name {
+  font: 750 18px var(--sans);
+  padding: 5px 0;
+}
+.lab-app .palate-result .flag {
+  top: 10px;
+  right: 10px;
+}
+.lab-app .palate-by {
+  flex-wrap: wrap;
+}
+.lab-app .palate-by span {
+  font-size: 11px;
+}
+.lab-app .palate-by button {
+  padding: 0;
+  font-size: 13px;
+}
+.lab-page .palate-word {
+  font-size: 13px;
+  width: 27%;
+}
+.lab-kicker {
+  color: var(--accent);
+  font: 600 12px var(--sans);
+}
+.lab-page h1 {
+  margin: 6px 0 19px;
+}
+.lab-results,
+.assay {
+  padding: 28px 5% 38px;
+}
+@media (max-width: 355px) {
+  .lab-app {
+    --rail: 48px;
+  }
+  .lab-page .palate-word {
+    font-size: 12px;
+  }
+  .lab-app .palate {
+    padding-inline: 4%;
+  }
+}

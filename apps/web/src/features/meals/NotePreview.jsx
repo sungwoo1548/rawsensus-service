@@ -6,7 +6,13 @@ import ScoreSummary from "./ScoreSummary";
 import PlaceCard from "./PlaceCard";
 import "./note-preview.css";
 
-export default function NotePreview({ form, image, mapImage, publish }) {
+export default function NotePreview({
+  form,
+  image,
+  mapImage,
+  publish,
+  sampleLabel = "",
+}) {
   const { user } = useAccount();
   const author = publish
     ? form.nickname.trim() || "익명"
@@ -20,7 +26,7 @@ export default function NotePreview({ form, image, mapImage, publish }) {
       <article className="note-proof">
         <div className="proof-head">
           <BrandLogo />
-          <span>{publish ? "피드 공개" : "나만 보기"}</span>
+          <span>{sampleLabel || (publish ? "피드 공개" : "나만 보기")}</span>
         </div>
         {image && <img className="food" src={image} alt={form.dish.trim()} />}
         <h3>{form.dish.trim()}</h3>
@@ -36,7 +42,7 @@ export default function NotePreview({ form, image, mapImage, publish }) {
         )}
         <div className="proof-signature">
           <span>평가자</span>
-          <b>{author}</b>
+          <b>{sampleLabel ? "나" : author}</b>
         </div>
       </article>
     </div>

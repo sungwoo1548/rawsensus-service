@@ -79,3 +79,84 @@
     gap: 6px;
   }
 }
+.sense-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sense-bar:has(.sense-next) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+}
+.sense-content :is(button, input) {
+  scroll-margin-top: 54px;
+}
+.sense-bar .sense-heading {
+  min-width: 0;
+}
+.sense-bar .sense-heading[aria-expanded="true"] {
+  width: auto;
+  white-space: normal;
+  text-align: left;
+  word-break: keep-all;
+}
+.sense-next {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: var(--text-caption);
+  gap: 4px;
+  padding: 0 10px;
+  min-height: 44px;
+  position: relative;
+  isolation: isolate;
+}
+.sense-next::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  z-index: -1;
+}
+@media (max-width: 350px) {
+  .sense-bar .sense-heading[aria-expanded="true"] {
+    font-size: var(--text-copy);
+  }
+  .sense-next {
+    padding-inline: 7px;
+    gap: 2px;
+  }
+}
+@media (max-height: 680px) {
+  .sense-heading {
+    min-height: 44px;
+  }
+}
+.ingredient-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.ingredient-hints .taste-label {
+  width: 100%;
+  margin-bottom: 0;
+}
+.ingredient-hints button {
+  min-height: 42px;
+  color: var(--accent);
+  font-size: var(--text-caption);
+  padding: 5px;
+}
+.ingredient-hints button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ingredient-hints + input:not([type="checkbox"]) {
+  margin-top: 0;
+}

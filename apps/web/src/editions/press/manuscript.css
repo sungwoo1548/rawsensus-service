@@ -1,0 +1,58 @@
+.manuscript .press-headline {
+  font: 800 27px/1.4 var(--serif);
+  padding: 5px 0 0;
+  letter-spacing: -0.06em;
+  word-break: keep-all;
+}
+.manuscript textarea,
+.manuscript .press-address input {
+  width: 100%;
+  resize: none;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: var(--ink);
+}
+.manuscript label {
+  color: var(--accent);
+  font: 600 14px var(--sans);
+}
+.manuscript .press-address {
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.manuscript .press-address input {
+  font: 600 17px var(--serif);
+  margin-top: 7px;
+}
+.manuscript .edition-photo {
+  margin: 18px 0;
+}
+.manuscript .meal-photo-row {
+  height: clamp(88px, 15svh, 155px);
+  border-radius: 2px;
+}
+.manuscript label textarea {
+  margin-top: 12px;
+  font: 600 16px/32px var(--serif);
+  background: repeating-linear-gradient(
+    transparent 0 31px,
+    var(--line) 31px 32px
+  );
+}
+.press-submit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 13px var(--sans);
+  color: var(--muted);
+  padding: 8px 0;
+}
+.press-submit button {
+  padding: 13px 20px;
+}

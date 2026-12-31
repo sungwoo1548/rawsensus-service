@@ -1,0 +1,74 @@
+.dish-clues {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--text-caption);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.dish-clues > span {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  gap: 5px;
+  flex: none;
+  font-weight: 650;
+}
+.dish-clues > span svg {
+  align-self: center;
+  transform: translateY(2px);
+}
+.dish-clues div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  color: var(--ink);
+}
+.dish-clues div > span,
+.dish-clues button {
+  position: relative;
+}
+.dish-clues div > * + *::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.dish-clues button {
+  padding: 0;
+  gap: 1px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 34px;
+}
+.other-take {
+  text-align: left;
+  align-items: flex-start;
+  flex-direction: column;
+  border-left: 2px solid var(--accent);
+  width: 100%;
+  padding: 6px 0 6px 12px;
+  gap: 5px;
+  margin: 16px 0 0;
+}
+.other-take span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-caption);
+  color: var(--accent);
+}
+.other-take b {
+  font-size: var(--text-control);
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

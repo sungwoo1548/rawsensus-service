@@ -1,76 +1,92 @@
 import Button from "../../ui/Button";
 import React, { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import Basemap, { centres } from "./Basemap";
-import BookmarkButton from "../../ui/BookmarkButton";
+import { ChevronLeft, ChevronRight, MapPin, MapPinPlus } from "lucide-react";
+import Basemap from "./Basemap";
+import { MyPlace } from "./MyPlace";
+import usePlacePins from "./usePlacePins";
+import PinEditor from "./PinEditor";
 import "./map.css";
 import "./map-card.css";
-export default function PlaceMap({
-  initialSelection = null,
-  places,
-  onOpen,
-  onSave,
-  savedIds = [],
-}) {
-  const [selected, pick] = useState(initialSelection);
-  const mapped = places.filter((p) => Object.hasOwn(centres, p.area));
-  if (!mapped.length)
-    return (
-      <div className="wse-empty-map">
-        표시할 식당이 없어요.
-        <br />
-        전체 식당에서 책갈피를 눌러보세요.
-      </div>
-    );
-  const i = Math.max(
-      0,
-      mapped.findIndex((x) => x.id === selected),
-    ),
-    current = mapped[i];
+
+export default function PlaceMap({ initial, locations, actions, standalone }) {
+  const { places, assign } = usePlacePins(locations);
+  const [selection, pick] = useState(initial);
+  const [edit, setEdit] = useState(() =>
+    places.some((p) => p.key === initial && !p.point) ? initial : null,
+  );
+  const mapped = places.filter((p) => p.point);
+  const missing = places.filter((p) => !p.point);
+  const index = Math.max(
+    0,
+    mapped.findIndex((place) => place.key === selection),
+  );
+  const current = mapped[index];
+  const chosen = places.find((p) => p.key === edit);
   const change = (offset) =>
-    pick(mapped[(i + offset + mapped.length) % mapped.length].id);
-  const saved = savedIds.includes(current.id);
+    pick(mapped[(index + offset + mapped.length) % mapped.length].key);
+  const select = (key) => {
+    pick(key);
+    setEdit(null);
+  };
+  if (chosen)
+    return (
+      <PinEditor
+        place={chosen}
+        nearby={mapped}
+        assign={assign}
+        close={() => select(chosen.key)}
+      />
+    );
   return (
-    <section className="wse-places" aria-label="식당 위치">
-      <Basemap places={mapped} active={current.id} pick={pick} />
-      <div className="wse-strip">
-        <span>가상 식당 · 동네 기준 예시 위치</span>
-        {mapped.length > 1 && (
-          <>
-            <Button aria-label="이전 식당" onClick={() => change(-1)}>
-              <ChevronLeft size={18} />
+    <section
+      className={"wse-places" + (standalone ? "" : " inline-places")}
+      aria-label="식당 위치"
+    >
+      {current && (
+        <>
+          <Basemap places={mapped} active={current.key} pick={pick} />
+          <div className="wse-strip">
+            <span>
+              <MapPin size={15} /> 지도에 표시된 식당 {mapped.length}곳
+            </span>
+            {mapped.length > 1 && (
+              <>
+                <Button aria-label="이전 식당" onClick={() => change(-1)}>
+                  <ChevronLeft size={18} />
+                </Button>
+                <b>
+                  {index + 1} / {mapped.length}
+                </b>
+                <Button aria-label="다음 식당" onClick={() => change(1)}>
+                  <ChevronRight size={18} />
+                </Button>
+              </>
+            )}
+          </div>
+          <div className="map-selection" aria-live="polite">
+            <MyPlace key={current.key} group={current} mapMode {...actions} />
+            <Button className="pin-action" onClick={() => setEdit(current.key)}>
+              <MapPin size={15} />
+              위치 수정
             </Button>
-            <b>
-              {i + 1} / {mapped.length}
-            </b>
-            <Button aria-label="다음 식당" onClick={() => change(1)}>
-              <ChevronRight size={18} />
+          </div>
+        </>
+      )}
+      {missing.length > 0 && (
+        <section className="missing-pins">
+          <h3>위치 확인이 필요한 식당 {missing.length}곳</h3>
+          <p>지도 링크를 붙여넣거나 직접 위치를 지정해 주세요.</p>
+          {missing.map((p) => (
+            <Button key={p.key} onClick={() => setEdit(p.key)}>
+              <span>
+                <b>{p.name}</b>
+                {p.address && <small>{p.address}</small>}
+              </span>
+              <MapPinPlus size={16} />핀 지정
             </Button>
-          </>
-        )}
-      </div>
-      <div className="wse-place" aria-live="polite">
-        <Button className="wse-link" onClick={() => onOpen(current)}>
-          <img alt="" src={current.img} />
-          <span>
-            <small>
-              {current.area} · {current.kind}
-            </small>
-            <b>
-              {current.name}
-              <ChevronRight size={15} />
-            </b>
-            <span>{current.dish}</span>
-          </span>
-        </Button>
-        <BookmarkButton
-          className="wse-save"
-          label={current.name}
-          saved={saved}
-          onToggle={() => onSave(current)}
-          size={21}
-        />{" "}
-      </div>
+          ))}
+        </section>
+      )}
     </section>
   );
 }

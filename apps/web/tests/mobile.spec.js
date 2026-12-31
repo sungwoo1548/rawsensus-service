@@ -84,10 +84,10 @@ test("mobile browser without randomUUID can save a meal and photo", async ({
     Object.defineProperty(window.crypto, "randomUUID", { value: undefined }),
   );
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto("/");
+  await page.goto("/classic");
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
-  await click("식사 기록");
+  await click("글쓰기");
   await page.getByPlaceholder("식당 이름").fill("동네 식당");
   await page.getByPlaceholder("먹은 메뉴").fill("비빔국수");
   await page
@@ -98,10 +98,11 @@ test("mobile browser without randomUUID can save a meal and photo", async ({
   await expect(page.locator(".log").first()).toContainText("비빔국수");
   await page.reload();
   await click("내 식사");
-  await expect(page.getByRole("img", { name: "비빔국수" })).toHaveAttribute(
-    "src",
-    /^data:image\/jpeg/,
-  );
+  for (const section of [".my-place-photo", ".log"]) {
+    const photo = page.locator(section).getByRole("img", { name: "비빔국수" });
+    await page.locator(section).scrollIntoViewIfNeeded();
+    await expect(photo).toHaveAttribute("src", /^data:image\/jpeg/);
+  }
   const meal = await page.evaluate(
     () => JSON.parse(localStorage.getItem("wse1")).meals[0],
   );

@@ -1,0 +1,86 @@
+.board-links {
+  margin: 16px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-board .board-links a {
+  color: var(--accent);
+  background: var(--canvas);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 640;
+  padding: 10px 14px;
+}
+.app-board .board-links a:hover {
+  background: var(--accent);
+  color: var(--canvas);
+}
+@media (max-width: 870px) {
+  .phone-name svg,
+  .board-head h1 {
+    display: none;
+  }
+  .phone-name,
+  .app-board .phone-caption {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@media (max-width: 680px) {
+  .app-board {
+    padding: 13px 10px;
+  }
+  .board-grid:not(.dual) {
+    width: min(100%, 540px);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px 9px;
+  }
+  .board-grid:not(.dual) .phone {
+    grid-column: span 2;
+  }
+  .board-grid:not(.dual) .phone:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .board-mode button {
+    font-size: 12px;
+    padding: 9px;
+    gap: 4px;
+  }
+  .board-tabs {
+    margin: 8px auto 16px;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .board-tabs button {
+    font-size: 14px;
+    padding: 12px 5px;
+  }
+  .phone-name {
+    font-size: clamp(11px, 3.25vw, 15px);
+    padding-bottom: 6px;
+    justify-content: center;
+  }
+  .app-board .phone-caption {
+    font-size: 12px;
+    padding-top: 6px;
+    gap: 2px;
+  }
+  .phone-caption svg {
+    width: 12px;
+  }
+  .phone select {
+    font-size: 13px;
+    padding-left: 5px;
+  }
+  .app-board p {
+    font-size: 12px;
+    max-width: 310px;
+  }
+}
+@media (max-width: 350px) {
+  .board-mode svg {
+    display: none;
+  }
+}

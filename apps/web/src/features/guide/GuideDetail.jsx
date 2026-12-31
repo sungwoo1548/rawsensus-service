@@ -1,46 +1,29 @@
 import Button from "../../ui/Button";
 import React from "react";
-import { ArrowLeft, Map as MapIcon, PenLine } from "lucide-react";
+import { ArrowLeft, PenLine } from "lucide-react";
 import { axes } from "./catalog";
+import BookmarkButton from "../../ui/BookmarkButton";
+import { toggleBookmark } from "./bookmarks";
+import { entries } from "./catalog";
+import "./guide-tools.css";
+
 export default function GuideDetail({
-  detail,
-  direct,
+  initial,
   back,
-  open,
   fromTaste,
-  mapMode,
-  focusPlace,
-  setMap,
-  show,
   record,
-  bookmark,
+  data,
+  save,
 }) {
+  const detail = entries.find((item) => item.id === initial);
+  if (!detail) return null;
   return (
     <section className="review">
       <div className="detail-tools">
-        <Button onClick={() => (direct ? back() : open(null))}>
+        <Button onClick={back}>
           <ArrowLeft size={16} />{" "}
-          {direct
-            ? fromTaste
-              ? "취향으로 돌아가기"
-              : "피드로 돌아가기"
-            : mapMode
-              ? "지도로 돌아가기"
-              : "가이드 목록"}
+          {fromTaste ? "취향으로 돌아가기" : "내 식사로 돌아가기"}
         </Button>
-        {!mapMode && (
-          <Button
-            onClick={() => {
-              focusPlace(detail.id);
-              setMap(true);
-              show(null);
-              window.scrollTo(0, 0);
-            }}
-          >
-            <MapIcon size={16} />
-            지도 보기
-          </Button>
-        )}
       </div>
       <div className="spread">
         <div>
@@ -52,7 +35,11 @@ export default function GuideDetail({
             <span className="eyebrow">
               {detail.area}　/　{detail.kind}
             </span>
-            {bookmark(detail)}
+            <BookmarkButton
+              label={detail.name}
+              saved={!!data.saved?.includes(detail.id)}
+              onToggle={() => toggleBookmark(data, save, detail.id)}
+            />
           </div>
           <h1>{detail.name}</h1>
           <b>

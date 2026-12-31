@@ -1,0 +1,182 @@
+.my-guide {
+  padding: 0 0 10px;
+}
+.my-guide > .line {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 6px;
+  align-items: center;
+}
+.my-guide .line > :is(h1, h2) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 21px;
+  margin: 0;
+}
+.my-guide small {
+  color: var(--accent);
+  font-size: var(--text-caption);
+  margin: 0;
+}
+.my-guide p {
+  font-size: var(--text-control);
+}
+.my-guide > button {
+  min-height: 46px;
+  color: var(--accent);
+  font-size: var(--text-caption);
+}
+.my-guide .draft-place {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-control);
+  margin: 12px 0;
+  white-space: nowrap;
+}
+.draft-place span {
+  flex: 1;
+  text-align: left;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.my-place {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+.my-place-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+}
+.my-place-photo {
+  flex: none;
+  width: 25%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.my-place-photo .food {
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0;
+}
+.my-place-photo button {
+  font-size: 12px;
+  position: relative;
+  z-index: 1;
+}
+.my-place-head > button {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0;
+  justify-content: space-between;
+  font-size: var(--text-control);
+  font-weight: 450;
+}
+.my-place-head > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.my-place-head > button > span {
+  min-width: 0;
+}
+.my-place-head small {
+  font-weight: 600;
+  font-size: 12px;
+}
+.my-place-head b {
+  display: block;
+  margin: 4px 0;
+  font: 800 20px/1.4 var(--serif);
+  letter-spacing: -0.055em;
+}
+.my-place-head em,
+.my-place-head span span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.my-place-head em {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.my-place-head button > svg {
+  color: var(--muted);
+  flex: none;
+}
+.my-place-head [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.my-place .meal-location {
+  display: flex;
+  min-height: 44px;
+  margin: 6px 0 0;
+  color: var(--accent);
+}
+.place-notes section {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.place-notes h3 {
+  margin: 4px 0 8px;
+  font-size: 19px;
+}
+.place-notes .food {
+  aspect-ratio: 1.55;
+}
+.place-notes .scores span {
+  font-size: var(--text-caption);
+  background: var(--accent-soft);
+}
+.place-notes p {
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.place-notes button {
+  min-height: 44px;
+  font-size: var(--text-control);
+  padding: 0;
+  color: var(--accent);
+}
+
+.my-place-head:has([aria-expanded="true"]) .my-place-photo {
+  display: none;
+}
+.my-place-head:has([aria-expanded="true"]) span span,
+.my-place-head:has([aria-expanded="true"]) em {
+  display: none;
+}
+
+.view-switch,
+.place-links button {
+  display: inline-flex;
+  color: var(--accent);
+  font-size: var(--text-caption);
+  min-height: 44px;
+  padding-inline: 0;
+  gap: 5px;
+}
+.place-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+}
+.empty-places {
+  text-align: center;
+  padding: 12vh 8%;
+  color: var(--accent);
+}

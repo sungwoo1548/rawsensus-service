@@ -1,4 +1,5 @@
 import { putActivity } from "./activity.ts";
+import { handleGuide } from "./guide.ts";
 import { putMeal } from "./meals.ts";
 import { getPhoto } from "./photos.ts";
 import { putTaste } from "./taste.ts";
@@ -81,6 +82,7 @@ async function snapshot(db: D1Database, uid: string) {
     ),
   });
   response.headers.set("X-Meal-Map", "1");
+  response.headers.set("X-Meal-Point", "1");
   response.headers.set("X-Meal-Tasting", "1");
   return response;
 }
@@ -93,6 +95,8 @@ export async function handleJournal(
 ): Promise<Response> {
   const { pathname, searchParams } = new URL(request.url);
   try {
+    if (pathname === "/api/guide" || pathname.startsWith("/api/guide/"))
+      return await handleGuide(request, env, uid);
     if (pathname === "/api/journal") {
       if (request.method !== "GET") reject(405, "method_not_allowed");
       return await snapshot(env.DB, uid);

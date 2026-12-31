@@ -19,8 +19,8 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/feed", (r) =>
     r.fulfill({ json: { posts: [], next: null } }),
   );
-  await page.goto("/");
-  await button(page, "식사 기록").click();
+  await page.goto("/classic");
+  await button(page, "글쓰기").click();
   await page.getByLabel("식당 이름").fill("서촌 주방");
   await page.getByLabel("먹은 메뉴").fill("숯불 갈비");
 });
@@ -40,7 +40,7 @@ test("tasting groups keep selection order, limits and independent fields across 
   await tap("향과 재료");
   await tap("숯불");
   await tap("구운 대파");
-  await tap("과일·꽃");
+  await page.getByRole("tab", { name: "과일·꽃" }).click();
   await tap("유자 껍질");
   await expect(button(page, "매실")).toBeDisabled();
   await tap("구운 대파 삭제");
@@ -59,7 +59,7 @@ test("tasting groups keep selection order, limits and independent fields across 
   await tap("길게 남음");
   await fits(page);
   await tap("닫기");
-  await tap("식사 기록");
+  await tap("글쓰기");
   await expect(button(page, "배")).toHaveAttribute("aria-pressed", "true");
   await button(group(page, "첫입의 맛"), "산미").click();
   await expect(button(page, "강렬함")).toHaveAttribute("aria-pressed", "false");
@@ -108,4 +108,68 @@ test("clearing the last descriptor preserves the original free note", async ({
     () => JSON.parse(localStorage.getItem("wse1")).meals[0],
   );
   expect(saved).not.toHaveProperty("tasting");
+});
+
+test("a small screen keeps the next action available and aroma tabs separate from selected aromas", async ({
+  page,
+}) => {
+  const next = async (name) => {
+    const target = button(page, name);
+    await expect(target).toBeInViewport({ ratio: 1 });
+    await target.click();
+  };
+  await button(page, "감칠맛").click();
+  await next("다음 · 향과 재료");
+  const tab = (name) => page.getByRole("tab", { name, exact: true });
+  await expect(page.getByRole("tab")).toHaveCount(6);
+  await expect(tab("불과 열")).toHaveAttribute("aria-selected", "true");
+  await tab("불과 열").press("ArrowRight");
+  await expect(tab("과일·꽃")).toBeFocused();
+  await expect(page.getByRole("tabpanel", { name: "과일·꽃" })).toBeVisible();
+  await expect(group(page, "고른 향")).toHaveCount(0);
+  await button(page, "매실").click();
+  await tab("과일·꽃").press("ArrowDown");
+  await expect(tab("숙성·발효")).toBeFocused();
+  await expect(button(page, "매실 삭제")).toBeVisible();
+  await page.getByLabel("떠오른 재료").scrollIntoViewIfNeeded();
+  await next("다음 · 질감과 무게");
+  await expect(button(page, "질감과 무게")).toBeFocused();
+  await next("다음 · 끝맛과 길이");
+  await next("감각 기록 완료");
+  await expect(button(page, "끝맛과 길이")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await expect(button(page, "향과 재료")).toContainText("매실");
+  await fits(page);
+});
+
+test("lead details can be recovered during a draft but never leak into another taste or a reset", async ({
+  page,
+}) => {
+  const lead = (name) => button(group(page, "첫입의 맛"), name).click();
+  const support = button(group(page, "뒤에서 받쳐준 맛은?"), "산미");
+  await lead("단맛");
+  await button(page, "조청").click();
+  await button(page, "강렬함").click();
+  await support.click();
+  await lead("단맛");
+  await lead("단맛");
+  await expect(button(page, "조청")).toHaveAttribute("aria-pressed", "true");
+  await expect(support).toHaveAttribute("aria-pressed", "true");
+  await lead("감칠맛");
+  await button(page, "표고").click();
+  await button(page, "미리보기").click();
+  const proof = page.getByRole("region", { name: "시식 노트 미리보기" });
+  await expect(proof).toContainText("표고 같은 감칠맛");
+  await expect(proof).not.toContainText(/조청|강렬함|산미/);
+  await button(page, "계속 쓰기").click();
+  await button(page, "닫기").click();
+  await button(page, "글쓰기").click();
+  await lead("단맛");
+  await expect(button(page, "강렬함")).toHaveAttribute("aria-pressed", "true");
+  await button(page, "초기화").click();
+  await lead("단맛");
+  await expect(button(page, "조청")).toHaveAttribute("aria-pressed", "false");
+  await expect(support).toHaveAttribute("aria-pressed", "false");
 });

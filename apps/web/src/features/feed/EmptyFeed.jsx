@@ -21,7 +21,7 @@ export default function EmptyFeed({
         <p>
           {user ? "한 끼를 기록할 때" : "로그인 후 식사를 기록할 때"}
           <br />
-          ‘피드에 공개’를 켜면 여기에 게시돼요.
+          ‘피드 공개’를 고르면 여기에 게시돼요.
         </p>
         <Button variant="primary" onClick={user ? () => compose() : login}>
           {user ? (

@@ -1,0 +1,182 @@
+.flavor-map .walk-map {
+  height: max(285px, calc(100dvh - var(--stand) - 303px));
+}
+.flavor-map section {
+  padding: 13px var(--gutter) 0;
+}
+.flavor-map .pin-word .wse-pin span {
+  font: 800 15px/1.2 var(--serif);
+  letter-spacing: -0.04em;
+  border-radius: 16px 16px 16px 4px;
+}
+.flavor-axis,
+.flavor-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+.flavor-axis {
+  justify-content: space-between;
+}
+.flavor-axis h1 {
+  font: 800 clamp(19px, 5.6vw, 23px)/1.2 var(--serif);
+  margin: 0;
+  letter-spacing: -0.06em;
+}
+.flavor-axis > div {
+  display: flex;
+  border-radius: 22px;
+  background: var(--accent-soft);
+  padding: 3px;
+}
+.flavor-axis button {
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 clamp(9px, 2.6vw, 14px);
+  min-height: 32px;
+  border-radius: 22px;
+}
+.flavor-axis button[aria-pressed="true"] {
+  background: var(--surface);
+  box-shadow: 0 1px 5px #211e191f;
+  font-weight: 750;
+}
+.walk-app .flavor-strip.walk-pills {
+  flex-wrap: nowrap;
+  overflow: auto;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 10px var(--gutter) 12px;
+  scrollbar-width: none;
+}
+.walk-app .flavor-strip.walk-pills button {
+  flex: none;
+  max-width: 95%;
+  padding: 6px 13px;
+  min-height: 38px;
+  gap: 7px;
+}
+.walk-app .flavor-strip.walk-pills button span {
+  font: 500 14px var(--plus-font);
+  opacity: 0.78;
+}
+.flavor-highlight {
+  position: relative;
+  background: var(--accent);
+  border-radius: 19px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.flavor-highlight > button:first-child {
+  width: 100%;
+  height: 139px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: left;
+  padding: 16px;
+  color: var(--on-accent);
+  background: linear-gradient(180deg, transparent 10%, #111812dc);
+}
+.flavor-highlight img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 54%;
+  z-index: -1;
+}
+.flavor-highlight small {
+  color: var(--on-accent);
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  background: #1118129c;
+  font-size: 10px;
+  padding: 3px 7px;
+  border-radius: 13px;
+}
+.flavor-highlight .flag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.flavor-highlight span {
+  width: 100%;
+  display: block;
+  font-size: 13px;
+}
+.flavor-highlight svg {
+  vertical-align: -2px;
+}
+.flavor-highlight b {
+  font: 800 clamp(20px, 5.65vw, 24px)/1.3 var(--serif);
+  letter-spacing: -0.05em;
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.flavor-highlight span span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flavor-actions {
+  padding-top: 7px;
+}
+.flavor-actions button {
+  min-height: 42px;
+  min-width: 36px;
+}
+.flavor-actions span {
+  font: 550 15px var(--plus-font);
+}
+.flavor-actions button:last-child {
+  margin-left: auto;
+  padding-inline: 14px;
+  border-radius: 22px;
+  font-size: 14px;
+  background: var(--accent-soft);
+}
+@media (max-height: 675px) {
+  .flavor-map .walk-map {
+    height: max(246px, calc(100dvh - var(--stand) - 237px));
+  }
+  .flavor-map section {
+    padding-top: 7px;
+  }
+  .flavor-map .flavor-strip.walk-pills {
+    padding-block: 5px 7px;
+  }
+  .flavor-highlight > button:first-child {
+    height: 98px;
+    padding: 10px 13px;
+  }
+  .flavor-highlight b {
+    font-size: 19px;
+    -webkit-line-clamp: 1;
+  }
+  .flavor-highlight small {
+    left: 12px;
+    top: 7px;
+  }
+  .flavor-highlight .flag {
+    top: 7px;
+    right: 7px;
+  }
+  .flavor-actions {
+    padding-top: 3px;
+  }
+  .flavor-actions button {
+    min-height: 38px;
+  }
+  .flavor-map .pin-word .wse-pin span {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}

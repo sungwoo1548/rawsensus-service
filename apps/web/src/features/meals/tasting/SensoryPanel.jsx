@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import Button from "../../../ui/Button";
 import { nuances, options } from "../../../../shared/sensory";
 import { tastingRows } from "./TastingSummary";
@@ -7,8 +7,8 @@ import Aromas from "./Aromas";
 import Choices from "./Choices";
 import "./sensory-panel.css";
 
-function FirstBite({ value, update }) {
-  const props = { value, update };
+function FirstBite(props) {
+  const { value } = props;
   const { lead } = value;
   return (
     <>
@@ -44,7 +44,7 @@ function Texture(props) {
     <>
       <Choices
         name="textures"
-        label="씹으면서 느낀 순서대로 두 가지까지"
+        label={props.cues.texture || "씹으면서 느낀 순서대로 두 가지까지"}
         {...props}
       />
       <Choices
@@ -55,7 +55,11 @@ function Texture(props) {
       />
       <Choices
         name="sensation"
-        label="혀와 입천장에 느껴진 자극은?"
+        label={
+          props.cues.spicy
+            ? "매운 기운이 입안에 어떻게 퍼졌나요?"
+            : "혀와 입천장에 느껴진 자극은?"
+        }
         {...props}
       />
     </>
@@ -67,7 +71,7 @@ function Finish(props) {
     <>
       <Choices
         name="finish"
-        label="삼키고 나서 가장 오래 남은 건?"
+        label={props.cues.finish || "삼키고 나서 가장 오래 남은 건?"}
         {...props}
       />
       <Choices
@@ -87,16 +91,24 @@ const sections = [
   { title: "끝맛과 길이", hint: "삼킨 뒤의 풍미", Section: Finish },
 ];
 
-export default function SensoryPanel({ value, update }) {
+export default function SensoryPanel({ value, update, cues }) {
   const [active, open] = useState(0);
   const panel = useRef(null);
   const reveal = useRef(false);
+  const moveFocus = useRef(false);
+  const show = (index, next = false) => {
+    moveFocus.current = next;
+    reveal.current = true;
+    open(index);
+  };
   const rows = tastingRows(value);
   useLayoutEffect(() => {
     if (!reveal.current) return;
     reveal.current = false;
     const el = panel.current;
     if (!el) return;
+    if (moveFocus.current)
+      el.querySelector(".sense-heading").focus({ preventScroll: true });
     const scroller = el.closest(".compose-scroll");
     const top =
       el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
@@ -107,30 +119,53 @@ export default function SensoryPanel({ value, update }) {
     <div className="sensory-panel">
       {sections.map(({ title, hint, Section }, i) => {
         const shown = i === active;
+        const next = sections[i + 1];
         const heading = shown && i === 0 ? "첫입에 가장 도드라진 맛은?" : title;
         return (
-          <div key={title} ref={shown ? panel : null} className="sense-section">
-            <Button
-              className="sense-heading"
-              aria-expanded={shown}
-              aria-label={heading}
-              onClick={() => {
-                reveal.current = !shown;
-                open(shown ? -1 : i);
-              }}
-            >
-              <span aria-hidden="true">0{i + 1}</span>
-              {heading}
-              {!shown && (
-                <span className={rows[i] ? "sense-result" : "sense-hint"}>
-                  {rows[i] || hint}
-                </span>
+          <div
+            key={title}
+            ref={shown || (active === -1 && !next) ? panel : null}
+            className="sense-section"
+          >
+            <div className="sense-bar">
+              <Button
+                className="sense-heading"
+                aria-expanded={shown}
+                aria-label={heading}
+                onClick={() => (shown ? open(-1) : show(i))}
+              >
+                <span aria-hidden="true">0{i + 1}</span>
+                {heading}
+                {!shown && (
+                  <span className={rows[i] ? "sense-result" : "sense-hint"}>
+                    {rows[i] ||
+                      (i === 2 && cues.spicy ? "맵기 · 식감 · 무게" : hint)}
+                  </span>
+                )}
+                <ChevronDown size={16} />
+              </Button>
+              {shown && (
+                <Button
+                  className="sense-next"
+                  aria-label={next ? "다음 · " + next.title : "감각 기록 완료"}
+                  onClick={() => show(next ? i + 1 : -1, true)}
+                >
+                  {next ? (
+                    <>
+                      다음 <ArrowRight size={15} />
+                    </>
+                  ) : (
+                    <>
+                      완료 <Check size={15} />
+                    </>
+                  )}
+                </Button>
               )}
-              <ChevronDown size={16} />
-            </Button>
+            </div>
             {shown && (
               <div className="sense-content">
                 <Section
+                  cues={cues}
                   value={value}
                   update={(patch) => {
                     if (patch.lead) reveal.current = true;

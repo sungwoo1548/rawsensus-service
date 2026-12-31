@@ -25,7 +25,7 @@ for (const v of ["a", "b", "c"])
       await click("취향");
       await expect(p.locator("main")).toContainText("라떼");
       await click("내 식사");
-      await click("식사 기록");
+      await click("글쓰기");
       await p.getByPlaceholder("식당 이름").fill("테스트식당");
       await p.getByPlaceholder("먹은 메뉴").fill("비빔면");
       await p.locator("summary").click();
@@ -33,7 +33,7 @@ for (const v of ["a", "b", "c"])
       await click("기록 저장");
       await p.locator(".comment input").first().fill("맛있다");
       await p.locator(".comment button").first().click();
-      await click("Plus");
+      await click("월 4,900원 · 미리보기");
       await click("무료로 체험하기");
       await check();
       await p.reload();
@@ -44,39 +44,26 @@ for (const v of ["a", "b", "c"])
 for (const width of [390, 1440])
   test("guide" + width, async ({ page: p }) => {
     await p.setViewportSize({ width, height: width === 390 ? 844 : 960 });
-    await p.goto("/");
+    await p.goto("/classic");
     await p.getByRole("button", { name: "가이드", exact: true }).click();
     await p.evaluate(() => document.fonts.ready);
     const tap = (name) => p.getByRole("button", { name, exact: true }).click();
-    await p.screenshot({
-      path: "preview/guide" + width + ".png",
-      fullPage: false,
-    });
-    await tap("다음 식당");
-    await tap("평가 노트 읽기");
-    await expect(p.locator("main")).toContainText("판단 보류");
-    await tap("면과 하루 저장");
-    await p.screenshot({
-      path: "preview/note" + width + ".png",
-      fullPage: false,
-    });
-    await tap("내 식사 기록하기");
-    await expect(p.getByPlaceholder("식당 이름")).toHaveValue("면과 하루");
-    await tap("기록 저장");
-    await expect(p.locator("main")).toContainText("매운 닭 육수 라멘");
-    await p.reload();
-    await tap("가이드");
-    await tap("저장한 곳 1");
-    await expect(p.locator(".tile")).toHaveCount(1);
-    await tap("나의 입맛 알아보기");
-    await expect(p.locator(".standard")).toContainText("신라면");
-    await expect(p.locator(".intensity")).toHaveCount(3);
+    await expect(
+      p.getByRole("heading", { name: "가이드는 준비 중이에요" }),
+    ).toBeVisible();
+    await expect(p.locator("nav .compose, .tile, .wse-pin")).toHaveCount(0);
+    await expect(p.getByRole("button", { name: "글쓰기" })).toBeVisible();
+    await tap("내 식사 보기");
+    await expect(p.locator("[aria-current=page]")).toHaveText("내 식사");
+    await tap("지도 보기");
+    await tap("식사 기록하기");
+    await expect(p.getByPlaceholder("식당 이름")).toBeVisible();
   });
 for (const width of [320, 390, 440, 768, 1440])
   test("tabs " + width, async ({ page: p }) => {
     await p.setViewportSize({ width, height: 812 });
-    await p.goto("/");
-    for (const name of ["피드", "가이드", "취향", "내 식사"]) {
+    await p.goto("/classic");
+    for (const name of ["피드", "지도", "가이드", "취향", "내 식사"]) {
       await p.locator("nav").getByText(name, { exact: true }).click();
       await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       const rect = await p.locator("nav").boundingBox();

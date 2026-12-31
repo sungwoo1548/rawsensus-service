@@ -1,0 +1,129 @@
+.flavor-write {
+  padding: 0 var(--gutter);
+}
+.flavor-write .walk-field-title {
+  font-size: 14px;
+  margin: 15px 0 9px;
+  font-weight: 650;
+}
+.flavor-write .walk-pills button {
+  font-size: 14px;
+  padding: 7px 11px;
+}
+.flavor-journal .flavor-axis {
+  margin-top: 22px;
+}
+.flavor-shelf {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+.flavor-shelf button {
+  flex: 1;
+  padding: 12px 4px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+}
+.flavor-shelf button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.flavor-reading {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 21px;
+  border-radius: 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 4px 0 12px;
+}
+.flavor-reading p {
+  margin: 6px 0 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 9px;
+  color: inherit;
+  font: 800 29px/1.4 var(--serif);
+}
+.flavor-reading p span {
+  font: 450 36px/1 var(--plus-font);
+  flex: none;
+}
+.flavor-reading p small {
+  display: inline;
+  color: inherit;
+  margin: 0 0 0 3px;
+  font-size: 21px;
+}
+.flavor-reading b {
+  letter-spacing: -0.04em;
+}
+.flavor-bar {
+  background: #ffffff35;
+  margin-bottom: 13px;
+}
+.flavor-bar,
+.flavor-bar div {
+  height: 5px;
+  border-radius: 6px;
+}
+.flavor-bar div {
+  background: var(--on-accent);
+}
+.flavor-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.flavor-list li {
+  display: flex;
+  gap: 8px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.flavor-list li > button {
+  display: grid;
+  grid-template-columns: clamp(70px, 22vw, 103px) 1fr;
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  justify-items: start;
+}
+.flavor-list img,
+.flavor-list li > button > svg {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--accent-soft);
+}
+.flavor-list li > button > svg {
+  height: auto;
+  padding: 30%;
+}
+.flavor-list span {
+  font-size: 13px;
+  color: var(--accent);
+}
+.flavor-list small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.flavor-list b {
+  display: block;
+  color: var(--ink);
+  margin: 4px 0;
+  font: 800 17px/1.4 var(--serif);
+  letter-spacing: -0.06em;
+}
+.flavor-list li > div {
+  display: grid;
+  gap: 6px;
+}
+.flavor-list li > div button {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+}

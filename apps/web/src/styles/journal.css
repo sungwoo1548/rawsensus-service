@@ -87,3 +87,17 @@
 .journal p {
   font-size: var(--text-copy);
 }
+
+main:has(.journal) {
+  display: flex;
+  flex-direction: column;
+}
+main:has(.journal) > .journal {
+  order: 1;
+}
+main:has(.journal) > footer {
+  order: 2;
+}
+main:has(.journal) > .menu-sampler {
+  padding: 16px 0 12px;
+}

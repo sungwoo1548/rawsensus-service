@@ -1,0 +1,146 @@
+.walk-app {
+  --pin: var(--accent);
+  --stand: calc(84px + env(safe-area-inset-bottom, 0px));
+  --shade: 0 3px 16px #211e191a;
+  min-height: 100dvh;
+  position: relative;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  background: var(--canvas);
+  padding-bottom: var(--stand);
+}
+.walk-app .walk-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--gutter) 10px;
+  color: var(--accent);
+}
+.walk-app.walk-home .walk-head {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.walk-app .walk-head > * {
+  pointer-events: auto;
+  border-radius: 25px;
+  background: var(--canvas);
+  display: flex;
+  align-items: center;
+}
+.walk-app.walk-home .walk-head > * {
+  box-shadow: var(--shade);
+}
+.walk-app .walk-logo {
+  width: clamp(164px, 47vw, 188px);
+  padding: 8px 14px;
+  height: 46px;
+}
+.walk-app:not(.walk-home) .walk-logo {
+  padding-left: 0;
+}
+.walk-app .walk-head > div {
+  padding: 4px;
+  gap: 3px;
+}
+.walk-app .walk-dock {
+  display: flex;
+  position: fixed;
+  z-index: 4;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(min(100%, var(--app)) - 24px);
+  border-radius: 32px;
+  padding: 5px;
+  background: var(--accent);
+  box-shadow: var(--shade);
+}
+.walk-app .walk-dock button {
+  color: var(--on-accent);
+  padding: 0 7px;
+  width: 21%;
+  min-height: 50px;
+  font-size: 12px;
+  gap: 3px;
+  border-radius: 26px;
+  flex-direction: column;
+}
+.walk-app .walk-dock button:last-child {
+  width: 37%;
+  flex-direction: row;
+  gap: 6px;
+  font-size: 14px;
+}
+.walk-app .walk-dock button[aria-current="page"] {
+  background: var(--canvas);
+  color: var(--accent);
+}
+.walk-app .walk-lead {
+  margin: 14px 0 23px;
+}
+.walk-app .walk-lead span {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+.walk-app .walk-lead h1 {
+  font-size: clamp(23px, 6.4vw, 27px);
+  margin: 7px 0 0;
+  line-height: 1.45;
+}
+.walk-app .walk-empty {
+  font-size: 15px;
+  text-align: center;
+  padding: 22px 12px;
+}
+.walk-app .walk-empty .primary {
+  margin-top: 10px;
+}
+.walk-app .flag {
+  color: var(--accent);
+  margin-left: auto;
+  flex: none;
+  padding: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+.walk-app .walk-body {
+  padding: 0 var(--gutter) 24px;
+}
+.walk-app .walk-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.walk-app .walk-pills button,
+.walk-app .walk-region > button {
+  padding: 8px 13px;
+  border-radius: 26px;
+  border: 1px solid var(--field-line);
+  font-size: 14px;
+  color: var(--ink);
+  min-height: 40px;
+}
+.walk-app .walk-pills button[aria-pressed="true"],
+.walk-app .walk-region > button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.walk-app:not(.walk-home)::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  width: min(var(--app), 100%);
+  transform: translateX(-50%);
+  height: var(--stand);
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--canvas) 50%);
+}

@@ -1,0 +1,95 @@
+.rh-pick {
+  margin: 6px 0 16px;
+  color: var(--accent);
+}
+.rh-pick b,
+.rh-date,
+.rh-pick > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rh-pick > div {
+  overflow: auto;
+  margin-top: 8px;
+  scrollbar-width: none;
+}
+.rh-pick button {
+  display: grid;
+  flex: none;
+  justify-content: start;
+  gap: 3px;
+  text-align: left;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 9px 14px;
+  max-width: 80%;
+}
+.rh-pick button > * {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rh-pick button small {
+  font-size: 12px;
+}
+.ge-editor .rh-date {
+  justify-content: space-between;
+  margin: 0 0 9px;
+}
+.ge-editor .rh-date input[type="date"] {
+  width: auto;
+  max-width: 74%;
+  padding: 7px 12px;
+  margin: 4px 0;
+  font-size: 14px;
+}
+.rh-title {
+  margin: 12px 0;
+}
+.rh-title h2 {
+  margin: 5px 0;
+  font: 700 20px/1.4 var(--serif);
+}
+.rh-before {
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ge-editor .rh-before p {
+  margin-top: 4px;
+  color: var(--ink);
+}
+.ge-editor .rh-before p:empty {
+  display: none;
+}
+.rh-before button {
+  width: 100%;
+  background: var(--canvas);
+  border-radius: 10px;
+  margin-top: 10px;
+  min-height: 40px;
+  font-size: var(--text-caption);
+}
+.rh-before button:disabled {
+  opacity: 1;
+  color: var(--accent);
+  background: transparent;
+}
+.rv-choices {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 4px 0 9px;
+}
+.rv-choices button {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 16px;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.ge-editor .ge-options + .rh-title {
+  margin-top: 12px;
+}

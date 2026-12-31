@@ -1,0 +1,122 @@
+.album-app {
+  --film-line: color-mix(in srgb, var(--canvas) 28%, transparent);
+  --film-shadow: color-mix(in srgb, var(--ink) 32%, transparent);
+  --film-base: calc(96px + env(safe-area-inset-bottom, 0px));
+  background: var(--accent);
+  color: var(--canvas);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--film-base);
+  overflow-wrap: anywhere;
+}
+.album-app:has(.film-develop) {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.album-app button:hover {
+  color: inherit;
+}
+.album-app :focus-visible {
+  outline-color: currentColor;
+}
+.album-app .film-top {
+  padding: calc(10px + env(safe-area-inset-top, 0px)) var(--gutter) 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.album-app .film-top > button:has(.brand-logo) {
+  width: clamp(146px, 43vw, 175px);
+  padding: 0;
+  height: 42px;
+}
+.album-app .brand-mark,
+.album-app .brand-wordmark {
+  background: var(--canvas);
+}
+.album-app .edition-icon {
+  background: color-mix(in srgb, var(--canvas) 12%, transparent);
+}
+.album-app .film-dock {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: var(--app);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 3;
+  align-items: center;
+  height: var(--film-base);
+  background: var(--accent);
+  border-top: 1px solid var(--film-line);
+  padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px);
+}
+.album-app .film-dock button {
+  flex-direction: column;
+  font-size: var(--text-caption);
+  gap: 6px;
+  font-weight: 500;
+}
+.album-app .film-dock img {
+  width: 32px;
+  height: 29px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  transform: rotate(-7deg);
+  object-fit: cover;
+}
+.album-app .film-dock .film-shutter {
+  color: var(--accent);
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+  margin: auto;
+  outline: 2px solid var(--canvas);
+  outline-offset: 3px;
+  background: var(--canvas);
+  font-size: 10px;
+  font-weight: 700;
+  gap: 2px;
+}
+.album-app .film-shutter:focus-visible {
+  outline-width: 4px;
+}
+.album-app .film-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.album-app .film-count,
+.album-app .film-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.album-app .film-count {
+  font-size: var(--text-control);
+  font-weight: 500;
+}
+.album-app .film-count span:last-child {
+  font: 500 16px var(--plus-font);
+  flex: none;
+}
+.album-app .film-paper {
+  position: relative;
+  border-radius: 3px;
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: 0 9px 20px var(--film-shadow);
+}
+.album-app .film-empty {
+  flex: 1;
+  padding: 42px var(--gutter);
+  display: grid;
+  align-content: center;
+  text-align: center;
+  gap: 16px;
+  word-break: keep-all;
+}

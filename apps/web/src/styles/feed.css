@@ -2,14 +2,28 @@ main:has(.feed) {
   width: 100%;
   padding: 0;
 }
-.feed-tools,
-.feed-query,
-.who,
-.byline,
-.byline span,
-.edit-btn,
-.reactions,
-.caption small {
+.guide-trial {
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  text-decoration: none;
+}
+.guide-trial a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex: none;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.feed-tools {
   display: flex;
   align-items: center;
 }
@@ -22,7 +36,7 @@ main:has(.feed) {
   height: 46px;
   padding: 0;
   min-width: 35px;
-  color: #776f66;
+  color: var(--muted);
   font-size: var(--text-copy);
   position: relative;
   font-weight: 500;
@@ -40,16 +54,13 @@ main:has(.feed) {
   border-radius: 2px;
   background: var(--a);
 }
-.feed-tools .feed-map {
+.feed-tools button[aria-label="피드 새로고침"] {
   margin-left: auto;
   gap: 4px;
   font-size: var(--text-control);
 }
 .feed-tools button:not([aria-pressed]) {
   color: var(--ink);
-}
-.feed-query {
-  padding: 8px var(--gutter) 0;
 }
 .zero-feed {
   text-align: center;
@@ -72,124 +83,59 @@ main:has(.feed) {
   padding: 24px var(--gutter);
   color: var(--muted);
 }
-.who .initial {
-  flex: none;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 700;
-}
 .zero-feed h2 {
   font-size: 20px;
 }
 .zero-feed .primary {
   margin-top: 20px;
 }
-.feed article {
-  padding: 0 var(--gutter);
-  background: none;
-  border: none;
-  border-radius: 0;
-  margin: 0;
-  border-bottom: 1px solid var(--line);
+
+.feed-tools .search-toggle {
+  font-size: var(--text-caption);
+  font-weight: 560;
+  gap: 5px;
 }
-.who {
-  gap: 10px;
-  padding: 14px 0 12px;
+.feed-tools button[aria-label="피드 검색"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 18px;
+  height: 33px;
+  padding: 0 11px;
 }
-.byline {
-  flex-wrap: wrap;
-  column-gap: 7px;
-  flex: 1;
-  min-width: 0;
-  font-size: var(--text-copy);
+.post-detail {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
 }
-.byline b {
-  font-weight: 700;
+.feed .post-detail .story-cover {
+  min-height: clamp(212px, 32svh, 300px);
 }
-.byline small {
-  display: flex;
-  gap: 3px;
+.feed .post-detail .no-photo {
+  min-height: 0;
+}
+@media (max-width: 350px) {
+  .feed-tools button[aria-label="피드 검색"] {
+    padding: 0 8px;
+  }
+}
+
+.guide-trial button {
+  display: inline-flex;
   align-items: center;
-  font-size: var(--text-meta);
-  color: #766e66;
-  margin: 0;
-  border-radius: 4px;
-  background: #f3efe9;
-  padding: 1px 5px;
-}
-.byline span {
-  padding: 0;
-  justify-content: start;
-  gap: 3px;
-  font-size: var(--text-caption);
-  font-weight: 460;
-  width: 100%;
-  color: #665e55;
-  line-height: 1.75;
-}
-.byline svg {
-  flex-shrink: 0;
-}
-.who .flag {
-  height: 44px;
-  width: 40px;
-  margin-right: -8px;
-}
-.flag[aria-pressed="true"],
-.reactions [aria-pressed="true"],
-.edit-btn {
-  color: var(--a);
-}
-.who .edit-btn {
-  font-size: var(--text-caption);
-  padding: 8px 0;
-}
-.caption {
-  padding: 16px 1px 14px;
-}
-.caption small {
-  font-size: var(--text-caption);
-}
-.reactions {
-  gap: 18px;
-  margin-top: 6px;
-}
-.reactions button {
-  font-size: var(--text-caption);
-  height: 42px;
-  font-weight: 550;
-  padding: 0;
+  min-height: 44px;
   gap: 6px;
+  padding: 0;
+  font-weight: 650;
+  font-size: var(--text-caption);
 }
-.reactions svg {
-  stroke-width: 1.7;
+.guide-notice {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  padding: 8px var(--gutter) 0;
 }
-@media (max-width: 360px) {
-  .byline small {
-    font-size: 10px;
-  }
-  .reactions {
-    gap: 12px;
-  }
-}
-@media (max-height: 740px) {
-  .feed .food {
-    max-height: clamp(205px, calc(100svh - 425px), 315px);
-  }
-  .who {
-    padding-block: 10px;
-  }
-  .caption {
-    padding-block: 12px 9px;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .reactions [aria-pressed="true"] svg {
-    animation: beat 0.25s ease-in-out;
-  }
-}
-@keyframes beat {
-  50% {
-    transform: scale(1.25);
-  }
+.guide-warning {
+  flex: none;
+  color: var(--taste-sweet);
+  justify-content: center;
+  border: 0;
 }
